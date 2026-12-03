@@ -1,0 +1,47 @@
+{
+  "id": "paper-letter",
+  "title": "모서리 편지",
+  "category": "origami",
+  "content_status": "basic_guide",
+  "final_project_selection": false,
+  "steps": [
+    {
+      "id": "paper-letter-01",
+      "title": "첫 모서리 접기",
+      "instruction": "왼쪽 위 모서리를 종이 중심에 맞춰요.",
+      "model_key": "paper-letter-01",
+      "index": 1,
+      "normal": "paper-letter-01-normal"
+    },
+    {
+      "id": "paper-letter-02",
+      "title": "오른쪽 모서리 접기",
+      "instruction": "오른쪽 위 모서리도 중심에 맞춰요.",
+      "model_key": "paper-letter-02",
+      "index": 2,
+      "normal": "paper-letter-02-normal"
+    },
+    {
+      "id": "paper-letter-03",
+      "title": "아래 왼쪽 접기",
+      "instruction": "왼쪽 아래 모서리를 중심으로 접어요.",
+      "model_key": "paper-letter-03",
+      "index": 3,
+      "normal": "paper-letter-03-normal"
+    },
+    {
+      "id": "paper-letter-04",
+      "title": "마지막 모서리 접기",
+      "instruction": "오른쪽 아래도 접어요. 네 꼭짓점이 중심에서 만나요.",
+      "model_key": "paper-letter-04",
+      "index": 4,
+      "normal": "paper-letter-04-normal"
+    }
+  ],
+  "source": "Project-authored geometry and instructions for basic folds",
+  "color": [
+    0.76,
+    0.4,
+    0.55
+  ]
+}

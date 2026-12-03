@@ -1,0 +1,2 @@
+# Install only into this research folder when needed; existing project .venv has torch/torchvision/Pillow.
+av==19.0.2

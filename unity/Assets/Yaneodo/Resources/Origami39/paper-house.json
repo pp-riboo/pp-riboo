@@ -1,0 +1,39 @@
+{
+  "id": "paper-house",
+  "title": "작은 집",
+  "category": "origami",
+  "content_status": "basic_guide",
+  "final_project_selection": false,
+  "steps": [
+    {
+      "id": "paper-house-01",
+      "title": "아랫부분 접기",
+      "instruction": "정사각형 종이의 아래쪽 4분의 1을 위로 접어요.",
+      "model_key": "paper-house-01",
+      "index": 1,
+      "normal": "paper-house-01-normal"
+    },
+    {
+      "id": "paper-house-02",
+      "title": "왼쪽 지붕 만들기",
+      "instruction": "왼쪽 위 모서리를 안으로 접어 지붕의 경사를 만들어요.",
+      "model_key": "paper-house-02",
+      "index": 2,
+      "normal": "paper-house-02-normal"
+    },
+    {
+      "id": "paper-house-03",
+      "title": "오른쪽 지붕 맞추기",
+      "instruction": "오른쪽도 대칭으로 접어요. 꼭대기와 두 경사를 맞춰요.",
+      "model_key": "paper-house-03",
+      "index": 3,
+      "normal": "paper-house-03-normal"
+    }
+  ],
+  "source": "Project-authored geometry and instructions for basic folds",
+  "color": [
+    0.84,
+    0.43,
+    0.22
+  ]
+}

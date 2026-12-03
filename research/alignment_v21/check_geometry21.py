@@ -1,0 +1,6 @@
+from geometry21 import *
+from pipeline21 import estimate
+def main():
+ setup();r=read(OLD/'development-records.json')[0];folder=(OLD/r['path']).parent.parent;m=normalized_mesh(folder/'mesh/gt_mesh.ply');pose=np.array(r['camera_to_world']);rot=pose[:3,:3];pos=(pose[:3,3]-m['center'])/m['diameter'];K=np.array([[300.,0.,112.],[0.,300.,112.],[0.,0.,1.]]);im,mask,xyz=render(m,rot,pos,K);ys,xs=np.where(mask);ids=np.linspace(0,len(xs)-1,256).astype(int);v=xyz[ys[ids],xs[ids]];uv,z=project(v,rot,pos,K);fit=estimate(uv.astype('float32'),v,K,np.ones(len(v)));assert fit['accepted'];rr=np.array(fit['rotation_world_to_camera']);recovered=-rr.T@np.array(fit['translation']);position_error=float(np.linalg.norm(recovered-pos));rotation_error=float(np.degrees(np.arccos(np.clip((np.trace(rr@rot)-1)/2,-1,1))));assert position_error<1e-3 and rotation_error<.1
+ out,cm,A=crop(np.zeros((50,70,3),np.uint8),np.pad(np.ones((20,20)),((0,30),(0,50))),.5);assert cm[0,0]==0;assert (out[0,0]==238).all();dump(ROOT/'results/geometry-check.json',{'pnp_exact_correspondence_position_error_diameter':position_error,'rotation_error_deg':rotation_error,'border_mask_zero':True,'border_rgb_238':True,'passed':True});print('Geometry control passed',position_error,rotation_error,flush=True)
+if __name__=='__main__':main()

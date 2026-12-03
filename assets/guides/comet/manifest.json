@@ -1,0 +1,144 @@
+{
+  "source": "LDraw OMR 21340; authored six-step lesson",
+  "kind": "synthetic_fixture_not_ai",
+  "steps": [
+    {
+      "id": "comet-01",
+      "bbox": {
+        "x": 0.11875,
+        "y": 0.121875,
+        "width": 0.75625,
+        "height": 0.7609375
+      },
+      "files": {
+        "step-01-normal.png": {
+          "bytes": 16917,
+          "sha256": "1e7883b9922afce221923003eba833c880d51a3ee69df28b96711c2b8c52b50e"
+        },
+        "step-01-missing.png": {
+          "bytes": 6653,
+          "sha256": "ad4c5733d9889be6f3feb2870cd1dea29db6cc48cfe9fc1503916404242de1b4"
+        },
+        "step-01-repair.mp4": {
+          "bytes": 73176,
+          "sha256": "7febf68389f6c96820037f4e5b8dd23dd510640b677cded8ef525e84ab06c8e8"
+        }
+      }
+    },
+    {
+      "id": "comet-02",
+      "bbox": {
+        "x": 0.296875,
+        "y": 0.11875,
+        "width": 0.3671875,
+        "height": 0.084375
+      },
+      "files": {
+        "step-02-normal.png": {
+          "bytes": 20941,
+          "sha256": "de3d4fe806451ad4d87cb89b0fbeaf813d72920d9074ca0518cb1eb163b95b3a"
+        },
+        "step-02-missing.png": {
+          "bytes": 19427,
+          "sha256": "f861380a49d00ee6c29a5a49945634f8a91ff5317a8cc61aa4f5d3aa5fdb98be"
+        },
+        "step-02-repair.mp4": {
+          "bytes": 40505,
+          "sha256": "3ed680094d4b3935061ebc55d4662193e65d63f6b8d1f17a229c4f5f243d0fa1"
+        }
+      }
+    },
+    {
+      "id": "comet-03",
+      "bbox": {
+        "x": 0.103125,
+        "y": 0.428125,
+        "width": 0.5921875,
+        "height": 0.175
+      },
+      "files": {
+        "step-03-normal.png": {
+          "bytes": 14124,
+          "sha256": "6d99b4ba978f059acb99be5bd4dd51bbf6702a88591a11b7daf83a4b95f69260"
+        },
+        "step-03-missing.png": {
+          "bytes": 13601,
+          "sha256": "a8991c1bb0e2449484ac038502ed3891df308d73312171d5ab1015180f2ce190"
+        },
+        "step-03-repair.mp4": {
+          "bytes": 36580,
+          "sha256": "22d3867d0b839ed3ca463bec61ed89054c26c9c90315b325fea8efdbda46919c"
+        }
+      }
+    },
+    {
+      "id": "comet-04",
+      "bbox": {
+        "x": 0.73125,
+        "y": 0.3453125,
+        "width": 0.178125,
+        "height": 0.1625
+      },
+      "files": {
+        "step-04-normal.png": {
+          "bytes": 13297,
+          "sha256": "ed3e96baf5d668550ffe87a848b4f84491c93dea0bc70b75fab6bb6e5de088a2"
+        },
+        "step-04-missing.png": {
+          "bytes": 14029,
+          "sha256": "ded14a7cb53846550611d9b6990b605f250abb5dae87c78eb993655c89b2817f"
+        },
+        "step-04-repair.mp4": {
+          "bytes": 23638,
+          "sha256": "2fe83fa9c0b3ea6dbfac8ac521011f54f57b8ace7d58cf7ebfb8d7af7268af08"
+        }
+      }
+    },
+    {
+      "id": "comet-05",
+      "bbox": {
+        "x": 0.6375,
+        "y": 0.378125,
+        "width": 0.2421875,
+        "height": 0.2421875
+      },
+      "files": {
+        "step-05-normal.png": {
+          "bytes": 12167,
+          "sha256": "6f3074965bb066f082ae9f49734a9ebaa799ec72c4ab101faff1911d09f66838"
+        },
+        "step-05-missing.png": {
+          "bytes": 13272,
+          "sha256": "10b945e5d83b5759e37fcaa62ebfd43b37e9c8636d58a4b3c3ddae98a8edbf21"
+        },
+        "step-05-repair.mp4": {
+          "bytes": 34960,
+          "sha256": "3dfefa6e1fed08c040486535f353c3b226819a1d743401da727709db915aa904"
+        }
+      }
+    },
+    {
+      "id": "comet-06",
+      "bbox": {
+        "x": 0.26875,
+        "y": 0.2515625,
+        "width": 0.45,
+        "height": 0.184375
+      },
+      "files": {
+        "step-06-normal.png": {
+          "bytes": 18962,
+          "sha256": "69b3c3963e18d76649ce7c7f45ed42401fbf00c03688e2d227bc74b6b9610e5a"
+        },
+        "step-06-missing.png": {
+          "bytes": 16949,
+          "sha256": "06e2192038857645a7b589e54dc800df81feb3747562dfc57c5fff869dfd6470"
+        },
+        "step-06-repair.mp4": {
+          "bytes": 48987,
+          "sha256": "9379dcff19c622e4a27324844dab331fb0ca0e6a64610d5556578718d6541d56"
+        }
+      }
+    }
+  ]
+}

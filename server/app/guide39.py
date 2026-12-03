@@ -1,0 +1,88 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json,subprocess,os
+from threading import BoundedSemaphore
+from typing import Literal
+from fastapi import APIRouter,UploadFile,File,Form,HTTPException
+from starlette.concurrency import run_in_threadpool
+from .storage import normalize_image
+from .truck_photo_parts import PRODUCT, STAGES, manual_matches
+ROOT=Path(__file__).resolve().parents[2]
+WORKER=BoundedSemaphore(1)
+def catalog(q='',category=''):
+    items=json.loads((ROOT/'unity/Assets/Yaneodo/Resources/catalog39.json').read_text(encoding='utf-8'))['items'];words=q.strip().casefold().split()
+    return [x for x in items if (not category or x['category']==category) and all(w in (' '.join(str(v) for v in x.values())).casefold() for w in words)]
+def infer(settings,data,mode,key=''):
+    if not WORKER.acquire(blocking=False):raise HTTPException(503,'Photo analysis is busy; please retry')
+    try:return _infer(settings,data,mode,key)
+    finally:WORKER.release()
+
+def _infer(settings,data,mode,key=''):
+    if mode == 'parts':
+        if key != PRODUCT:
+            raise HTTPException(422, 'Part lookup is not available for this product')
+        worker = Path(__file__).with_name('truck_parts_worker.py')
+    else:
+        area = ROOT / 'research/guide_v40'
+        if mode == 'assist':
+            common = ROOT / 'research/guide_v39'
+            common_records = json.loads((common / 'records.json').read_text())['records']
+            if any(row['model_key'] == key for row in common_records):
+                area = common
+            if not (area / 'results/frozen.json').is_file():
+                raise HTTPException(503, 'Photo model is not prepared')
+            records = json.loads((area / 'records.json').read_text())['records']
+            if not any(row['model_key'] == key for row in records):
+                raise HTTPException(422, 'This stage has no photo model yet')
+        worker = (Path(__file__).with_name('truck_step_geometry.py')
+                  if mode == 'assist' and key in STAGES else area / 'infer.py')
+    with TemporaryDirectory(prefix='guide39-',dir=settings.data_dir) as folder:
+        src=Path(folder)/'photo.jpg';out=Path(folder)/'result.json';src.write_bytes(data)
+        cmd=[str(ROOT/'.venv-gpu/Scripts/python.exe'),'-B','-X','utf8',str(worker),mode,'--image',str(src),'--output',str(out),'--key',key]
+        env=dict(os.environ,HF_HUB_OFFLINE='1',HF_HUB_DISABLE_TELEMETRY='1',WANDB_MODE='disabled',DO_NOT_TRACK='1')
+        try:r=subprocess.run(cmd,cwd=ROOT,env=env,capture_output=True,timeout=90,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        except subprocess.TimeoutExpired:raise HTTPException(503,'Photo analysis timed out')
+        except OSError:raise HTTPException(503,'Local photo worker is not available')
+        if r.returncode or not out.exists():raise HTTPException(503,'Photo analysis unavailable')
+        try:
+            result=json.loads(out.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            raise HTTPException(503,'Invalid analysis contract')
+        if not isinstance(result,dict) or result.get('can_advance') is not False:raise HTTPException(503,'Invalid analysis contract')
+        if mode == 'parts' and (result.get('source') != 'model' or result.get('product_number') != key
+                                or not result.get('model_version') or not isinstance(result.get('visible_parts'), list)):
+            raise HTTPException(503,'Invalid part analysis result')
+        return result
+def router(settings,auth):
+    route=APIRouter()
+    @route.get('/v1/guide-search',dependencies=auth)
+    def search(q:str='',category:str=''):
+        return dict(items=catalog(q[:100],category),scope='registered_catalog_only')
+    async def upload(image):
+        if not settings.enable_guide_assist:raise HTTPException(503,'Local photo features are disabled')
+        raw=await image.read(settings.max_upload_bytes+1)
+        if len(raw)>settings.max_upload_bytes:raise HTTPException(413,'Image too large')
+        return normalize_image(raw,image.content_type,settings.max_image_pixels)[0]
+    @route.post('/v1/guide-search/photo',dependencies=auth)
+    async def photo(image:UploadFile=File(...)):
+        data=await upload(image);return await run_in_threadpool(infer,settings,data,'search')
+    @route.post('/v1/guide-parts/photo', dependencies=auth)
+    async def find_parts(image: UploadFile = File(...), product_number: str = Form(...),
+                         input_origin: Literal['camera','gallery','diagnostic_synthetic','unspecified'] = Form('unspecified')):
+        if product_number != PRODUCT:
+            raise HTTPException(422, 'Part lookup is not available for this product')
+        data = await upload(image)
+        result = await run_in_threadpool(infer, settings, data, 'parts', product_number)
+        matches = manual_matches(result)
+        return dict(source=result['source'], model_version=result['model_version'], product_number=product_number,
+                    status='candidates' if matches else 'uncertain', part_matches=matches,
+                    input_origin=input_origin, real_photo_validated=False, can_advance=False)
+    @route.post('/v1/guide-assist',dependencies=auth)
+    async def check(image: UploadFile = File(...), model_key: str = Form(...),
+                    input_origin: Literal['camera','gallery','diagnostic_synthetic','unspecified'] = Form('unspecified')):
+        data = await upload(image)
+        result = await run_in_threadpool(infer, settings, data, 'assist', model_key)
+        if model_key in STAGES:
+            result['part_matches'] = manual_matches(result, model_key)
+        return {**result, 'input_origin': input_origin}
+    return route

@@ -1,0 +1,11 @@
+# Use together with compose.yaml. EC2 IAM role supplies S3 credentials.
+# Place an HTTPS reverse proxy in front of the loopback-only API.
+services:
+  api:
+    environment:
+      APP_ENV: production
+      STORAGE_BACKEND: s3
+      S3_BUCKET: ${S3_BUCKET:?Set a private team-owned bucket}
+      AWS_REGION: ${AWS_REGION:-ap-northeast-2}
+      ENABLE_FIXTURES: "false"
+      API_KEY: ${API_KEY:?Set a random API key with at least 32 characters}

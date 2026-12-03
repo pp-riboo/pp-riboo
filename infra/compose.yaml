@@ -1,0 +1,37 @@
+name: yaneodo
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: yaneodo
+      MARIADB_USER: yaneodo
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in infra/.env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in infra/.env}
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  api:
+    build: ../server
+    environment:
+      APP_ENV: development
+      DATABASE_URL: mysql+pymysql://yaneodo:${DB_PASSWORD}@db:3306/yaneodo?charset=utf8mb4
+      STORAGE_BACKEND: local
+      DATA_DIR: /srv/api/var
+      ENABLE_FIXTURES: ${ENABLE_FIXTURES:-false}
+      API_KEY: ${API_KEY:-}
+    volumes:
+      - captures:/srv/api/var
+    ports:
+      - 127.0.0.1:8000:8000
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  mariadb-data:
+  captures:

@@ -1,0 +1,71 @@
+{
+  "id": "paper-plane",
+  "title": "종이비행기",
+  "category": "origami",
+  "content_status": "basic_guide",
+  "final_project_selection": false,
+  "steps": [
+    {
+      "id": "paper-plane-01",
+      "title": "왼쪽 모서리 접기",
+      "instruction": "세로 중앙을 짚고, 왼쪽 위 모서리를 가운데로 접어요.",
+      "model_key": "paper-plane-01",
+      "index": 1,
+      "normal": "paper-plane-01-normal"
+    },
+    {
+      "id": "paper-plane-02",
+      "title": "오른쪽도 똑같이",
+      "instruction": "오른쪽 위 모서리도 가운데에 맞춰요. 두 변이 만나요.",
+      "model_key": "paper-plane-02",
+      "index": 2,
+      "normal": "paper-plane-02-normal"
+    },
+    {
+      "id": "paper-plane-03",
+      "title": "왼쪽을 한 번 더",
+      "instruction": "왼쪽 바깥 변을 가운데로 좁혀 접어요.",
+      "model_key": "paper-plane-03",
+      "index": 3,
+      "normal": "paper-plane-03-normal"
+    },
+    {
+      "id": "paper-plane-04",
+      "title": "오른쪽을 한 번 더",
+      "instruction": "오른쪽도 같은 폭으로 접어 뾰족한 앞부분을 만들어요.",
+      "model_key": "paper-plane-04",
+      "index": 4,
+      "normal": "paper-plane-04-normal"
+    },
+    {
+      "id": "paper-plane-05",
+      "title": "가운데에서 반으로",
+      "instruction": "접은 부분이 안쪽으로 오도록 세로 중앙에서 반으로 접어요.",
+      "model_key": "paper-plane-05",
+      "index": 5,
+      "normal": "paper-plane-05-normal"
+    },
+    {
+      "id": "paper-plane-06",
+      "title": "첫 날개 펼치기",
+      "instruction": "가운데 몸통을 조금 남기고 한쪽 날개를 옆으로 펼쳐요.",
+      "model_key": "paper-plane-06",
+      "index": 6,
+      "normal": "paper-plane-06-normal"
+    },
+    {
+      "id": "paper-plane-07",
+      "title": "반대쪽 날개 펼치기",
+      "instruction": "반대 날개도 같은 높이로 펼치면 비행기가 돼요.",
+      "model_key": "paper-plane-07",
+      "index": 7,
+      "normal": "paper-plane-07-normal"
+    }
+  ],
+  "source": "Project-authored geometry and instructions for basic folds",
+  "color": [
+    0.32,
+    0.55,
+    0.83
+  ]
+}

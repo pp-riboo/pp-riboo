@@ -1,0 +1,199 @@
+{
+  "id": "lego-21340-comet",
+  "title": "혜성 장식 만들기",
+  "product_number": "21340",
+  "content_version": "comet-guide-1",
+  "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6463117.pdf",
+  "manual_page": 30,
+  "scope": "Book 2, step35 substeps1-5 and attachment; panel steps1-34 are prerequisite, not part of this lesson.",
+  "steps": [
+    {
+      "id": "comet-01",
+      "index": 1,
+      "title": "둥근 받침 준비",
+      "instruction": "검은 원형 받침을 놓아 주세요. 돌기가 있는 면이 위를 향해요.",
+      "part_label": "검은 원형 받침 1개",
+      "repair": "검은 원형 받침을 가운데에 놓아 주세요.",
+      "model_key": "comet-step-01",
+      "normal": "step-01-normal.png",
+      "missing": "step-01-missing.png",
+      "video": "step-01-repair.mp4",
+      "animation_key": "repair",
+      "part_ids": [
+        "root/6/177/6"
+      ],
+      "assembly_part_ids": [
+        "root/6/177/6"
+      ],
+      "manual_page": 30,
+      "bbox": {
+        "x": 0.11875,
+        "y": 0.121875,
+        "width": 0.75625,
+        "height": 0.7609375
+      }
+    },
+    {
+      "id": "comet-02",
+      "index": 2,
+      "title": "연결 부품 세 개",
+      "instruction": "검은 연결 부품 3개를 원형 받침 가장자리에 놓고 눌러 주세요.",
+      "part_label": "검은 연결 부품 3개",
+      "repair": "비어 있는 자리에 검은 연결 부품을 눌러 끼워 주세요.",
+      "model_key": "comet-step-02",
+      "normal": "step-02-normal.png",
+      "missing": "step-02-missing.png",
+      "video": "step-02-repair.mp4",
+      "animation_key": "repair",
+      "part_ids": [
+        "root/6/177/8"
+      ],
+      "assembly_part_ids": [
+        "root/6/177/8",
+        "root/6/177/9",
+        "root/6/177/10"
+      ],
+      "manual_page": 30,
+      "bbox": {
+        "x": 0.296875,
+        "y": 0.11875,
+        "width": 0.3671875,
+        "height": 0.084375
+      }
+    },
+    {
+      "id": "comet-03",
+      "index": 3,
+      "title": "하얀 꼬리 붙이기",
+      "instruction": "흰 원형 부품 2개를 포개고, 긴 꼬리 부품을 옆으로 연결해요.",
+      "part_label": "흰 원형 2개 · 긴 꼬리 1개",
+      "repair": "긴 흰색 꼬리를 받침 옆 연결 부위에 맞춰 주세요.",
+      "model_key": "comet-step-03",
+      "normal": "step-03-normal.png",
+      "missing": "step-03-missing.png",
+      "video": "step-03-repair.mp4",
+      "animation_key": "repair",
+      "part_ids": [
+        "root/6/177/14"
+      ],
+      "assembly_part_ids": [
+        "root/6/177/12",
+        "root/6/177/13",
+        "root/6/177/14"
+      ],
+      "manual_page": 30,
+      "bbox": {
+        "x": 0.103125,
+        "y": 0.428125,
+        "width": 0.5921875,
+        "height": 0.175
+      }
+    },
+    {
+      "id": "comet-04",
+      "index": 4,
+      "title": "노란 테두리 두르기",
+      "instruction": "꼬리 위에 작은 흰 부품을 더하고, 노란 곡선 4개를 둘러 주세요.",
+      "part_label": "작은 흰 부품 1개 · 노란 곡선 4개",
+      "repair": "빠진 노란 곡선을 둥근 테두리와 이어지도록 끼워 주세요.",
+      "model_key": "comet-step-04",
+      "normal": "step-04-normal.png",
+      "missing": "step-04-missing.png",
+      "video": "step-04-repair.mp4",
+      "animation_key": "repair",
+      "part_ids": [
+        "root/6/177/18"
+      ],
+      "assembly_part_ids": [
+        "root/6/177/16",
+        "root/6/177/17",
+        "root/6/177/18",
+        "root/6/177/19",
+        "root/6/177/20"
+      ],
+      "manual_page": 30,
+      "bbox": {
+        "x": 0.73125,
+        "y": 0.3453125,
+        "width": 0.178125,
+        "height": 0.1625
+      }
+    },
+    {
+      "id": "comet-05",
+      "index": 5,
+      "title": "둥근 덮개 마무리",
+      "instruction": "가운데에 흰 원형 덮개를 얹고 살짝 눌러요. 혜성 장식이 완성돼요.",
+      "part_label": "흰 원형 덮개 1개",
+      "repair": "가운데 흰 원형 덮개를 아래쪽 연결부에 맞춰 눌러 주세요.",
+      "model_key": "comet-step-05",
+      "normal": "step-05-normal.png",
+      "missing": "step-05-missing.png",
+      "video": "step-05-repair.mp4",
+      "animation_key": "repair",
+      "part_ids": [
+        "root/6/177/22"
+      ],
+      "assembly_part_ids": [
+        "root/6/177/22"
+      ],
+      "manual_page": 31,
+      "bbox": {
+        "x": 0.6375,
+        "y": 0.378125,
+        "width": 0.2421875,
+        "height": 0.2421875
+      }
+    },
+    {
+      "id": "comet-06",
+      "index": 6,
+      "title": "밤하늘에 연결하기",
+      "instruction": "설명서 34번까지 만든 패널의 파란 연결 핀에 혜성 장식을 꽂아요.",
+      "part_label": "완성한 혜성 · 준비된 패널",
+      "repair": "완성한 혜성을 패널 오른쪽의 파란 연결 핀에 꽂아 주세요.",
+      "model_key": "comet-step-06",
+      "normal": "step-06-normal.png",
+      "missing": "step-06-missing.png",
+      "video": "step-06-repair.mp4",
+      "animation_key": "repair",
+      "part_ids": [
+        "root/6/177/6",
+        "root/6/177/8",
+        "root/6/177/9",
+        "root/6/177/10",
+        "root/6/177/12",
+        "root/6/177/13",
+        "root/6/177/14",
+        "root/6/177/16",
+        "root/6/177/17",
+        "root/6/177/18",
+        "root/6/177/19",
+        "root/6/177/20",
+        "root/6/177/22"
+      ],
+      "assembly_part_ids": [
+        "root/6/177/6",
+        "root/6/177/8",
+        "root/6/177/9",
+        "root/6/177/10",
+        "root/6/177/12",
+        "root/6/177/13",
+        "root/6/177/14",
+        "root/6/177/16",
+        "root/6/177/17",
+        "root/6/177/18",
+        "root/6/177/19",
+        "root/6/177/20",
+        "root/6/177/22"
+      ],
+      "manual_page": 31,
+      "bbox": {
+        "x": 0.26875,
+        "y": 0.2515625,
+        "width": 0.45,
+        "height": 0.184375
+      }
+    }
+  ]
+}

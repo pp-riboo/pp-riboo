@@ -1,0 +1,614 @@
+{
+  "product": "31040",
+  "title": "사막의 오프로드 자동차",
+  "model_key": "car-31040",
+  "parts": 65,
+  "manual_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6145904.pdf",
+  "source_author": "Philippe Hurbain / Philo",
+  "source_license": "CCAL 2.0",
+  "scope": "Complete primary vehicle; official manual steps 1–21. Alternative vehicles excluded.",
+  "instruction_mapping_reviewed": true,
+  "ai_validation_available": false,
+  "steps": [
+    {
+      "index": 1,
+      "title": "차체 바닥 만들기",
+      "instruction": "돌기가 아래를 향하도록 바닥을 뒤집어 시작해요.",
+      "manual_page": 2,
+      "part_ids": [
+        "root/7",
+        "root/8"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": -0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": -0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "아래쪽 받침 연결",
+      "instruction": "빨간 판 두 개와 검은 브래킷을 밑면에 연결해요.",
+      "manual_page": 2,
+      "part_ids": [
+        "root/9",
+        "root/10",
+        "root/11"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": -0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": -0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": -0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "바퀴 축 두 개",
+      "instruction": "앞뒤 축이 나란한지 확인해 주세요.",
+      "manual_page": 3,
+      "part_ids": [
+        "root/13",
+        "root/14"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": -0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": -0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "차체를 뒤집고 보강",
+      "instruction": "차체를 바로 놓고 노란 판과 회색 판을 끼워요.",
+      "manual_page": 3,
+      "part_ids": [
+        "root/15",
+        "root/16",
+        "root/17",
+        "root/18"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "앞 범퍼 끼우기",
+      "instruction": "회색 범퍼를 앞쪽 연결부에 끼워요.",
+      "manual_page": 4,
+      "part_ids": [
+        "root/19"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": -0.03
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "빨간 차체 얹기",
+      "instruction": "앞뒤 펜더와 가운데 빨간 판을 눌러요.",
+      "manual_page": 4,
+      "part_ids": [
+        "root/21",
+        "root/22",
+        "root/23"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "title": "전조등과 그릴",
+      "instruction": "브래킷에 그릴·투명 전조등을 붙여 앞에 연결해요.",
+      "manual_page": 5,
+      "part_ids": [
+        "root/25",
+        "root/26",
+        "root/27",
+        "root/28"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": -0.03
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -0.03
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -0.03
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -0.03
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "title": "운전석 바닥과 뒷벽",
+      "instruction": "노란 판·회색 판과 빨간 뒷벽을 더해요.",
+      "manual_page": 5,
+      "part_ids": [
+        "root/29",
+        "root/30",
+        "root/31",
+        "root/32"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "title": "양옆 차체 연결",
+      "instruction": "양옆 빨간 판이 같은 높이인지 확인해요.",
+      "manual_page": 6,
+      "part_ids": [
+        "root/34",
+        "root/35"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "title": "뒷벽 받침 쌓기",
+      "instruction": "검은 브래킷과 작은 판 두 개를 뒤쪽에 끼워요.",
+      "manual_page": 6,
+      "part_ids": [
+        "root/36",
+        "root/37",
+        "root/38"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "title": "기둥과 뒤 창문",
+      "instruction": "기둥 두 개와 검은 투명 창을 연결해요.",
+      "manual_page": 7,
+      "part_ids": [
+        "root/40",
+        "root/41",
+        "root/42"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "title": "운전석 시트",
+      "instruction": "베이지색 좌석 두 개를 같은 방향으로 놓아요.",
+      "manual_page": 7,
+      "part_ids": [
+        "root/43",
+        "root/44"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "title": "앞 창문과 보닛",
+      "instruction": "검은 투명 창 두 개와 빨간 보닛을 연결해요.",
+      "manual_page": 8,
+      "part_ids": [
+        "root/46",
+        "root/47",
+        "root/48",
+        "root/49"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "title": "노란 보조등 네 개",
+      "instruction": "노란 등 두 개씩을 브래킷에 붙여 앞에 달아요.",
+      "manual_page": 8,
+      "part_ids": [
+        "root/50",
+        "root/51",
+        "root/52",
+        "root/53",
+        "root/54",
+        "root/55"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": -0.03
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -0.03
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -0.03
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -0.03
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -0.03
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -0.03
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "title": "지붕 테두리",
+      "instruction": "검은 타일과 그릴로 지붕 가장자리를 연결해요.",
+      "manual_page": 9,
+      "part_ids": [
+        "root/57",
+        "root/58",
+        "root/59"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "title": "보조등 위 고정",
+      "instruction": "빨간 클립 두 개가 위를 향하게 끼워요.",
+      "manual_page": 9,
+      "part_ids": [
+        "root/60",
+        "root/61"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "title": "루프 랙 올리기",
+      "instruction": "회색 사다리 모양 루프 랙을 위에 놓아요.",
+      "manual_page": 10,
+      "part_ids": [
+        "root/63"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0.026,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "title": "뒤 범퍼 만들기",
+      "instruction": "빨간 판과 검은 곡선 두 개로 뒤 범퍼를 만들어요.",
+      "manual_page": 10,
+      "part_ids": [
+        "root/64",
+        "root/65",
+        "root/66"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0.03
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0.03
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0.03
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "title": "후미등과 예비 바퀴",
+      "instruction": "빨간 후미등과 가운데 예비 바퀴를 붙여요.",
+      "manual_page": 11,
+      "part_ids": [
+        "root/68",
+        "root/69",
+        "root/70"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0.03
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0.03
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0.03
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "title": "안테나와 파란 장치",
+      "instruction": "안테나와 파란 장치를 뒤쪽에 달아요.",
+      "manual_page": 11,
+      "part_ids": [
+        "root/71",
+        "root/72"
+      ],
+      "offsets": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0.03
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0.03
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "title": "타이어와 휠 완성",
+      "instruction": "타이어에 휠을 넣은 뒤 네 바퀴를 축에 끼워요.",
+      "manual_page": 12,
+      "part_ids": [
+        "root/74",
+        "root/75",
+        "root/76",
+        "root/77",
+        "root/78",
+        "root/79",
+        "root/80",
+        "root/81"
+      ],
+      "offsets": [
+        {
+          "x": 0.03,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0.03,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0.03,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0.03,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -0.03,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -0.03,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -0.03,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -0.03,
+          "y": 0,
+          "z": 0
+        }
+      ]
+    }
+  ]
+}

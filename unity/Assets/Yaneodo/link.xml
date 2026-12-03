@@ -1,0 +1,6 @@
+<linker>
+  <!-- CreatePrimitive(Cylinder) adds this native component before FoldModel removes it. -->
+  <assembly fullname="UnityEngine.PhysicsModule">
+    <type fullname="UnityEngine.CapsuleCollider" preserve="all" />
+  </assembly>
+</linker>

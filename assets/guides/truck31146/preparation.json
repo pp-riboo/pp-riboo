@@ -1,0 +1,31 @@
+{
+  "product_number": "31146",
+  "work_id": "lego-31146-main",
+  "build": "flatbed truck with helicopter",
+  "selection_basis": "user product link",
+  "manual_id": "6497655",
+  "manual_pages": 68,
+  "ldraw_listing": "https://forums.ldraw.org/thread-28137.html",
+  "ldraw_attachment": "https://forums.ldraw.org/attachment.php?aid=11464",
+  "ldraw_download_status": "login_or_permission_required; no MPD acquired",
+  "ldraw_imported": false,
+  "model_trained_for_this_product": false,
+  "app_analysis_enabled": false,
+  "substitutions_reported_by_author": [
+    {
+      "model_part": "4600",
+      "specified_part": "67687"
+    },
+    {
+      "model_part": "14682",
+      "specified_part": "65571"
+    },
+    {
+      "model_part": "21445",
+      "specified_part": "66897"
+    }
+  ],
+  "manual_mapping_reviewed": false,
+  "user_identity_submitted": false,
+  "training_sources": []
+}

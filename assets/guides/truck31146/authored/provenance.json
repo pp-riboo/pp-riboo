@@ -1,0 +1,45 @@
+{
+  "source_kind": "manual_reconstruction",
+  "whole_omr_acquired": false,
+  "manual_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf",
+  "manual_pages": [
+    4,
+    5
+  ],
+  "reviewed": true,
+  "physical_fit_verified": false,
+  "source_sha256": "4d742884689495b6185ffcaa2597454455d1b98fc410b32880fbc40044bde42f",
+  "dependency_sha256": {
+    "4304.dat": "5ed8033f1effdaf08901ac8ac034fec3a4bf135c6470ca86e413c60b0a7f011d",
+    "s/99206s01.dat": "7965cbc54454d09c7ae25b63cd45ec1cc843b578c5e5fc0426bab9555d502e09",
+    "3-16cyli.dat": "f50d12a37a22ae4a5f37a017b8e39d1e729577b0a4aa376ca685b210806b49c8",
+    "3-16edge.dat": "c08dd83bb7fe90b61f7cd0b10ebef0d9a9ba33b497676dedd2e2e968cb8248f9",
+    "5-16edge.dat": "17a9ae47e68e98286d27fc7be4a48e1110d1cae0d3abff658f3378a552857fc3",
+    "stud4a.dat": "29e414ab757f2a79073aa0d5d10c4c925da1fc239d20019d7615c06db612e2f6",
+    "4-4edge.dat": "54a52196e421fd1717d291ff52ea57553b1fb238907c1678cc1f1a84c698b1da",
+    "4-4cyli.dat": "4a742c2765b6ebf98245baaf8a160a4ff587fc93d36c8ee2b9074712a2f968c4",
+    "4-4ring3.dat": "1f2835ac308154edc2d6f479d8e742a55be981f6167b20bfa100c195bc0731dd",
+    "rect2p.dat": "faac2b36241a9de0c0108471e59c45734df6c79813332d9cacf97f6391886acc",
+    "recte4.dat": "183b28b7586ffce3049e9248301668b4e16a84671b0f423efd792fb84a969dfe",
+    "box2-7.dat": "e0474c5ad7fb9ff77b67883a5b1e327d028e3eb4e59921a626b4215632dd9f00",
+    "box2-5.dat": "8f297b754f87da1dbe19eec8704a5ce03a23b794ccd7cd015508e3758a206174",
+    "stud.dat": "db037d518d7c08bcdc1f0e7497f4f98e97d99850531dd62d602965520f3bf8f4",
+    "4-4disc.dat": "a00b5547776f61a7389d303616987c76b3c4de86ad8ec32f22857e1bd5e5e40f",
+    "stud2.dat": "5ed3702c7d7000bfac2906f12b74ae312c59194a8e3b504952820c826b51c810",
+    "4-4ring2.dat": "6fb38804b1f5e9bee8c0b80caf1397b09454fc58b048dc19045b6f37c8762ab0",
+    "1-8edge.dat": "50436a0bce461198c342dccbccb658a1bffae13e44b7c48689b158c946c2c2ab",
+    "1-8cyli.dat": "46def63dc8293ad9a2dd1d1a5cb720b9ba883850e65d3280d2093c664a6140c4",
+    "91988.dat": "873411a516fab0f053bbbf77cfd8d9babc64647d6432400a42a0026635debb42",
+    "stud4.dat": "871cdcab26e7f5113488a24c453d6fabda75b275b06de592e0bfaad4292c12a3",
+    "stug4-1x6.dat": "edd68f6fb00f00ae9becee2942097280e5d5744481c2b8ae624942b8ba817ce6",
+    "box5.dat": "ccb7b8a1d36692335b10ea6aa196849afcad4b15331683ed8112a10b50977318",
+    "stug-1x7.dat": "56d3a20fd99045f45521dcf3f30914b174d81f7db148187f6701a0a3199b50e5",
+    "2445.dat": "1a5bb74442dd985894e46af12d0e313856ba08d9d7c6f7ae4fc3b262e6df0942"
+  },
+  "limitations": [
+    "3 of 96 numbered steps mapped",
+    "No actual 31146 photo training or diagnosis",
+    "No original whole-set OMR; no substituted wheel holders",
+    "Reference PDF is local-only; retain LDraw part author/license headers"
+  ]
+}

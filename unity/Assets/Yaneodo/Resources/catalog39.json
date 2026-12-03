@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "id": "lego-31040-car",
+      "title": "오프로드 자동차",
+      "subtitle": "레고 31040 · 21단계",
+      "category": "lego",
+      "product_number": "31040",
+      "cover": "Car33/step-21-normal",
+      "keywords": "자동차 차 오프로드 desert racers car",
+      "destination": "car"
+    },
+    {
+      "id": "lego-21340-comet",
+      "title": "작은 혜성",
+      "subtitle": "레고 21340 · 6단계",
+      "category": "lego",
+      "product_number": "21340",
+      "cover": "Guide32/step-05-normal",
+      "keywords": "우주 혜성 테일 tales space comet",
+      "destination": "comet"
+    },
+    {
+      "id": "lego-31146",
+      "title": "헬리콥터 운송 트럭",
+      "subtitle": "레고 31146 · 설명서 96단계",
+      "category": "lego",
+      "product_number": "31146",
+      "cover": "Truck31146/cover",
+      "keywords": "트럭 헬리콥터 truck helicopter",
+      "destination": "truck"
+    },
+    {
+      "id": "paper-plane",
+      "title": "종이비행기",
+      "subtitle": "직사각형 종이 · 7단계",
+      "category": "origami",
+      "product_number": "",
+      "cover": "Origami39/paper-plane-07-normal",
+      "keywords": "종이접기 비행기 airplane plane",
+      "destination": "paper"
+    },
+    {
+      "id": "paper-house",
+      "title": "작은 집",
+      "subtitle": "정사각형 종이 · 3단계",
+      "category": "origami",
+      "product_number": "",
+      "cover": "Origami39/paper-house-03-normal",
+      "keywords": "종이접기 집 house home",
+      "destination": "paper"
+    },
+    {
+      "id": "paper-kite",
+      "title": "연 모양",
+      "subtitle": "정사각형 종이 · 2단계",
+      "category": "origami",
+      "product_number": "",
+      "cover": "Origami39/paper-kite-02-normal",
+      "keywords": "종이접기 연 모양",
+      "destination": "paper"
+    },
+    {
+      "id": "paper-letter",
+      "title": "모서리 편지",
+      "subtitle": "정사각형 종이 · 4단계",
+      "category": "origami",
+      "product_number": "",
+      "cover": "Origami39/paper-letter-04-normal",
+      "keywords": "종이접기 모서리 편지",
+      "destination": "paper"
+    }
+  ]
+}

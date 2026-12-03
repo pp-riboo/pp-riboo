@@ -1,0 +1,8 @@
+# Install with --target research/improvement_round/.deps --no-deps in this project.
+# numpy, Pillow, python-dateutil and packaging already exist in the project venv.
+matplotlib==3.10.8
+kiwisolver==1.5.1
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+pyparsing==3.3.3

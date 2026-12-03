@@ -1,0 +1,31 @@
+{
+  "id": "paper-kite",
+  "title": "연 모양",
+  "category": "origami",
+  "content_status": "basic_guide",
+  "final_project_selection": false,
+  "steps": [
+    {
+      "id": "paper-kite-01",
+      "title": "왼쪽 변 접기",
+      "instruction": "종이를 마름모로 놓고 아래 꼭짓점을 기준으로 왼쪽 변을 가운데로 접어요.",
+      "model_key": "paper-kite-01",
+      "index": 1,
+      "normal": "paper-kite-01-normal"
+    },
+    {
+      "id": "paper-kite-02",
+      "title": "오른쪽 변 맞추기",
+      "instruction": "오른쪽 변도 가운데로 접어 길쭉한 연 모양을 만들어요.",
+      "model_key": "paper-kite-02",
+      "index": 2,
+      "normal": "paper-kite-02-normal"
+    }
+  ],
+  "source": "Project-authored geometry and instructions for basic folds",
+  "color": [
+    0.3,
+    0.65,
+    0.48
+  ]
+}

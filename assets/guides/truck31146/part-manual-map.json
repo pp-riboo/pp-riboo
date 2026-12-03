@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "booklet_id": "6497655",
+  "manual_sha256": "a2606bfae30236c3adfeb0fe20b1e4c287c90eb8d4f76c4ee4396c43ec4b4621",
+  "scope": "Verified added-part callouts for six LDraw designs in the main truck and helicopter booklet. Geometry instance IDs exist only for the first three truck steps.",
+  "inventory_reference": {"booklet_id": "6497657", "pages": [30, 31], "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497657.pdf"},
+  "designs": [
+    {
+      "design_id": "3001", "part_name": "2×4 브릭",
+      "colours": [
+        {"color_code": 4, "color_name": "빨강", "element_id": "300121", "inventory_page": 30, "callout_xref": 1062,
+         "uses": [{"step_id":"truck-56","quantity":1}]}
+      ]
+    },
+    {
+      "design_id": "3031", "part_name": "4×4 판",
+      "colours": [
+        {"color_code": 0, "color_name": "검정", "element_id": "4243819", "inventory_page": 30, "callout_xref": 324,
+         "uses": [{"step_id":"truck-10","quantity":1}]}
+      ]
+    },
+    {
+      "design_id": "4304", "part_name": "측면에 돌기 2개가 있는 2×2 받침",
+      "colours": [
+        {"color_code": 4, "color_name": "빨강", "element_id": "6469446", "inventory_page": 30, "callout_xref": 261,
+         "uses": [{"step_id":"truck-01","quantity":1,"instance_id":"truck31146-part-001"}]}
+      ]
+    },
+    {
+      "design_id": "91988", "part_name": "2×14 긴 판",
+      "colours": [
+        {"color_code": 71, "color_name": "밝은 회색", "element_id": "4662161", "inventory_page":31, "callout_xref":293,
+         "uses": [{"step_id":"truck-02","quantity":1,"instance_id":"truck31146-part-002"}]}
+      ]
+    },
+    {
+      "design_id": "2445", "part_name": "2×12 긴 판",
+      "colours": [
+        {"color_code":0,"color_name":"검정","element_id":"244526","inventory_page":30,"callout_xref":3124,
+         "uses":[{"step_id":"truck-03","quantity":1,"instance_id":"truck31146-part-003"},{"step_id":"truck-46","quantity":1}]}
+      ]
+    },
+    {
+      "design_id": "3023", "part_name": "1×2 판",
+      "colours": [
+        {"color_code":4,"color_name":"빨강","element_id":"302321","inventory_page":30,"callout_xref":3125,
+         "uses":[{"step_id":"truck-04","quantity":1},{"step_id":"truck-05","quantity":1},{"step_id":"truck-16","quantity":2}]},
+        {"color_code":72,"color_name":"진한 회색","element_id":"4211063","inventory_page":31,"callout_xref":3133,
+         "uses":[{"step_id":"truck-07","quantity":1},{"step_id":"truck-19","quantity":1},{"step_id":"truck-34","quantity":1},{"step_id":"truck-48","quantity":1}]},
+        {"color_code":0,"color_name":"검정","element_id":"302326","inventory_page":30,"callout_xref":3177,
+         "uses":[{"step_id":"truck-29","quantity":2},{"step_id":"truck-30","quantity":2}]},
+        {"color_code":15,"color_name":"흰색","element_id":"302301","inventory_page":30,"callout_xref":3214,
+         "uses":[{"step_id":"helicopter-02","quantity":2},{"step_id":"helicopter-07","quantity":1}]}
+      ]
+    }
+  ]
+}

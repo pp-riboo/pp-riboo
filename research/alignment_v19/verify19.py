@@ -1,0 +1,22 @@
+"""Verify unchanged selection, real encoder updates, metrics and sequence-level uncertainty."""
+from utils19 import *
+from detector import Detector
+from view_model import ViewEncoder
+from score_external import summarize
+
+def main():
+ setup();out=ROOT/'results';selection=read(out/'selection-before-external.json');start=read(out/'external-inference-start.json');score=read(out/'external-scoring-start.json');complete=read(out/'external-inference-complete.json');assert start['selection_sha256']==sha(out/'selection-before-external.json');assert start['protocol_sha256']==sha(ROOT/'protocol.json');assert start['recipe_sha256']==sha(ROOT/'recipe.json');assert score['source_sha256']==sha(ROOT/'score_external.py');assert score['frozen_predictions_sha256']==sha(out/'external-predictions.json');assert complete['predictions_sha256']==score['frozen_predictions_sha256']
+ for key,name in [('inference_source_sha256','predict_external.py'),('pipeline_source_sha256','pipeline19.py'),('baseline_source_sha256','baseline18.py'),('renderer_sha256','render19.py')]:assert start[key]==sha(ROOT/name)
+ for name in ['detector.pt','view.pt']:assert sha(out/name)==selection['checkpoints'][name]
+ for name,h in selection['v18_checkpoints'].items():assert sha(R/'external_v18/results'/name)==h
+ initial_detector=torch.load(R/'calibration_v15/results/segmentation.pt',weights_only=True,map_location='cpu')['state'];current_detector=torch.load(out/'detector.pt',weights_only=True,map_location='cpu')['state'];detdelta=[float((current_detector[k]-v).abs().max()) for k,v in initial_detector.items() if k.startswith(('stem','layer')) and v.is_floating_point()];initial_view=ViewEncoder(pretrained=True).encoder.state_dict();current_view=torch.load(out/'view.pt',weights_only=True,map_location='cpu')['state'];viewdelta=[float((current_view['encoder.'+k]-v).abs().max()) for k,v in initial_view.items() if v.is_floating_point()];assert sum(v>0 for v in detdelta)==45;assert sum(v>0 for v in viewdelta)==60;assert len(read(out/'detector-history.json'))==30 and len(read(out/'view-history.json'))==30
+ pred=read(out/'external-predictions.json');per=read(out/'external-per-image-metrics.json');metrics=read(out/'external-metrics.json')['methods'];expected={r['name'] for r in read(ROOT/'source/selection.json')['files'] if r['split']=='external' and '/image/' in r['name']}
+ for name,rows in pred.items():
+  assert len(rows)==288 and {r['path'].removeprefix('public/mobilebrick/') for r in rows}==expected;assert all(r['can_advance'] is False for r in rows);assert summarize(per[name])==metrics[name]['all'];assert all(r['error_flag']==(r['error_score']>=selection['v18_error_threshold']) for r in rows)
+  for r in rows:
+   if name=='v19':assert r['view_supported']==bool(r['crop']['found'] and selection['gate'] is not None and r['similarity']>=selection['gate']['threshold'])
+ sequences=sorted(metrics['v19']['by_sequence']);rng=np.random.default_rng(20261129);index=rng.integers(0,len(sequences),size=(5000,len(sequences)));intervals={}
+ for title,key,sign in [('foreground_iou_gain','mean_foreground_iou',1),('view_error_reduction_deg','view_mean_deg',-1),('joint_success_gain_fraction','joint_mask_half_and_view30',1)]:
+  delta=np.array([sign*(metrics['v19']['by_sequence'][s][key]-metrics['v18']['by_sequence'][s][key]) for s in sequences]);delta=delta/16 if key=='joint_mask_half_and_view30' else delta;bootstrap=delta[index].mean(1);intervals[title]={'mean_delta':float(delta.mean()),'paired_sequence_bootstrap95percent':[float(x) for x in np.quantile(bootstrap,[.025,.975])]}
+ dump(out/'paired-sequence-uncertainty.json',{'unit':'18whole object sequences, not288 independent frames','replicates':5000,'seed':20261129,'v19_minus_v18_improvement':intervals});dump(out/'verification.json',{'passed':True,'encoder_tensors_changed':{'object_detector':45,'view_encoder':60},'epochs_total':60,'checkpoint_and_source_locks_unchanged':True,'v18_checkpoints_unchanged':True,'old_test_labels_used_for_training':False,'new_test_gt_opened_only_after_predictions_saved':score['gt_access_started_after_prediction_completion'],'prediction_records_verified':sum(len(v) for v in pred.values()),'normal_defect_score_warning':'No error labels in MobileBrick; warning counts are diagnostic, not validated assembly false-positive performance.','external_retuning':False,'automatic_approval_enabled':False});print('v19 verification passed',intervals,flush=True)
+if __name__=='__main__':main()

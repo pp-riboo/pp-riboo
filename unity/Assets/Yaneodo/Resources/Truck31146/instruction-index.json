@@ -1,0 +1,1267 @@
+{
+  "schema_version": 1,
+  "product_number": "31146",
+  "variant": "main",
+  "manual_sha256": "a2606bfae30236c3adfeb0fe20b1e4c287c90eb8d4f76c4ee4396c43ec4b4621",
+  "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf",
+  "whole_omr_acquired": false,
+  "page_index_method": "PDF 26pt numbered headings; contiguous sequence validated",
+  "instruction_image_redistribution_permitted": false,
+  "steps": [
+    {
+      "id": "truck-01",
+      "component": "truck",
+      "manual_step": 1,
+      "pdf_pages": [
+        4
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=4",
+      "model_key": "truck31146-step-01",
+      "added_part_ids": [
+        "truck31146-part-001"
+      ],
+      "mapping_status": "visually_reviewed_partial",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-02",
+      "component": "truck",
+      "manual_step": 2,
+      "pdf_pages": [
+        5
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=5",
+      "model_key": "truck31146-step-02",
+      "added_part_ids": [
+        "truck31146-part-002"
+      ],
+      "mapping_status": "visually_reviewed_partial",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-03",
+      "component": "truck",
+      "manual_step": 3,
+      "pdf_pages": [
+        5
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=5",
+      "model_key": "truck31146-step-03",
+      "added_part_ids": [
+        "truck31146-part-003"
+      ],
+      "mapping_status": "visually_reviewed_partial",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-04",
+      "component": "truck",
+      "manual_step": 4,
+      "pdf_pages": [
+        6
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=6",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-05",
+      "component": "truck",
+      "manual_step": 5,
+      "pdf_pages": [
+        6
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=6",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-06",
+      "component": "truck",
+      "manual_step": 6,
+      "pdf_pages": [
+        7
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=7",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-07",
+      "component": "truck",
+      "manual_step": 7,
+      "pdf_pages": [
+        8
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=8",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-08",
+      "component": "truck",
+      "manual_step": 8,
+      "pdf_pages": [
+        8
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=8",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-09",
+      "component": "truck",
+      "manual_step": 9,
+      "pdf_pages": [
+        9
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=9",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-10",
+      "component": "truck",
+      "manual_step": 10,
+      "pdf_pages": [
+        9
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=9",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-11",
+      "component": "truck",
+      "manual_step": 11,
+      "pdf_pages": [
+        10
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=10",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-12",
+      "component": "truck",
+      "manual_step": 12,
+      "pdf_pages": [
+        10
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=10",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-13",
+      "component": "truck",
+      "manual_step": 13,
+      "pdf_pages": [
+        11
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=11",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-14",
+      "component": "truck",
+      "manual_step": 14,
+      "pdf_pages": [
+        12
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=12",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-15",
+      "component": "truck",
+      "manual_step": 15,
+      "pdf_pages": [
+        13
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=13",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-16",
+      "component": "truck",
+      "manual_step": 16,
+      "pdf_pages": [
+        14
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=14",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-17",
+      "component": "truck",
+      "manual_step": 17,
+      "pdf_pages": [
+        14
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=14",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-18",
+      "component": "truck",
+      "manual_step": 18,
+      "pdf_pages": [
+        15
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=15",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-19",
+      "component": "truck",
+      "manual_step": 19,
+      "pdf_pages": [
+        16
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=16",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-20",
+      "component": "truck",
+      "manual_step": 20,
+      "pdf_pages": [
+        17
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=17",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-21",
+      "component": "truck",
+      "manual_step": 21,
+      "pdf_pages": [
+        17
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=17",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-22",
+      "component": "truck",
+      "manual_step": 22,
+      "pdf_pages": [
+        17
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=17",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-23",
+      "component": "truck",
+      "manual_step": 23,
+      "pdf_pages": [
+        18
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=18",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-24",
+      "component": "truck",
+      "manual_step": 24,
+      "pdf_pages": [
+        18
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=18",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-25",
+      "component": "truck",
+      "manual_step": 25,
+      "pdf_pages": [
+        18
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=18",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-26",
+      "component": "truck",
+      "manual_step": 26,
+      "pdf_pages": [
+        19
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=19",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-27",
+      "component": "truck",
+      "manual_step": 27,
+      "pdf_pages": [
+        19
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=19",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-28",
+      "component": "truck",
+      "manual_step": 28,
+      "pdf_pages": [
+        20
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=20",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-29",
+      "component": "truck",
+      "manual_step": 29,
+      "pdf_pages": [
+        21
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=21",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-30",
+      "component": "truck",
+      "manual_step": 30,
+      "pdf_pages": [
+        22
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=22",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-31",
+      "component": "truck",
+      "manual_step": 31,
+      "pdf_pages": [
+        23
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=23",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-32",
+      "component": "truck",
+      "manual_step": 32,
+      "pdf_pages": [
+        23
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=23",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-33",
+      "component": "truck",
+      "manual_step": 33,
+      "pdf_pages": [
+        24
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=24",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-34",
+      "component": "truck",
+      "manual_step": 34,
+      "pdf_pages": [
+        24
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=24",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-35",
+      "component": "truck",
+      "manual_step": 35,
+      "pdf_pages": [
+        25
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=25",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-36",
+      "component": "truck",
+      "manual_step": 36,
+      "pdf_pages": [
+        25
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=25",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-37",
+      "component": "truck",
+      "manual_step": 37,
+      "pdf_pages": [
+        25
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=25",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-38",
+      "component": "truck",
+      "manual_step": 38,
+      "pdf_pages": [
+        26
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=26",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-39",
+      "component": "truck",
+      "manual_step": 39,
+      "pdf_pages": [
+        26
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=26",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-40",
+      "component": "truck",
+      "manual_step": 40,
+      "pdf_pages": [
+        27
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=27",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-41",
+      "component": "truck",
+      "manual_step": 41,
+      "pdf_pages": [
+        28
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=28",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-42",
+      "component": "truck",
+      "manual_step": 42,
+      "pdf_pages": [
+        29
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=29",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-43",
+      "component": "truck",
+      "manual_step": 43,
+      "pdf_pages": [
+        29
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=29",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-44",
+      "component": "truck",
+      "manual_step": 44,
+      "pdf_pages": [
+        30
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=30",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-45",
+      "component": "truck",
+      "manual_step": 45,
+      "pdf_pages": [
+        30
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=30",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-46",
+      "component": "truck",
+      "manual_step": 46,
+      "pdf_pages": [
+        31
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=31",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-47",
+      "component": "truck",
+      "manual_step": 47,
+      "pdf_pages": [
+        31
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=31",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-48",
+      "component": "truck",
+      "manual_step": 48,
+      "pdf_pages": [
+        32
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=32",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-49",
+      "component": "truck",
+      "manual_step": 49,
+      "pdf_pages": [
+        32
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=32",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-50",
+      "component": "truck",
+      "manual_step": 50,
+      "pdf_pages": [
+        33
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=33",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-51",
+      "component": "truck",
+      "manual_step": 51,
+      "pdf_pages": [
+        34
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=34",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-52",
+      "component": "truck",
+      "manual_step": 52,
+      "pdf_pages": [
+        35
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=35",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-53",
+      "component": "truck",
+      "manual_step": 53,
+      "pdf_pages": [
+        36
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=36",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-54",
+      "component": "truck",
+      "manual_step": 54,
+      "pdf_pages": [
+        37
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=37",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-55",
+      "component": "truck",
+      "manual_step": 55,
+      "pdf_pages": [
+        38
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=38",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-56",
+      "component": "truck",
+      "manual_step": 56,
+      "pdf_pages": [
+        39
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=39",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-57",
+      "component": "truck",
+      "manual_step": 57,
+      "pdf_pages": [
+        40
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=40",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-58",
+      "component": "truck",
+      "manual_step": 58,
+      "pdf_pages": [
+        41
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=41",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-59",
+      "component": "truck",
+      "manual_step": 59,
+      "pdf_pages": [
+        42
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=42",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-60",
+      "component": "truck",
+      "manual_step": 60,
+      "pdf_pages": [
+        43
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=43",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-61",
+      "component": "truck",
+      "manual_step": 61,
+      "pdf_pages": [
+        44
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=44",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-62",
+      "component": "truck",
+      "manual_step": 62,
+      "pdf_pages": [
+        45
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=45",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "truck-63",
+      "component": "truck",
+      "manual_step": 63,
+      "pdf_pages": [
+        46
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=46",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-01",
+      "component": "helicopter",
+      "manual_step": 1,
+      "pdf_pages": [
+        47
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=47",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-02",
+      "component": "helicopter",
+      "manual_step": 2,
+      "pdf_pages": [
+        47
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=47",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-03",
+      "component": "helicopter",
+      "manual_step": 3,
+      "pdf_pages": [
+        48
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=48",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-04",
+      "component": "helicopter",
+      "manual_step": 4,
+      "pdf_pages": [
+        48
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=48",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-05",
+      "component": "helicopter",
+      "manual_step": 5,
+      "pdf_pages": [
+        48
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=48",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-06",
+      "component": "helicopter",
+      "manual_step": 6,
+      "pdf_pages": [
+        49
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=49",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-07",
+      "component": "helicopter",
+      "manual_step": 7,
+      "pdf_pages": [
+        49
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=49",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-08",
+      "component": "helicopter",
+      "manual_step": 8,
+      "pdf_pages": [
+        50
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=50",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-09",
+      "component": "helicopter",
+      "manual_step": 9,
+      "pdf_pages": [
+        50
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=50",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-10",
+      "component": "helicopter",
+      "manual_step": 10,
+      "pdf_pages": [
+        51
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=51",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-11",
+      "component": "helicopter",
+      "manual_step": 11,
+      "pdf_pages": [
+        51
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=51",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-12",
+      "component": "helicopter",
+      "manual_step": 12,
+      "pdf_pages": [
+        52
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=52",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-13",
+      "component": "helicopter",
+      "manual_step": 13,
+      "pdf_pages": [
+        52
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=52",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-14",
+      "component": "helicopter",
+      "manual_step": 14,
+      "pdf_pages": [
+        53
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=53",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-15",
+      "component": "helicopter",
+      "manual_step": 15,
+      "pdf_pages": [
+        53
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=53",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-16",
+      "component": "helicopter",
+      "manual_step": 16,
+      "pdf_pages": [
+        54
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=54",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-17",
+      "component": "helicopter",
+      "manual_step": 17,
+      "pdf_pages": [
+        54
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=54",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-18",
+      "component": "helicopter",
+      "manual_step": 18,
+      "pdf_pages": [
+        55
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=55",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-19",
+      "component": "helicopter",
+      "manual_step": 19,
+      "pdf_pages": [
+        55
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=55",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-20",
+      "component": "helicopter",
+      "manual_step": 20,
+      "pdf_pages": [
+        56
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=56",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-21",
+      "component": "helicopter",
+      "manual_step": 21,
+      "pdf_pages": [
+        56
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=56",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-22",
+      "component": "helicopter",
+      "manual_step": 22,
+      "pdf_pages": [
+        57
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=57",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-23",
+      "component": "helicopter",
+      "manual_step": 23,
+      "pdf_pages": [
+        57
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=57",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-24",
+      "component": "helicopter",
+      "manual_step": 24,
+      "pdf_pages": [
+        57
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=57",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-25",
+      "component": "helicopter",
+      "manual_step": 25,
+      "pdf_pages": [
+        58
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=58",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-26",
+      "component": "helicopter",
+      "manual_step": 26,
+      "pdf_pages": [
+        58
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=58",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-27",
+      "component": "helicopter",
+      "manual_step": 27,
+      "pdf_pages": [
+        59
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=59",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-28",
+      "component": "helicopter",
+      "manual_step": 28,
+      "pdf_pages": [
+        60
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=60",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-29",
+      "component": "helicopter",
+      "manual_step": 29,
+      "pdf_pages": [
+        60
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=60",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-30",
+      "component": "helicopter",
+      "manual_step": 30,
+      "pdf_pages": [
+        61,
+        62
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=61",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-31",
+      "component": "helicopter",
+      "manual_step": 31,
+      "pdf_pages": [
+        63
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=63",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-32",
+      "component": "helicopter",
+      "manual_step": 32,
+      "pdf_pages": [
+        64
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=64",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    },
+    {
+      "id": "helicopter-33",
+      "component": "helicopter",
+      "manual_step": 33,
+      "pdf_pages": [
+        65
+      ],
+      "source_url": "https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf#page=65",
+      "model_key": null,
+      "added_part_ids": [],
+      "mapping_status": "not_mapped",
+      "ai_enabled": false
+    }
+  ]
+}
