@@ -36,7 +36,9 @@ def main():
         if path.suffix.lower() in BLOCKED or any(p in {'private', '.aws', '.codex', 'UserSettings'} for p in path.relative_to(ROOT).parts):
             findings.append({'path': rel, 'rule': 'excluded_type'})
         data = path.read_bytes()
-        if hashlib.sha256(data).hexdigest() != record['sha256']:
+        # Git may normalize text line endings between Windows and other hosts.
+        canonical = data if path.suffix in {'.png', '.otf'} else data.replace(b'\r\n', b'\n')
+        if hashlib.sha256(canonical).hexdigest() != record['sha256']:
             findings.append({'path': rel, 'rule': 'hash_changed'})
         if path.suffix in {'.png', '.otf'}:
             if path.suffix == '.png':
