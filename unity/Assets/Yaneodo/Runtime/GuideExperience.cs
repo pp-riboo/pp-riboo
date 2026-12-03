@@ -87,7 +87,8 @@ namespace Yaneodo {
    Label(20,254,350,34,"헬리콥터 운송 트럭",24,ink,true);
    Label(20,296,350,40,"설명서 96단계 · 트럭 1–3단계 3D와 사진 확인",14,muted);
    if(Btn(new Rect(20,350,350,53),"부품 사진으로 설명서 찾기",pale,teal))StartTruckParts();
-   Label(24,417,342,70,"부품이 보이게 찍으면 이 트럭에서 그 부품을 쓰는 단계를 찾아요.",15,muted);
+   if(developer39){if(Btn(new Rect(20,417,350,45),"실사진 모델 점검",Color.white,muted))OpenPhoto39("assist","truck31146-real-review",Page.Arrival);}
+   else Label(24,417,342,70,"부품이 보이게 찍으면 이 트럭에서 그 부품을 쓰는 단계를 찾아요.",15,muted);
    Secondary(height-132,"공식 조립 설명서",()=>Application.OpenURL("https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6497655.pdf"));
    Primary("단계 선택하기",()=>Go(Page.ArrivalSteps));
   }

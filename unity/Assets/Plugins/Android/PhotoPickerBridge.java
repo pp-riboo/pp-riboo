@@ -34,9 +34,11 @@ public class PhotoPickerBridge extends Fragment {
         if(request==34 && result==Activity.RESULT_OK && data!=null && data.getData()!=null){
             try(InputStream in=getActivity().getContentResolver().openInputStream(data.getData());ByteArrayOutputStream bytes=new ByteArrayOutputStream()){
                 byte[] buf=new byte[8192];int count,total=0;
-                while((count=in.read(buf))!=-1){total+=count;if(total>8*1024*1024)throw new IllegalArgumentException("image size");bytes.write(buf,0,count);}
+                while((count=in.read(buf))!=-1){total+=count;if(total>16*1024*1024)throw new IllegalArgumentException("image size");bytes.write(buf,0,count);}
                 byte[] encoded=bytes.toByteArray();BitmapFactory.Options size=new BitmapFactory.Options();size.inJustDecodeBounds=true;BitmapFactory.decodeByteArray(encoded,0,encoded.length,size);
-                if(size.outWidth<=0||size.outHeight<=0||(long)size.outWidth*size.outHeight>20000000)throw new IllegalArgumentException("image dimensions");
+                // Accept bounded high-resolution phone originals; decode only the sampled bitmap.
+                // The server still receives the resized JPEG under its existing upload limits.
+                if(size.outWidth<=0||size.outHeight<=0||Math.max(size.outWidth,size.outHeight)>10000||(long)size.outWidth*size.outHeight>64000000)throw new IllegalArgumentException("image dimensions");
                 // Apply orientation to pixels before re-encoding without EXIF/GPS.
                 BitmapFactory.Options opts=new BitmapFactory.Options();opts.inSampleSize=1;
                 while(Math.max(size.outWidth,size.outHeight)/opts.inSampleSize>1600)opts.inSampleSize*=2;

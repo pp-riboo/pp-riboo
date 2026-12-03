@@ -4,7 +4,7 @@ namespace Yaneodo {
  [Serializable] public class Catalog39 {public CatalogEntry39[] items;}
  [Serializable] public class SearchMatch39 {public string id,title;public float score;}
  [Serializable] public class SearchResults39 {public string source,status,product_number;public SearchMatch39[] items;}
- [Serializable] public class Assist39 {public string source,model_version,model_key,category,reason;public float confidence;public Bounds2D bbox;public bool can_advance,real_photo_validated;public TruckCorrection correction;public TruckPartMatch[] part_matches;}
+ [Serializable] public class Assist39 {public string source,model_version,model_key,category,reason;public float confidence,error_score;public Bounds2D bbox;public bool can_advance,real_photo_validated;public TruckCorrection correction;public TruckPartMatch[] part_matches;}
  public sealed partial class GuideExperience {
   Catalog39 catalog39;string query39="",filter39="",searchMessage39="";Vector2 catalogScroll39;SearchResults39 search39;bool developer39,example39;
   PaperGuide39 paper39;int paperStep39;bool paperFinished39,picking39,photoReady39;string photoPurpose39="search",assistKey39="";Texture2D selected39;Assist39 hint39;int photoRevision39;Page photoBack39;int gestureFrame39;bool paperAr39;
@@ -60,11 +60,21 @@ namespace Yaneodo {
    else{Assist39 result=null;string origin=example39?"diagnostic_synthetic":galleryPhoto39?"gallery":"camera";yield return api.Photo39<Assist39>("/v1/guide-assist",selected39.EncodeToJPG(94),key,v=>result=v,Fail,origin);if(revision!=photoRevision39||result==null)yield break;if(result.model_key!=key||result.can_advance){notice="사진과 단계가 일치하지 않아요. 다시 확인해 주세요.";yield break;}hint39=result;Go(Page.PaperCheck);Debug.Log("GUIDE39_PHOTO_HINT "+key+" "+result.category);}
   }
   void PaperCheck39(){
+   if(assistKey39=="truck31146-real-review"){TruckRealReview60();return;}
    if(ActiveTruckPhoto){TruckPhotoResult();return;}
    Header(example39?"생성 사진 확인":"사진 확인",photoBack39,false);Label(22,88,346,50,hint39.category=="normal"?"안내 모양과 비슷해요":hint39.category=="uncertain"?"다른 각도로 볼까요?":"이 부분을 살펴보세요",25,ink,true);
    Picture(new Rect(20,155,170,230),selected39,hint39.bbox);string resource=assistKey39.StartsWith("paper-")?"Origami39/"+assistKey39+"-normal":assistKey39.StartsWith("car-step-")?"Car33/"+assistKey39.Substring(4)+"-normal":assistKey39.StartsWith("comet-step-")?"Guide32/"+assistKey39.Substring(6)+"-normal":null;Picture(new Rect(200,155,170,230),resource==null?null:Resources.Load<Texture2D>(resource));Label(20,393,170,24,"내 사진",13,muted,false,TextAnchor.MiddleCenter);Label(200,393,170,24,"안내 모양",13,muted,false,TextAnchor.MiddleCenter);
    Label(22,438,346,65,hint39.reason,17,ink);Label(22,511,346,40,"사진 판단은 참고용이며, 완료 기록을 자동으로 바꾸지 않아요.",12,muted);
    Secondary(height-132,"고친 모습 다시 찍기",()=>OpenPhoto39("assist",assistKey39,photoBack39));Primary("만드는 방법 다시 보기",()=>{if(assistKey39.StartsWith("paper-")){viewer.Paper.Replay();Go(Page.PaperGuide);}else if(photoBack39==Page.ArrivalModel)Go(Page.ArrivalModel);else OpenMotion(true);});
+  }
+  void TruckRealReview60(){
+   Header("31146 실사진 모델 점검",Page.Arrival,false);
+   Label(22,86,346,50,"아직 조립 판정을 확정할 수 없어요",22,ink,true);
+   Picture(new Rect(20,146,350,Mathf.Max(90,height-460)),selected39);
+   Label(22,height-300,346,30,"오류 쪽 점수 "+hint39.error_score.ToString("F3")+" · 정확도가 아니에요",14,muted);
+   Label(22,height-255,346,88,"정상·오류 사진으로 학습했지만 단계와 빠진 부품을 특정하지 못했어요. 자동 승인과 부품별 수정 안내는 보류합니다.",16,ink);
+   Secondary(height-132,"다른 사진으로 다시 확인",()=>OpenPhoto39("assist","truck31146-real-review",Page.Arrival));
+   Primary("설명서 단계와 비교하기",()=>Go(Page.ArrivalSteps));
   }
   void PaperArPage39(){
    Header("책상에서 보기",Page.PaperGuide,false);

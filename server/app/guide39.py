@@ -1,6 +1,6 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import json,subprocess,os
+import json,subprocess,os,math
 from threading import BoundedSemaphore
 from typing import Literal
 from fastapi import APIRouter,UploadFile,File,Form,HTTPException
@@ -18,7 +18,13 @@ def infer(settings,data,mode,key=''):
     finally:WORKER.release()
 
 def _infer(settings,data,mode,key=''):
-    if mode == 'parts':
+    if mode == 'assist' and key == 'truck31146-real-review':
+        portable = ROOT / 'models/truck-real-v60/infer.py'
+        worker = portable if portable.is_file() else ROOT / 'research/truck_real_v60/run.py'
+        ready = worker.parent/'model.json' if worker == portable else worker.parent/'private/freeze.json'
+        if not ready.is_file():
+            raise HTTPException(503, 'Local real-photo research model is not prepared')
+    elif mode == 'parts':
         if key != PRODUCT:
             raise HTTPException(422, 'Part lookup is not available for this product')
         worker = Path(__file__).with_name('truck_parts_worker.py')
@@ -38,7 +44,8 @@ def _infer(settings,data,mode,key=''):
                   if mode == 'assist' and key in STAGES else area / 'infer.py')
     with TemporaryDirectory(prefix='guide39-',dir=settings.data_dir) as folder:
         src=Path(folder)/'photo.jpg';out=Path(folder)/'result.json';src.write_bytes(data)
-        cmd=[str(ROOT/'.venv-gpu/Scripts/python.exe'),'-B','-X','utf8',str(worker),mode,'--image',str(src),'--output',str(out),'--key',key]
+        default_python = ROOT/'.venv-gpu'/('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+        cmd=[os.environ.get('PHOTO_PYTHON',str(default_python)),'-B','-X','utf8',str(worker),mode,'--image',str(src),'--output',str(out),'--key',key]
         env=dict(os.environ,HF_HUB_OFFLINE='1',HF_HUB_DISABLE_TELEMETRY='1',WANDB_MODE='disabled',DO_NOT_TRACK='1')
         try:r=subprocess.run(cmd,cwd=ROOT,env=env,capture_output=True,timeout=90,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         except subprocess.TimeoutExpired:raise HTTPException(503,'Photo analysis timed out')
@@ -49,6 +56,13 @@ def _infer(settings,data,mode,key=''):
         except (OSError, ValueError):
             raise HTTPException(503,'Invalid analysis contract')
         if not isinstance(result,dict) or result.get('can_advance') is not False:raise HTTPException(503,'Invalid analysis contract')
+        if key == 'truck31146-real-review':
+            score = result.get('error_score')
+            if (result.get('model_key') != key or result.get('source') != 'model' or
+                result.get('category') != 'uncertain' or result.get('real_photo_validated') is not False or
+                result.get('correction') is not None or result.get('bbox') is not None or result.get('part_matches') != [] or
+                not isinstance(score, (int,float)) or not math.isfinite(score) or not 0 <= score <= 1):
+                raise HTTPException(503, 'Unvalidated real-photo result cannot authorize a repair')
         if mode == 'parts' and (result.get('source') != 'model' or result.get('product_number') != key
                                 or not result.get('model_version') or not isinstance(result.get('visible_parts'), list)):
             raise HTTPException(503,'Invalid part analysis result')

@@ -1,0 +1,23 @@
+{
+  "model_version": "truck-real-v60",
+  "status": "experimental_not_approved",
+  "model_key": "truck31146-real-review",
+  "backbone": "DINOv2 ViT-S/14 registers",
+  "source_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "upstream_weight_sha256": "f433177089a681826f849f194ece3bb48f4d63fb38d32fc837e3dc7a4e5641fb",
+  "backbone_sha256": "172bc47bec44a47ff4cb336fe87877b283309a24c4cf909288a7a875e8b95eb9",
+  "heads_sha256": "b9aeef4c09d874b7551565fc006f2a72e0b6157f5f255f1b0f45655ba96c93b7",
+  "ensemble": [
+    "lora-6001",
+    "lora-6002"
+  ],
+  "threshold_for_research_only": 0.94,
+  "input_side": 168,
+  "labels": {
+    "0": "user-labelled normal",
+    "1": "user-labelled assembly error"
+  },
+  "automatic_approval": false,
+  "part_identification": false,
+  "normal_manual_steps_unknown": true
+}

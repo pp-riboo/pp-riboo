@@ -11,8 +11,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 6008,
-    "sha256": "690eb157d3a9ceefad47aa147ea13253ed02af20b783cafa7b77b896dd8850fd"
+    "bytes": 6599,
+    "sha256": "612c14a1e68e1f5dbca96a671588ebb122156212ffe6c2b2872445b1d5b05809"
   },
   {
     "path": "THIRD_PARTY_NOTICES.md",
@@ -90,6 +90,11 @@
     "sha256": "1ec1e6a4d534e0c94594a44b180ecb2560fe7ce34ecd8bff1a9d74b62d73bbac"
   },
   {
+    "path": "docs/model-release-v60.md",
+    "bytes": 4081,
+    "sha256": "f96972d860ed81202d8376b3fd5a10159e751a7c3400d5045da8f33529092321"
+  },
+  {
     "path": "infra/.env.example",
     "bytes": 246,
     "sha256": "fc5f406c4d05da5e6bf1311dac27ed94b017365cfa92b12660f62090c18a3bf1"
@@ -103,6 +108,31 @@
     "path": "infra/compose.yaml",
     "bytes": 1008,
     "sha256": "9804891e19393dc1fa84c9aedaf2ff3d8152abd7a7f76c421329f036438bb6fa"
+  },
+  {
+    "path": "model_runtime/truck_real_v60/README.md",
+    "bytes": 3058,
+    "sha256": "b1584be2755232f7132c5fbaace9ec17169f993a9790f7c2465d6c08edb58af4"
+  },
+  {
+    "path": "model_runtime/truck_real_v60/crop.py",
+    "bytes": 1426,
+    "sha256": "4a033ce5245678fb239fb698821a6b7395e138716f0bf85773e8045f3759e01a"
+  },
+  {
+    "path": "model_runtime/truck_real_v60/infer.py",
+    "bytes": 5090,
+    "sha256": "fefd3aba34cfef5358faf925adabdf458338c69ff5ac7a0029deed802ba36f93"
+  },
+  {
+    "path": "model_runtime/truck_real_v60/model.json",
+    "bytes": 828,
+    "sha256": "f888c023830fef3e396dc8eada08698de7826a892abf9e998ebb840dd87c35a9"
+  },
+  {
+    "path": "model_runtime/truck_real_v60/requirements.txt",
+    "bytes": 75,
+    "sha256": "ebdd148693e697137d82c2bdebcf55c4fba85eab8eabf5d3c84d7af492cb4b9c"
   },
   {
     "path": "research/alignment_v19/acquire.py",
@@ -4785,6 +4815,56 @@
     "sha256": "e02edab5c0552dce4e233e6973003e6df1af6dc53e3f5a056b97d2fb51468178"
   },
   {
+    "path": "research/truck_real_v60/.gitignore",
+    "bytes": 24,
+    "sha256": "b79b95fbcfd4520623a3e363395ca40384cd74b5dd7bceda679268e40a2ccb7f"
+  },
+  {
+    "path": "research/truck_real_v60/README.md",
+    "bytes": 7507,
+    "sha256": "c60f198166cb9442b11ec8e3ac673b4f477a1ddd0ccc95eafd43475de0078abc"
+  },
+  {
+    "path": "research/truck_real_v60/check_api.py",
+    "bytes": 2741,
+    "sha256": "0aa328417ebb681577324c4041b6419135d52011d9ae11510cd8166b9add00c0"
+  },
+  {
+    "path": "research/truck_real_v60/check_release.py",
+    "bytes": 2882,
+    "sha256": "117d46de50efe70943c461cf390de790861813e866095c8e0d3559470dcd3927"
+  },
+  {
+    "path": "research/truck_real_v60/finalize_bundle.py",
+    "bytes": 2902,
+    "sha256": "57d19a8204f5b1b2af7f22d8ff326c4022fee0d4385da4ff6564342f6fc8308a"
+  },
+  {
+    "path": "research/truck_real_v60/import_normal.py",
+    "bytes": 1749,
+    "sha256": "d579fed4755cdcf822ece5e2a7fc3fd5b476cdd2c7a873d85301fd7bd748ab21"
+  },
+  {
+    "path": "research/truck_real_v60/package_model.py",
+    "bytes": 3567,
+    "sha256": "549d0309d8903f9658d40f7f477f89df530f19c959b1d2dedbf1769756b66da8"
+  },
+  {
+    "path": "research/truck_real_v60/protocol.json",
+    "bytes": 883,
+    "sha256": "72e3924db954310242314d5477bcf524a1f9fc8303fb299de4691e5cc6d1e98a"
+  },
+  {
+    "path": "research/truck_real_v60/run.py",
+    "bytes": 9819,
+    "sha256": "8840edb60636372b576062a390c06eadfb228e0b8bb759ba9b4de402e8d3ae57"
+  },
+  {
+    "path": "research/truck_real_v60/validate_unity.py",
+    "bytes": 1214,
+    "sha256": "1b84568752f8d7873463968a117753c1f870fc71acf4ef02ac50a4d0bbd2d1ab"
+  },
+  {
     "path": "research/v52_detector/aux_targets.py",
     "bytes": 4100,
     "sha256": "34f1bcd5a8cd96f71f768e33808e3a4fb35912ddca3400989fe51a5c80e7a970"
@@ -5235,6 +5315,11 @@
     "sha256": "d0128b511c5fc7a8298e2e18052ca8ca34524a136db5438c4057c4a6c6d943a4"
   },
   {
+    "path": "scripts/install-truck-real-model.py",
+    "bytes": 2393,
+    "sha256": "48898b3fea09b8194415c16c457f1b9883a2b8541c9f7efe23e8498c0978e25c"
+  },
+  {
     "path": "scripts/predict-error.py",
     "bytes": 2645,
     "sha256": "86e46025915184cc5873aadda8fb06dd617d063e6dbb2d62f3523a6dcfbf09ac"
@@ -5341,8 +5426,8 @@
   },
   {
     "path": "server/app/guide39.py",
-    "bytes": 5841,
-    "sha256": "beec75bc1196901d5981959d85faf5206cc7032baefdb0f8832d8ff45971e21e"
+    "bytes": 7026,
+    "sha256": "fb0db9ab53b5f775fca741288231f4d543a53aee366b8c548f1ec6ef19a06e52"
   },
   {
     "path": "server/app/inference.py",
@@ -5493,6 +5578,11 @@
     "path": "server/tests/test_truck_photo_parts.py",
     "bytes": 2967,
     "sha256": "ddadff43dede94ea5f0bc676d102cfbac96a9c7ec826381d2089ddb0b33ba9ea"
+  },
+  {
+    "path": "server/tests/test_truck_real_review.py",
+    "bytes": 1520,
+    "sha256": "c28ae2aa479dea4893c3ce19b4b999221643e48bcfaca9cecb40e76477bedc38"
   },
   {
     "path": "server/tests/test_truck_step_hint.py",
@@ -5871,8 +5961,8 @@
   },
   {
     "path": "unity/Assets/Plugins/Android/PhotoPickerBridge.java",
-    "bytes": 4096,
-    "sha256": "6ef45bfe85a7c89c2e1ae800dffefe10937874307e036f4b9bf413ba124733ed"
+    "bytes": 4340,
+    "sha256": "9fb9253b9af5f719fe21887c033917ffd4c1018a05a2a27739405baf34103863"
   },
   {
     "path": "unity/Assets/Plugins/Android/PhotoPickerBridge.java.meta",
@@ -6283,6 +6373,16 @@
     "path": "unity/Assets/Yaneodo/Editor/Truck31146Render.cs.meta",
     "bytes": 59,
     "sha256": "6e02cfa9c439a225e74dade94f74627a1623684f6dec2f451ff44c60438d9c2a"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Editor/TruckReview60Smoke.cs",
+    "bytes": 1035,
+    "sha256": "7ce8f58b05d74742b35b6e33ece1db4352f9b3bc97bda98f085b92d0263e6a1b"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Editor/TruckReview60Smoke.cs.meta",
+    "bytes": 60,
+    "sha256": "26f2191b15cfc2e50222a9f8187d464e6f87e36021787e2bcfff1c5b2f8bb825"
   },
   {
     "path": "unity/Assets/Yaneodo/Generated.meta",
@@ -8141,8 +8241,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience.cs",
-    "bytes": 43226,
-    "sha256": "afacf1be4f0f45608d2e21dd65cfb3950c590e5d95ffec70efc952496d351e14"
+    "bytes": 43389,
+    "sha256": "41c196507589c67d137667fb5595321d19f7aaab75ec9ea04fc81685cf846f1a"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience.cs.meta",
@@ -8151,8 +8251,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience39.cs",
-    "bytes": 19753,
-    "sha256": "6d783e3c4156c95d0339252b5709964268a7cdceaef2462dd42399391283f7ca"
+    "bytes": 20628,
+    "sha256": "f7dab4bd3d1b0a1c3aff9694367240901eb8ff4f1005108d80878b5b522ea488"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience39.cs.meta",

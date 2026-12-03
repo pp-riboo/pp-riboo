@@ -1,0 +1,19 @@
+{
+  "task": "normal_vs_user_labelled_error",
+  "manual_step_mapping": "normal photos unknown; no inferred stage labels",
+  "split": "normal coarse visual-state groups; errors use v59 whole-step groups; same physical build/session, NOT independent acquisition",
+  "limitations": [
+    "cross-class step overlap cannot be excluded without normal step labels",
+    "v59 error holdout reused; only normal images are newly supplied",
+    "no identified missing part or automatic approval"
+  ],
+  "seeds": [
+    6001,
+    6002
+  ],
+  "epochs": 45,
+  "learning_rate": 0.0005,
+  "threshold": "development balanced accuracy, ties nearest 0.5",
+  "training": "frozen DINOv2 prefix; train final-block attention LoRA rank8 and binary head; compare same-data frozen-backbone linear head",
+  "manifest_sha256": "9f818b91892ca1471b7dceb8c9c5d23ba2cd389f3f5c749876c6c51f990932e5"
+}
