@@ -4821,8 +4821,8 @@
   },
   {
     "path": "research/truck_real_v60/README.md",
-    "bytes": 7507,
-    "sha256": "c60f198166cb9442b11ec8e3ac673b4f477a1ddd0ccc95eafd43475de0078abc"
+    "bytes": 7791,
+    "sha256": "135e95738bd191b4453d166bf795e1fd9239ef826401b56218be9c7d1146eef8"
   },
   {
     "path": "research/truck_real_v60/check_api.py",
