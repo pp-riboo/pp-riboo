@@ -172,6 +172,11 @@ def inspect_crop(image,box,key):
         pos=box[:2]+lo*extent
         size=(hi-lo)*extent
         result["bbox"]=dict(zip(("x","y","width","height"),(float(v) for v in [*pos,*size])))
+    return bind_correction(result,step)
+
+
+def bind_correction(result,step):
+    category=result["category"]
     if category=="missing":
         result["correction"]={"slot":"wedge11" if step==11 else "hood40",
             "basis":"reviewed_site_comparison","model_key":f"truck31146-repair-{step}",
@@ -190,6 +195,22 @@ def base(key,category,reason):
 
 def assist(path,key):
     with Image.open(path) as image:
+        if not (HERE/"private/site-anchors.npz").is_file():
+            from public_render import compare, BANK, prepare
+            from PIL import ImageOps
+            if not BANK.is_file():
+                prepare()
+            frame=ImageOps.exif_transpose(image).convert("RGB")
+            frame.thumbnail((960,960))
+            step=KEYS[key]
+            state,box=compare(np.asarray(frame),step)
+            reasons={"normal":"확인한 부위가 정상 모형과 일치합니다.",
+                     "missing":"표시된 타일 자리가 누락 모형과 일치합니다.",
+                     "misplaced":"긴 판이 한 칸 밀린 모형과 일치합니다.",
+                     "uncertain":"해당 부위와 각도를 확인할 수 없습니다. 다시 찍어 주세요."}
+            result=base(key,state,"공개 3D 기준 · "+reasons[state])
+            result.update(bbox=box,reference_source="public_ldraw_render")
+            return bind_correction(result,step)
         try:
             crop,box=object_crop(image)
         except ValueError:

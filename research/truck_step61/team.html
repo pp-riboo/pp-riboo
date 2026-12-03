@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>31146 트럭 조립 확인</title>
+<style>*{box-sizing:border-box}body{margin:30px auto;max-width:600px;padding:0 18px;font:16px/1.55 system-ui;color:#243431;background:#f7f7f2}main{padding:20px;background:white;border-radius:16px}h1{font-size:26px}select,button,input{font:inherit;max-width:100%;margin:5px 3px 5px 0;padding:7px}button{background:#135b48;color:white;border:0;border-radius:6px;cursor:pointer}img{width:100%;max-height:320px;object-fit:contain}p{margin:10px 0}label{display:block}button:disabled{opacity:.5}</style>
+<h1>31146 트럭 조립 확인</h1><main>
+<label>설명서 단계 <select id="step"><option value="11">11 · 회색 모서리와 긴 판</option><option value="40">40 · 빨간 덮개</option></select></label>
+<label>공개 3D로 만든 시험 이미지 <select id="state"></select></label>
+<label>직접 찍은 사진 선택 <input id="file" type="file" accept="image/*"></label>
+<img id="photo" alt="검사할 조립 상태"><button id="check">사진 검사</button><p id="status" role="status"></p>
+<section id="guide" hidden><h2>3D 수정 안내</h2><img id="motion" alt="해당 부품을 정상 위치에 끼우는 동작"><button id="again">정상 예시로 재검사</button></section>
+<p>공개 모형의 시점과 부품 배치를 기준으로 비교합니다. 실제 촬영 사진에서의 정확도는 별도 검증이 필요합니다.</p></main>
+<script>
+const el=id=>document.getElementById(id);
+const step=el('step'),state=el('state'),file=el('file'),photo=el('photo'),guide=el('guide'),check=el('check');
+let serial=0,blobURL='';
+function preview(){serial++;check.disabled=false;guide.hidden=true;el('status').textContent='';if(blobURL)URL.revokeObjectURL(blobURL);blobURL=file.files.length?URL.createObjectURL(file.files[0]):'';photo.src=blobURL||('/team/sample/'+step.value+'/'+state.value)}
+function stages(){state.replaceChildren();for(const [id,title] of [['missing','타일 누락'],['misplaced','긴 판 위치 오류'],['normal','정상']])if(step.value==='11'||id!=='misplaced')state.add(new Option(title,id));file.value='';preview()}
+async function inspect(){const token=++serial;check.disabled=true;guide.hidden=true;el('status').textContent='사진 확인 중…';try{
+const payload=new FormData();const raw=file.files[0]||await (await fetch(photo.src)).blob();payload.append('image',raw,'frame');payload.append('model_key','truck31146-step-'+step.value);payload.append('input_origin',file.files.length?'gallery':'diagnostic_synthetic');
+const response=await fetch('/v1/guide-assist',{method:'POST',body:payload});if(!response.ok)throw Error(response.status);const data=await response.json();if(token!==serial)return;
+el('status').textContent=({missing:'타일 오류',misplaced:'위치 오류',normal:'확인 부위 정상',uncertain:'판정 보류'})[data.category]+' · '+data.reason;
+if(data.correction){el('motion').src='/team/repair/'+encodeURIComponent(data.correction.model_key)+'/'+encodeURIComponent(data.correction.animation_key);guide.hidden=false}
+}catch(e){if(token===serial)el('status').textContent='검사 실패 · '+e.message}finally{if(token===serial)check.disabled=false}}
+step.onchange=stages;state.onchange=()=>{file.value='';preview()};file.onchange=preview;check.onclick=inspect;el('again').onclick=()=>{file.value='';state.value='normal';preview();inspect()};stages();
+</script></html>

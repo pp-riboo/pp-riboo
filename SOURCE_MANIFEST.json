@@ -11,8 +11,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 6722,
-    "sha256": "0ddbef939ec8abd3652204b380c1fbf25be602e4cb520541ca0d1cae630c5a87"
+    "bytes": 6804,
+    "sha256": "c1961dc903ace152d9e00a57f5a7c3fc9a52991e9c60934e791c26e509860294"
   },
   {
     "path": "THIRD_PARTY_NOTICES.md",
@@ -106,8 +106,8 @@
   },
   {
     "path": "docs/truck31146-step61.md",
-    "bytes": 1962,
-    "sha256": "6bda34df953451531d0dd54b75e4f8e26a66bf3b852faa315d7d6b786a3c2e5d"
+    "bytes": 2812,
+    "sha256": "daeafb72cc4fec9e07bcc84ce77b1d2a637bedb63d04187843bd865e470bc3f0"
   },
   {
     "path": "infra/.env.example",
@@ -4880,14 +4880,39 @@
     "sha256": "ed7ccff233d7d468e90df09bd8acc30a3985ab2c37f46b99a89e459fd5e08874"
   },
   {
+    "path": "research/truck_step61/public_render.py",
+    "bytes": 5098,
+    "sha256": "9d45675e9947643dc302846255bc05604e2e98bd9a02d97b00c54c99381b0294"
+  },
+  {
+    "path": "research/truck_step61/requirements.txt",
+    "bytes": 79,
+    "sha256": "09071d9c7197c9d451a39bb9fcbac2ed625199ad1b8adf23a4380ab4bfd1cba0"
+  },
+  {
     "path": "research/truck_step61/serve.py",
-    "bytes": 1102,
-    "sha256": "d2206c3cab6609ae0ae557ceffb463b0837e4b40e0fb15b5969cb12addc64e8a"
+    "bytes": 1089,
+    "sha256": "baed18b7ef2c2b9cf5771d6cd099fde1d04e342155990baa31384ccc1ad10507"
+  },
+  {
+    "path": "research/truck_step61/team.html",
+    "bytes": 3500,
+    "sha256": "ab1455efbf1db63d647d4d181216c82b0472dc30517c9ce2e3d1f53d01c048ca"
+  },
+  {
+    "path": "research/truck_step61/team_demo.py",
+    "bytes": 1486,
+    "sha256": "b8ad048370babc6caed8899141dbde7e58b3b803c24f81b56fd8d7ae512e99e9"
+  },
+  {
+    "path": "research/truck_step61/verify_team.py",
+    "bytes": 2356,
+    "sha256": "de2f8ef7e49136e4b69432b230dfb9e53c616d3f185831abd8b077b75c62b334"
   },
   {
     "path": "research/truck_step61/worker.py",
-    "bytes": 8855,
-    "sha256": "a9787df2e29a3b987dff3ac5f145ec629102cfc5091d30a49858bf70dfba3d45"
+    "bytes": 9949,
+    "sha256": "00960175546bdd00720dc6e4b970914479c7b3d03015b939905dcbb6ed83c697"
   },
   {
     "path": "research/v52_detector/aux_targets.py",
@@ -5451,8 +5476,8 @@
   },
   {
     "path": "server/app/guide39.py",
-    "bytes": 9321,
-    "sha256": "8fe1c78b89abd9d3a6ced2dfd07775cb4830b164bfdee0bfefa0da831f7a1555"
+    "bytes": 9261,
+    "sha256": "e53cfb83ba6bf6bd517b090f41eed080ccef139259b185e65858f308c79b2152"
   },
   {
     "path": "server/app/inference.py",
@@ -5628,6 +5653,11 @@
     "path": "server/tests/test_upload_limits.py",
     "bytes": 2932,
     "sha256": "52daba36fc4a51c6940329d95c60079889e20324299a5a06f85279338c20903a"
+  },
+  {
+    "path": "start-31146.cmd",
+    "bytes": 493,
+    "sha256": "d304b0ba2c13129bce4bc5a67081dfab67b198e7399bd7cc378f842b88b68cdf"
   },
   {
     "path": "tools/build_origami39.py",

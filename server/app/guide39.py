@@ -59,7 +59,7 @@ def infer(settings,data,mode,key=''):
 def _infer(settings,data,mode,key=''):
     if mode == 'assist' and key in REVIEW_SITES:
         worker = ROOT / 'research/truck_step61/worker.py'
-        if not worker.is_file() or not (worker.parent/'private/site-anchors.npz').is_file():
+        if not worker.is_file():
             raise HTTPException(503, '31146 inspection is not prepared')
     elif mode == 'assist' and key == 'truck31146-real-review':
         portable = ROOT / 'models/truck-real-v60/infer.py'
