@@ -70,7 +70,7 @@ namespace Yaneodo.Editor
 
         static void ConfigurePlayer()
         {
-            PlayerSettings.companyName = "ppriboo";
+            PlayerSettings.companyName = "ilovegcu";
             PlayerSettings.productName = "야 너도 할수있어";
             PlayerSettings.bundleVersion = "0.1.0";
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "org.ppriboo.yaneodo.dev");
@@ -163,6 +163,16 @@ namespace Yaneodo.Editor
         [MenuItem("Yaneodo/3 Build Android Development APK")]
         public static void BuildEmulator()
         {
+            string output = Environment.GetEnvironmentVariable("YANEODO_BUILD_OUTPUT");
+            if (!string.IsNullOrWhiteSpace(output) &&
+                string.Equals(Path.GetFileName(output.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)),
+                    "truck31146-step61", StringComparison.OrdinalIgnoreCase))
+            {
+                if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+                    Debug.Log("TRUCK_REPAIR61_RENDER_PENDING graphics device unavailable");
+                else
+                    TruckRepair61Smoke.Run();
+            }
             // API35 Google image exposes ARM64 via native translation; retain actual app ABI.
             Debug.Log("YANEODO_EMULATOR_BUILD: ARM64 development APK; emulator native bridge required; AR not verified.");
             BuildAndroid();

@@ -4,6 +4,8 @@ Unity/C# Android 가이드 앱과 Python API, 레고·종이접기 비전 학습
 
 ## 현재 상태
 
+31146 트럭 11·40단계 실사진 부품 검사, 부품별 3D 수정, 사진 위 겹쳐 보기와 재검사 코드를 추가했습니다. [검증 결과와 실행 조건](docs/truck31146-step61.md)
+
 **학습 모델 제공:** [v60 실험용 모델 Release](https://github.com/pp-riboo/pp-riboo/releases/tag/truck-real-v60-experimental)에 기반 가중치·학습된 판단층·독립 추론 코드를 제공합니다. [설치 및 설명서/실사진 검증 결과](docs/model-release-v60.md)를 확인하세요. 정확도가 낮아 자동 조립 승인은 비활성입니다. 학습 사진과 개인정보는 포함하지 않습니다.
 
 - 앱 화면, 단계 진행, 사진 선택/촬영 연결, 3D 회전·부품 표시, AR Foundation/ARCore 연결 코드가 있습니다.

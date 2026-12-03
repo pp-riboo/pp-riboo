@@ -48,6 +48,19 @@ namespace Yaneodo
             Status = "AR requires an ARCore Android device. Editor is not a device test.";
             yield break;
 #else
+            // The ARM64 ARCore native library crashes under Android's x86 emulator
+            // translation before CheckAvailability can report an unsupported device.
+            using (var build = new AndroidJavaClass("android.os.Build"))
+            {
+                string hardware = build.GetStatic<string>("HARDWARE");
+                string[] abis = build.GetStatic<string[]>("SUPPORTED_ABIS");
+                if ((hardware == "ranchu" || hardware == "goldfish") && abis != null && abis.Length > 0 &&
+                    abis[0].StartsWith("x86", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    Fail("ARCore unsupported in this ARM64 app on an x86 emulator. Use photo or 3D guidance.");
+                    yield break;
+                }
+            }
             Starting = true;
             int request = ++generation;
             Status = "Starting ARCore...";

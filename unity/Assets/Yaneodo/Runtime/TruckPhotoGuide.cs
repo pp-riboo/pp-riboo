@@ -6,7 +6,7 @@ namespace Yaneodo
     [Serializable]
     public sealed class TruckCorrection
     {
-        public string model_key, animation_key, expected_part_id, basis;
+        public string model_key, animation_key, expected_part_id, basis, slot;
         public string[] part_ids;
     }
 

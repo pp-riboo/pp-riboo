@@ -11,8 +11,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 6521,
-    "sha256": "fd65db6fdcec79ebd9a43d60f32bbcef8ef32461c656c2f02a0a5afc5f94cc44"
+    "bytes": 6722,
+    "sha256": "0ddbef939ec8abd3652204b380c1fbf25be602e4cb520541ca0d1cae630c5a87"
   },
   {
     "path": "THIRD_PARTY_NOTICES.md",
@@ -75,6 +75,16 @@
     "sha256": "e527f3720fe2c6204cad36ee45af72ba469bb5695a68beff2006388f7bd812bb"
   },
   {
+    "path": "assets/guides/truck31146/authored/repair-11.ldr",
+    "bytes": 386,
+    "sha256": "3bc500b3345d9c19f8b0aec7bf95751d10b7c687d5e3f4183e8e68ed021d54a8"
+  },
+  {
+    "path": "assets/guides/truck31146/authored/repair-40.ldr",
+    "bytes": 547,
+    "sha256": "1270773bcf6bdd29647fe84951c544c0b90ce2a5150185206263090042bd1173"
+  },
+  {
     "path": "assets/guides/truck31146/instruction-index.json",
     "bytes": 34644,
     "sha256": "14eedbbb2558954ec7d1ba810044c611fa3bd3baf0b4b0a8da9f31a4b801c424"
@@ -93,6 +103,11 @@
     "path": "docs/model-release-v60.md",
     "bytes": 4081,
     "sha256": "f96972d860ed81202d8376b3fd5a10159e751a7c3400d5045da8f33529092321"
+  },
+  {
+    "path": "docs/truck31146-step61.md",
+    "bytes": 1962,
+    "sha256": "6bda34df953451531d0dd54b75e4f8e26a66bf3b852faa315d7d6b786a3c2e5d"
   },
   {
     "path": "infra/.env.example",
@@ -4865,6 +4880,16 @@
     "sha256": "ed7ccff233d7d468e90df09bd8acc30a3985ab2c37f46b99a89e459fd5e08874"
   },
   {
+    "path": "research/truck_step61/serve.py",
+    "bytes": 1102,
+    "sha256": "d2206c3cab6609ae0ae557ceffb463b0837e4b40e0fb15b5969cb12addc64e8a"
+  },
+  {
+    "path": "research/truck_step61/worker.py",
+    "bytes": 8855,
+    "sha256": "a9787df2e29a3b987dff3ac5f145ec629102cfc5091d30a49858bf70dfba3d45"
+  },
+  {
     "path": "research/v52_detector/aux_targets.py",
     "bytes": 4100,
     "sha256": "34f1bcd5a8cd96f71f768e33808e3a4fb35912ddca3400989fe51a5c80e7a970"
@@ -5426,8 +5451,8 @@
   },
   {
     "path": "server/app/guide39.py",
-    "bytes": 6924,
-    "sha256": "a3ee028c975e646128137822b2dcc1b3edec04c42450b2495063a654ec1456da"
+    "bytes": 9321,
+    "sha256": "8fe1c78b89abd9d3a6ced2dfd07775cb4830b164bfdee0bfefa0da831f7a1555"
   },
   {
     "path": "server/app/inference.py",
@@ -5585,6 +5610,11 @@
     "sha256": "8eb21082a4e3ffd26d01f86a7bbf3451f7f7ed2404ddfc0a7b021b8d8079abd2"
   },
   {
+    "path": "server/tests/test_truck_review_sites.py",
+    "bytes": 1622,
+    "sha256": "def9f8b815985581eeec06289d4ee90840359b8b7c621f43e3f06e64ededebf4"
+  },
+  {
     "path": "server/tests/test_truck_step_hint.py",
     "bytes": 3303,
     "sha256": "1f43f8e8675931875d10fcb75bd31528a600610972ed86fe7d00ba50803ed349"
@@ -5618,6 +5648,11 @@
     "path": "tools/build_truck_pilot.py",
     "bytes": 2747,
     "sha256": "a134288f6cffb433a44f70c4ae0f28ab39bbeffecd06b984a39446a1bc71e607"
+  },
+  {
+    "path": "tools/build_truck_repair61.py",
+    "bytes": 4177,
+    "sha256": "f401f2bb57eed0e7386b29dc429b40f36f2fe819d8a9e9d9e56417f8f5ef52f9"
   },
   {
     "path": "tools/build_v29.py",
@@ -6116,8 +6151,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Editor/BuildTools.cs",
-    "bytes": 12809,
-    "sha256": "73aac3634366a8ba1d11ed17f47c0c0c68ac0404e6394d339967b956a0918348"
+    "bytes": 13442,
+    "sha256": "d9ef63af3478b195a812c86c2e7520aaa219f65cfe25b1fbc3c19c360fe4a9ba"
   },
   {
     "path": "unity/Assets/Yaneodo/Editor/BuildTools.cs.meta",
@@ -6373,6 +6408,16 @@
     "path": "unity/Assets/Yaneodo/Editor/Truck31146Render.cs.meta",
     "bytes": 59,
     "sha256": "6e02cfa9c439a225e74dade94f74627a1623684f6dec2f451ff44c60438d9c2a"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Editor/TruckRepair61Smoke.cs",
+    "bytes": 3911,
+    "sha256": "90106eae99f7173f16e7a8421e364338036c108d39c6583d5608352562d077a1"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Editor/TruckRepair61Smoke.cs.meta",
+    "bytes": 59,
+    "sha256": "21f69c392b5df19d013e12db174a588886f769b83c9b173c96b3f45b0e842dc1"
   },
   {
     "path": "unity/Assets/Yaneodo/Editor/TruckReview60Smoke.cs",
@@ -7510,6 +7555,36 @@
     "sha256": "850f82886f3e5442a484949267fe10d7fcfe7da85f78af6c7c619af35fa5c6e2"
   },
   {
+    "path": "unity/Assets/Yaneodo/Resources/Lego/truck31146-repair-11.json",
+    "bytes": 312805,
+    "sha256": "1510dd16239b200952a4aacea759500fa9bf22b1bf45b7ac3e1f85252148880d"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Lego/truck31146-repair-11.json.meta",
+    "bytes": 158,
+    "sha256": "3ced214b16b7375a17f4ee9d2abc7ddf2205191cabe2fb555cdd7e7a15689ea8"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Lego/truck31146-repair-40.json",
+    "bytes": 156349,
+    "sha256": "3c82f0a4c780b7a6859a553993a84376ed34e02cace818cc765c723e2fc543bb"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Lego/truck31146-repair-40.json.meta",
+    "bytes": 158,
+    "sha256": "1877c1f36967c2ac4e1fcadf601ca91f92a1fc191bcdb668be6efeb315ba73dc"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Lego/truck31146-repair-attribution.txt",
+    "bytes": 3165,
+    "sha256": "87fdca5103a193041adeac8f1cee0836b526d007c6fd33593481211f91aa0fcb"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Lego/truck31146-repair-attribution.txt.meta",
+    "bytes": 158,
+    "sha256": "cff3edc75a20d0c28d56f4e4a060e0faf9aea4f9cca4def55292d558096951c0"
+  },
+  {
     "path": "unity/Assets/Yaneodo/Resources/Lego/truck31146-step-01.json",
     "bytes": 135658,
     "sha256": "69abb225ead31018b59f9f997543a917b10259ca0d28816258d65f12c317f3cb"
@@ -8211,8 +8286,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/ArGuideController.cs",
-    "bytes": 8528,
-    "sha256": "726b0ce9deac0e8365dac5e7b5527491ba85067a34d00523ce98891aeb658042"
+    "bytes": 9325,
+    "sha256": "d5071545d14fb3175c1024eb9469ef8bdecfe8bd6f96602ceb8c8dabe65a9e74"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/ArGuideController.cs.meta",
@@ -8241,8 +8316,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience.cs",
-    "bytes": 43086,
-    "sha256": "6b6fd48da3e8fc783840dc5f1102cbbb067289ed0b97b89e689c3ef67ab0f411"
+    "bytes": 43414,
+    "sha256": "e010f759d26cf424569954a4ba7ceddbe8f8e87d6fdc6a6618d0bae01e74a7ab"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience.cs.meta",
@@ -8251,8 +8326,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience39.cs",
-    "bytes": 20512,
-    "sha256": "681b4de2ebad3a708ee331233a42f28afd1ca5e9a28d4692f9923a291853e461"
+    "bytes": 20783,
+    "sha256": "bc81d1d3a74509737ac2b870f11e312b097e5e9141d64ca4fd4670dc4920cda2"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience39.cs.meta",
@@ -8311,8 +8386,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/PhotoOverlay38.cs",
-    "bytes": 6615,
-    "sha256": "23e4f675ddbd74e43d95886dbeecce1fa63d3753c071b610b96f12366fd568df"
+    "bytes": 6899,
+    "sha256": "748ce837a925494b1179b5b2fa5e4c37915ce04e45a20f6150d81730fc9c6be2"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/PhotoOverlay38.cs.meta",
@@ -8331,13 +8406,23 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/TruckPhotoGuide.cs",
-    "bytes": 7210,
-    "sha256": "5109b55adafd9a138cc1c0e41e8b04283ebb99757765e0404f8b92d4199155c8"
+    "bytes": 7216,
+    "sha256": "9f4acbfbf0bf4c3a86adadfc883975bc66a98196f38029263ee72d082c910409"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/TruckPhotoGuide.cs.meta",
     "bytes": 59,
     "sha256": "1eb4469da9db55db9a15d2a5f4fe861df6018b39c1dfc4ea6a8c60e6f7bb04b0"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Runtime/TruckStepInspection.cs",
+    "bytes": 8322,
+    "sha256": "87822dccad093f45e637fa718a4d099e6b8b6aa430875483b6f135d4b10008b8"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Runtime/TruckStepInspection.cs.meta",
+    "bytes": 59,
+    "sha256": "ef6eb158e399761f890ade0d9071d32dd6c879df549597608d45ac5682ca0b54"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/YaneodoApp.cs",

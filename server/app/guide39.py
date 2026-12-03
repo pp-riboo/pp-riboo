@@ -9,6 +9,45 @@ from .storage import normalize_image
 from .truck_photo_parts import PRODUCT, STAGES, manual_matches
 ROOT=Path(__file__).resolve().parents[2]
 WORKER=BoundedSemaphore(1)
+REVIEW_SITES = {
+    'truck31146-step-11': ('wedge11', 'truck31146-repair-11', ['s11-gray-left', 's11-gray-right']),
+    'truck31146-step-40': ('hood40', 'truck31146-repair-40', ['s40-side-cover']),
+}
+
+def checked_site_result(result, key):
+    slot, asset, parts = REVIEW_SITES[key]
+    def reject():
+        raise HTTPException(503, 'Invalid 31146 site evidence')
+    if (result.get('source') != 'model' or result.get('model_version') != 'truck-step61'
+            or result.get('model_key') != key or result.get('can_advance') is not False
+            or result.get('real_photo_validated') is not False
+            or result.get('category') not in ('missing', 'misplaced', 'normal', 'uncertain')
+            or not isinstance(result.get('reason'), str) or not result['reason'].strip()):
+        reject()
+    box = result.get('bbox')
+    if result['category'] != 'uncertain' and box is None:
+        reject()
+    if box is not None:
+        if not isinstance(box, dict) or any(type(box.get(k)) not in (float, int) or
+                not math.isfinite(box[k]) for k in ('x', 'y', 'width', 'height')):
+            reject()
+        if (min(box['x'], box['y']) < 0 or min(box['width'], box['height']) <= 0 or
+                box['x'] + box['width'] > 1.00001 or box['y'] + box['height'] > 1.00001):
+            reject()
+    correction = result.get('correction')
+    motion = 'assemble'
+    if result['category'] == 'misplaced':
+        if key != 'truck31146-step-11':
+            reject()
+        slot, motion, parts = 'plate11', 'seat-long-plate', ['s11-long-plate']
+    if result['category'] in ('missing','misplaced'):
+        if (box is None or not isinstance(correction, dict) or correction.get('slot') != slot
+                or correction.get('basis') != 'reviewed_site_comparison' or correction.get('model_key') != asset
+                or correction.get('animation_key') != motion or correction.get('part_ids') != parts):
+            reject()
+    elif correction is not None:
+        reject()
+    return result
 def catalog(q='',category=''):
     items=json.loads((ROOT/'unity/Assets/Yaneodo/Resources/catalog39.json').read_text(encoding='utf-8'))['items'];words=q.strip().casefold().split()
     return [x for x in items if (not category or x['category']==category) and all(w in (' '.join(str(v) for v in x.values())).casefold() for w in words)]
@@ -18,7 +57,11 @@ def infer(settings,data,mode,key=''):
     finally:WORKER.release()
 
 def _infer(settings,data,mode,key=''):
-    if mode == 'assist' and key == 'truck31146-real-review':
+    if mode == 'assist' and key in REVIEW_SITES:
+        worker = ROOT / 'research/truck_step61/worker.py'
+        if not worker.is_file() or not (worker.parent/'private/site-anchors.npz').is_file():
+            raise HTTPException(503, '31146 inspection is not prepared')
+    elif mode == 'assist' and key == 'truck31146-real-review':
         portable = ROOT / 'models/truck-real-v60/infer.py'
         worker = portable if portable.is_file() else ROOT / 'research/truck_real_v60/run.py'
         ready = worker.parent/'model.json' if worker == portable else worker.parent/'private/freeze.json'
@@ -56,6 +99,8 @@ def _infer(settings,data,mode,key=''):
         except (OSError, ValueError):
             raise HTTPException(503,'Invalid analysis contract')
         if not isinstance(result,dict) or result.get('can_advance') is not False:raise HTTPException(503,'Invalid analysis contract')
+        if mode == 'assist' and key in REVIEW_SITES:
+            return checked_site_result(result, key)
         if key == 'truck31146-real-review':
             score = result.get('error_score')
             if (result.get('model_key') != key or result.get('source') != 'model' or

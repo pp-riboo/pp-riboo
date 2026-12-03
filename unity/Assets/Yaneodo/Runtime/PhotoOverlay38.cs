@@ -26,7 +26,11 @@ namespace Yaneodo {
   }
   public void ResetPose(){
    HasAiCandidate=false;X=Y=Yaw=Pitch=Roll=0;Zoom=1;Animate=false;if(Model==null)return;
-   var b=Model.ModelBounds;Vector3 direction=Quaternion.Euler(28,-35,0)*Vector3.back,forward=-direction,right=Vector3.Cross(forward,Vector3.up).normalized,down=Vector3.Cross(forward,right);
+   // Include the displaced tile in the initial manual view of local truck repairs.
+   // Apply() still uses the supplied calibrated pose and full asset hash unchanged.
+   var b=Key!=null && Key.StartsWith("truck31146-repair-",StringComparison.Ordinal)
+       ? Model.PresentationBounds : Model.ModelBounds;
+   Vector3 direction=Quaternion.Euler(28,-35,0)*Vector3.back,forward=-direction,right=Vector3.Cross(forward,Vector3.up).normalized,down=Vector3.Cross(forward,right);
    pose=new PhotoPose38{schema_version=1,model_key=Key,asset_sha256=AssetHash,width=width,height=height,center=new[]{b.center.x,b.center.y,b.center.z},diameter=b.size.magnitude,rotation=new[]{right.x,right.y,right.z,down.x,down.y,down.z,forward.x,forward.y,forward.z},translation=new[]{0f,0f,1.6f},intrinsic=new[]{(float)Mathf.Max(width,height),0,width*.5f,0,(float)Mathf.Max(width,height),height*.5f,0,0,1}};
   }
   public bool Apply(PhotoPose38 value){

@@ -48,7 +48,7 @@ namespace Yaneodo {
   bool galleryPhoto39;
   bool RoutePhoto39(Texture2D picked){if(!picking39)return false;picking39=false;if(page!=Page.FindPhoto){Destroy(picked);return true;}if(selected39!=null)Destroy(selected39);selected39=picked;example39=false;galleryPhoto39=true;photoReady39=true;photoRevision39++;camera.StopCamera();return true;}
   void FindPhotoPage39(){
-   Header(example39?"생성 사진 예시":photoPurpose39=="truck-parts"?"부품으로 설명서 찾기":photoPurpose39=="search"?"사진으로 찾기":"만든 모습 확인",photoBack39,false);Label(22,84,346,54,photoPurpose39=="truck-parts"?"찾을 부품이 보이게\n가까이 찍어 주세요.":photoPurpose39=="search"?"레고 상자나 작품이\n잘 보이게 찍어 주세요.":ActiveTruckPhoto?(truckRecheck?"고친 트럭 ":"트럭 ")+arrivalStep.manual_step+"단계의 모습을\n전체가 보이게 찍어 주세요.":"작품 전체가\n잘 보이게 찍어 주세요.",22,ink,true);
+   Header(example39?"생성 사진 예시":photoPurpose39=="truck-parts"?"부품으로 설명서 찾기":photoPurpose39=="search"?"사진으로 찾기":"만든 모습 확인",photoBack39,false);Label(22,84,346,54,photoPurpose39=="truck-parts"?"찾을 부품이 보이게\n가까이 찍어 주세요.":photoPurpose39=="search"?"레고 상자나 작품이\n잘 보이게 찍어 주세요.":photoBack39==Page.Step61 && Reviewed61(arrivalStep)?(truckRecheck?"고친 부위가 보이게 찍어 주세요.":Site61+" 부위가 보이게 찍어 주세요."):ActiveTruckPhoto?(truckRecheck?"고친 트럭 ":"트럭 ")+arrivalStep.manual_step+"단계의 모습을\n전체가 보이게 찍어 주세요.":"작품 전체가\n잘 보이게 찍어 주세요.",22,ink,true);
    Picture(new Rect(20,155,350,height-340),photoReady39?selected39:camera.Preview);Label(24,height-171,342,45,photoPurpose39=="truck-parts"?"사진에서 식별한 부품을 쓰는 단계를 찾아요.":photoPurpose39=="search"?"등록된 가이드에서 비슷한 작품을 찾아요.":"사진 판단은 참고용이에요. 안내 모양과 함께 확인해요.",13,muted);
    if(Btn(new Rect(20,height-123,170,36),"사진 선택",Color.white,ink)){picking39=true;PickPhoto();}
    if(Btn(new Rect(200,height-123,170,36),"다시 찍기",Color.white,ink)){example39=false;galleryPhoto39=false;photoReady39=false;photoRevision39++;StartCoroutine(camera.StartCamera());}
@@ -61,6 +61,7 @@ namespace Yaneodo {
   }
   void PaperCheck39(){
    if(assistKey39=="truck31146-real-review"){TruckRealReview60();return;}
+   if(Reviewed61(arrivalStep) && photoBack39==Page.Step61){Result61();return;}
    if(ActiveTruckPhoto){TruckPhotoResult();return;}
    Header(example39?"생성 사진 확인":"사진 확인",photoBack39,false);Label(22,88,346,50,hint39.category=="normal"?"안내 모양과 비슷해요":hint39.category=="uncertain"?"다른 각도로 볼까요?":"이 부분을 살펴보세요",25,ink,true);
    Picture(new Rect(20,155,170,230),selected39,hint39.bbox);string resource=assistKey39.StartsWith("paper-")?"Origami39/"+assistKey39+"-normal":assistKey39.StartsWith("car-step-")?"Car33/"+assistKey39.Substring(4)+"-normal":assistKey39.StartsWith("comet-step-")?"Guide32/"+assistKey39.Substring(6)+"-normal":null;Picture(new Rect(200,155,170,230),resource==null?null:Resources.Load<Texture2D>(resource));Label(20,393,170,24,"내 사진",13,muted,false,TextAnchor.MiddleCenter);Label(200,393,170,24,"안내 모양",13,muted,false,TextAnchor.MiddleCenter);
@@ -103,7 +104,7 @@ namespace Yaneodo {
    Label(22,height-165,346,24,"화면을 밀어 조절 · 두 손가락으로 확대",12,muted);
    if(Btn(new Rect(20,height-132,110,36),"사진 선택",Color.white,ink)){pickingOverlayPhoto=true;PickPhoto();}
    if(Btn(new Rect(140,height-132,110,36),overlayCamera?"사진 찍기":"카메라",Color.white,ink)){if(overlayCamera){var shot=camera.Snapshot();if(shot!=null)SetOverlayPhoto(shot,false,true);}else{overlayGeneration++;alignmentPending=false;overlayCamera=true;StartCoroutine(camera.StartCamera());}}
-   if(Btn(new Rect(260,height-132,110,36),alignmentPending?"찾는 중…":"위치 찾기",Color.white,teal,overlayPhoto!=null&&!overlayCamera&&!alignmentPending))StartCoroutine(RequestPhotoPose());
+   if(Btn(new Rect(260,height-132,110,36),alignmentPending?"찾는 중…":"위치 찾기",Color.white,teal,overlayPhoto!=null&&!overlayCamera&&!alignmentPending&&overlayReturn!=Page.Repair61))StartCoroutine(RequestPhotoPose());
    Primary(overlay.Animate?"완성 위치 보기":"부품 움직임 보기",()=>{if(overlay.Animate)overlay.Animate=false;else overlay.Replay();},overlayPhoto!=null&&!overlayCamera);
   }
   void Settings39(){Header("설정",Page.Home,false);Label(22,87,346,30,"사진 안내",21,ink,true);Label(22,130,346,75,"사진 검색은 등록된 작품에서 후보를 찾아요.\n사진 확인 결과는 안내 그림과 함께 확인해 주세요.\n지원하지 않는 부분은 다시 촬영하도록 안내해요.",15,muted);
