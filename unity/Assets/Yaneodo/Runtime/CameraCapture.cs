@@ -11,6 +11,7 @@ namespace Yaneodo
         WebCamTexture cameraTexture;
         Texture2D preview;
         float nextPreview;
+        Color32[] cameraPixels, orientedPixels;
         int requestGeneration;
         public string Status { get; private set; } = "Camera is off / 카메라 꺼짐";
         public Texture2D Preview => preview;
@@ -53,24 +54,27 @@ namespace Yaneodo
         {
             if (!Ready || !cameraTexture.didUpdateThisFrame || Time.unscaledTime < nextPreview) return;
             nextPreview = Time.unscaledTime + 0.25f;
-            ReplacePreview(Normalize());
+            preview=Normalize(preview);
         }
         public Texture2D Snapshot()
         {
             if (!Ready) return null;
-            return Normalize();
+            return Normalize(null);
         }
-        Texture2D Normalize()
+        Texture2D Normalize(Texture2D target)
         {
             int width = cameraTexture.width, height = cameraTexture.height;
             int angle = ((cameraTexture.videoRotationAngle % 360) + 360) % 360;
             bool transpose = angle == 90 || angle == 270;
             int outWidth = transpose ? height : width, outHeight = transpose ? width : height;
-            var source = cameraTexture.GetPixels32();
-            var output = new Color32[source.Length];
+            int size=width*height;
+            if(cameraPixels==null || cameraPixels.Length!=size){cameraPixels=new Color32[size];orientedPixels=new Color32[size];}
+            var source=cameraTexture.GetPixels32(cameraPixels);
+            var output = orientedPixels;
+            bool mirror=cameraTexture.videoVerticallyMirrored;
             for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
             {
-                int sy = cameraTexture.videoVerticallyMirrored ? height - 1 - y : y;
+                int sy = mirror ? height - 1 - y : y;
                 int ox = x, oy = y;
                 // Image is made upright before upload; the same pixels back the result overlay.
                 if (angle == 90) { ox = y; oy = width - 1 - x; }
@@ -78,7 +82,8 @@ namespace Yaneodo
                 else if (angle == 270) { ox = height - 1 - y; oy = x; }
                 output[oy * outWidth + ox] = source[sy * width + x];
             }
-            var result = new Texture2D(outWidth, outHeight, TextureFormat.RGB24, false);
+            var result=target;
+            if(result==null || result.width!=outWidth || result.height!=outHeight){if(result!=null)Destroy(result);result=new Texture2D(outWidth,outHeight,TextureFormat.RGB24,false);}
             result.SetPixels32(output); result.Apply();
             return result;
         }
@@ -87,7 +92,7 @@ namespace Yaneodo
         {
             requestGeneration++;
             if (cameraTexture != null) { cameraTexture.Stop(); Destroy(cameraTexture); cameraTexture = null; }
-            ReplacePreview(null); Status = "Camera is off / 카메라 꺼짐";
+            ReplacePreview(null);cameraPixels=null;orientedPixels=null; Status = "Camera is off / 카메라 꺼짐";
         }
         void OnApplicationPause(bool paused) { if (paused) StopCamera(); }
         void OnDestroy() { StopCamera(); }

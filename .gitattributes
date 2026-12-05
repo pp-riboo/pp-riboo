@@ -6,3 +6,4 @@
 *.md text eol=lf
 *.png binary
 *.otf binary
+*.bytes binary

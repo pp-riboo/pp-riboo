@@ -9,19 +9,39 @@ namespace Yaneodo {
   Catalog39 catalog39;string query39="",filter39="",searchMessage39="";Vector2 catalogScroll39;SearchResults39 search39;bool developer39,example39;
   PaperGuide39 paper39;int paperStep39;bool paperFinished39,picking39,photoReady39;string photoPurpose39="search",assistKey39="";Texture2D selected39;Assist39 hint39;int photoRevision39;Page photoBack39;int gestureFrame39;bool paperAr39;
   void LoadCatalog39(){if(catalog39==null)catalog39=JsonUtility.FromJson<Catalog39>(Resources.Load<TextAsset>("catalog39").text);}
+  readonly List<CatalogEntry39> filteredEntries = new List<CatalogEntry39>();
+  string previousQuery, previousFilter;
+  SearchResults39 previousSearch;
+  List<CatalogEntry39> FilteredCatalog(){
+   if(previousQuery==query39 && previousFilter==filter39 && previousSearch==search39)return filteredEntries;
+   previousQuery=query39;previousFilter=filter39;previousSearch=search39;filteredEntries.Clear();
+   var words=query39.Split(new[]{' '},StringSplitOptions.RemoveEmptyEntries);
+   foreach(var entry in catalog39.items){
+    if(filter39.Length>0 && entry.category!=filter39)continue;
+    if(search39!=null){
+     if(search39.items==null || !Array.Exists(search39.items,item=>item.id==entry.id))continue;
+    }else{
+     string fields=entry.title+" "+entry.product_number+" "+entry.keywords;
+     if(!Array.TrueForAll(words,word=>fields.IndexOf(word,StringComparison.OrdinalIgnoreCase)>=0))continue;
+    }
+    filteredEntries.Add(entry);
+   }
+   if(search39?.items!=null)filteredEntries.Sort((a,b)=>Array.FindIndex(search39.items,x=>x.id==a.id).CompareTo(Array.FindIndex(search39.items,x=>x.id==b.id)));
+   return filteredEntries;
+  }
   void Home39(){
    LoadCatalog39();Label(22,23,270,24,"야, 너도 할 수 있어!",16,ink,true);if(Btn(new Rect(310,17,60,34),"설정",Color.white,muted))Go(Page.Settings);
    Label(22,66,348,44,"무엇을 만들어볼까요?",27,ink,true);Label(23,113,342,25,"설명서를 찾고, 한 단계씩 따라가요.",14,muted);
    GUI.SetNextControlName("catalogQuery39");string typed=GUI.TextField(new Rect(20,154,282,46),query39,input);if(typed!=query39){query39=typed;search39=null;searchMessage39="";catalogScroll39=Vector2.zero;}
    if(string.IsNullOrEmpty(query39)&&GUI.GetNameOfFocusedControl()!="catalogQuery39")Label(33,166,255,25,"작품 이름 또는 제품번호",14,muted);
    if(Btn(new Rect(310,154,60,46),"검색",teal,Color.white)){search39=null;catalogScroll39=Vector2.zero;GUI.FocusControl(null);}
-   if(Btn(new Rect(20,212,350,40),"사진으로 가이드 찾기",Color.white,ink))OpenPhoto39("search","",Page.Home);
+   if(filter39!="origami" && Btn(new Rect(20,212,filter39=="lego"?350:170,40),"레고 상자 사진 검색",pale,teal))OpenPhoto39("search","",Page.Home);
+   if(filter39!="lego" && Btn(new Rect(filter39=="origami"?20:198,212,filter39=="origami"?350:172,40),"기본형 10종 설명서",pale,teal))OpenBasicBook();
    string[] captions={"전체","레고","종이접기"},values={"","lego","origami"};for(int i=0;i<3;i++)if(Btn(new Rect(20+i*120,269,110,34),captions[i],filter39==values[i]?pale:Color.white,filter39==values[i]?teal:muted)){filter39=values[i];catalogScroll39=Vector2.zero;}
    float top=318;if(!string.IsNullOrEmpty(searchMessage39)){Label(22,311,346,38,searchMessage39,12,muted);top=353;}
-   var shown=new List<CatalogEntry39>();foreach(var entry in catalog39.items){bool match=string.IsNullOrEmpty(filter39)||entry.category==filter39;if(search39!=null){match=match&&Array.Exists(search39.items,x=>x.id==entry.id);}else foreach(string word in query39.ToLowerInvariant().Split(new[]{' '},StringSplitOptions.RemoveEmptyEntries))match=match&&(entry.title+" "+entry.product_number+" "+entry.keywords).ToLowerInvariant().Contains(word);if(match)shown.Add(entry);}
-   if(search39!=null)shown.Sort((a,b)=>Array.FindIndex(search39.items,x=>x.id==a.id).CompareTo(Array.FindIndex(search39.items,x=>x.id==b.id)));
-   catalogScroll39=GUI.BeginScrollView(new Rect(20,top,350,height-top-88),catalogScroll39,new Rect(0,0,330,shown.Count*105));
-   for(int i=0;i<shown.Count;i++){var entry=shown[i];var rect=new Rect(0,i*105,330,95);Card(rect,Color.white);Picture(new Rect(9,i*105+9,80,77),Resources.Load<Texture2D>(entry.cover));Label(103,i*105+17,214,28,entry.title,17,ink,true);Label(103,i*105+51,214,30,entry.subtitle,12,muted);if(GUI.Button(rect,GUIContent.none,GUIStyle.none)&&Time.unscaledTime>stepsDragUntil)Choose39(entry);}
+   var shown=FilteredCatalog();
+   catalogScroll39=GUI.BeginScrollView(new Rect(20,top,350,height-top-88),catalogScroll39,new Rect(0,0,330,shown.Count*105),false,false,GUIStyle.none,GUIStyle.none);
+   for(int i=0;i<shown.Count;i++){var entry=shown[i];var rect=new Rect(0,i*105,330,95);Card(rect,Color.white);Picture(new Rect(9,i*105+9,80,77),Cover(entry.cover));Label(103,i*105+17,214,28,entry.title,17,ink,true);Label(103,i*105+51,214,30,entry.subtitle,12,muted);if(GUI.Button(rect,GUIContent.none,GUIStyle.none)&&Time.unscaledTime>stepsDragUntil)Choose39(entry);}
    GUI.EndScrollView();
    if(shown.Count==0){Label(27,top+24,336,60,"아직 등록된 가이드가 없어요.\n제품번호로 공식 설명서를 찾아보세요.",17,ink);if(Btn(new Rect(20,top+103,350,44),"공식 레고 설명서 찾기",Color.white,teal)){string q=query39.Trim();bool number=System.Text.RegularExpressions.Regex.IsMatch(q,@"^\d{4,7}$");Application.OpenURL("https://www.lego.com/ko-kr/service/building-instructions"+(number?"/"+q:""));}}
    if(Btn(new Rect(20,height-66,170,40),"둘러보기",pale,teal)){query39="";search39=null;searchMessage39="";filter39="";catalogScroll39=Vector2.zero;}
@@ -36,27 +56,37 @@ namespace Yaneodo {
    var area=new Rect(20,159,350,Mathf.Max(180,height-425));Picture(area,viewer.Texture);OrbitSurface39(area,v=>viewer.Orbit(v.x*.5f,-v.y*.5f),r=>viewer.Dolly(r));
    Label(22,area.yMax+8,346,25,"한 손가락으로 회전 · 두 손가락으로 확대",12,muted);
    if(Btn(new Rect(20,height-225,110,34),viewer.Paper.Playing?"멈추기":"다시 접기",Color.white,teal)){if(viewer.Paper.Playing)viewer.Paper.Playing=false;else viewer.Paper.Replay();}
-   if(Btn(new Rect(140,height-225,110,34),"기본 각도",Color.white,ink)){viewer.OpenPaper(step.model_key);}
-   if(Btn(new Rect(260,height-225,110,34),"AR로 보기",Color.white,ink)){paperAr39=true;ar.ConfigurePaper(step.model_key);Go(Page.PaperAR);}
-   Label(22,height-180,346,50,paperFinished39?"내가 완료한 접기 기록이에요. 사진 확인은 별도로 할 수 있어요.":step.instruction,16,ink);
+   if(Btn(new Rect(140,height-225,110,34),"기본 각도",Color.white,ink)){viewer.ResetView();}
+   if(Btn(new Rect(260,height-225,110,34),"확대 ＋",Color.white,teal))viewer.Dolly(.82f);
+   Label(22,height-180,346,50,paperFinished39?"완성했어요. 다음 작품도 설명서에서 고를 수 있어요.":step.instruction,16,ink);
    if(Btn(new Rect(20,height-123,170,35),"이전 단계",Color.white,muted,paperStep39>0))SetPaperStep39(paperStep39-1);
-   if(Btn(new Rect(200,height-123,170,35),"접은 모습 확인",Color.white,teal))OpenPhoto39("assist",step.model_key,Page.PaperGuide);
+   if(Btn(new Rect(200,height-123,170,35),"축소 －",Color.white,teal))viewer.Dolly(1.22f);
    Primary(paperFinished39?"다른 작품 찾기":paperStep39==paper39.steps.Length-1?"다 접었어요":"접었어요 · 다음 단계",()=>{if(paperFinished39)Go(Page.Home);else if(paperStep39==paper39.steps.Length-1){paperFinished39=true;PlayerPrefs.SetInt("paper.manual.complete."+paper39.id,1);PlayerPrefs.Save();}else SetPaperStep39(paperStep39+1);});
   }
   void OpenPhoto39(string purpose,string key,Page back){example39=false;galleryPhoto39=false;hint39=null;photoPurpose39=purpose;assistKey39=key;photoBack39=back;photoRevision39++;photoReady39=false;picking39=false;if(selected39!=null){Destroy(selected39);selected39=null;}Go(Page.FindPhoto);StartCoroutine(camera.StartCamera());}
   void Example39(bool search){if(!search)OpenPaper39("paper-house");if(!search)SetPaperStep39(2);OpenPhoto39(search?"search":"assist",search?"":"paper-house-03",search?Page.Home:Page.PaperGuide);var bytes=Resources.Load<TextAsset>(search?"Examples39/search-car":"Examples39/house-underfold");selected39=new Texture2D(2,2,TextureFormat.RGB24,false);selected39.LoadImage(bytes.bytes);photoReady39=true;example39=true;camera.StopCamera();}
   bool galleryPhoto39;
   bool RoutePhoto39(Texture2D picked){if(!picking39)return false;picking39=false;if(page!=Page.FindPhoto){Destroy(picked);return true;}if(selected39!=null)Destroy(selected39);selected39=picked;example39=false;galleryPhoto39=true;photoReady39=true;photoRevision39++;camera.StopCamera();return true;}
+  void SampleCard(int x,string state,string title){
+   var area=new Rect(x,147,108,78);Card(area,Color.white);
+   Picture(new Rect(x+3,149,102,49),Cover("Offline31146/"+arrivalStep.manual_step+"-"+state+"-thumb"));
+   Label(x+2,200,104,22,title,13,teal,true,TextAnchor.MiddleCenter);
+   if(GUI.Button(area,GUIContent.none,GUIStyle.none))Example61(state);
+  }
   void FindPhotoPage39(){
-   Header(example39?"생성 사진 예시":photoPurpose39=="truck-parts"?"부품으로 설명서 찾기":photoPurpose39=="search"?"사진으로 찾기":"만든 모습 확인",photoBack39,false);Label(22,84,346,54,photoPurpose39=="truck-parts"?"찾을 부품이 보이게\n가까이 찍어 주세요.":photoPurpose39=="search"?"레고 상자나 작품이\n잘 보이게 찍어 주세요.":photoBack39==Page.Step61 && Reviewed61(arrivalStep)?(truckRecheck?"고친 부위가 보이게 찍어 주세요.":Site61+" 부위가 보이게 찍어 주세요."):ActiveTruckPhoto?(truckRecheck?"고친 트럭 ":"트럭 ")+arrivalStep.manual_step+"단계의 모습을\n전체가 보이게 찍어 주세요.":"작품 전체가\n잘 보이게 찍어 주세요.",22,ink,true);
-   Picture(new Rect(20,155,350,height-340),photoReady39?selected39:camera.Preview);Label(24,height-171,342,45,photoPurpose39=="truck-parts"?"사진에서 식별한 부품을 쓰는 단계를 찾아요.":photoPurpose39=="search"?"등록된 가이드에서 비슷한 작품을 찾아요.":"사진 판단은 참고용이에요. 안내 모양과 함께 확인해요.",13,muted);
+   Header(example39?"생성 사진 예시":photoPurpose39=="truck-parts"?"부품으로 설명서 찾기":photoPurpose39=="search"?"사진으로 찾기":"만든 모습 확인",photoBack39,false);Label(22,84,346,54,photoPurpose39=="truck-parts"?"찾을 부품이 보이게\n가까이 찍어 주세요.":photoPurpose39=="search"?"상자의 제품번호가 크게\n보이도록 찍어 주세요.":photoBack39==Page.Step61 && Reviewed61(arrivalStep)?(truckRecheck?"고친 부위가 보이게 찍어 주세요.":Site61+" 부위가 보이게 찍어 주세요."):ActiveTruckPhoto?(truckRecheck?"고친 트럭 ":"트럭 ")+arrivalStep.manual_step+"단계의 모습을\n전체가 보이게 찍어 주세요.":"작품 전체가\n잘 보이게 찍어 주세요.",22,ink,true);
+   Picture(new Rect(20,Local61?234:155,350,height-(Local61?419:340)),photoReady39?selected39:camera.Preview);Label(24,height-171,342,45,photoPurpose39=="truck-parts"?"사진에서 식별한 부품을 쓰는 단계를 찾아요.":photoPurpose39=="search"?"상자에 인쇄된 제품번호를 기기에서 읽어요.":"사진 판단은 참고용이에요. 안내 모양과 함께 확인해요.",13,muted);
+   if(Local61){SampleCard(22,"normal","정상");SampleCard(141,"missing","타일 누락");if(Wedge61)SampleCard(260,"misplaced","긴 판 위치");}
    if(Btn(new Rect(20,height-123,170,36),"사진 선택",Color.white,ink)){picking39=true;PickPhoto();}
    if(Btn(new Rect(200,height-123,170,36),"다시 찍기",Color.white,ink)){example39=false;galleryPhoto39=false;photoReady39=false;photoRevision39++;StartCoroutine(camera.StartCamera());}
-   Primary(photoReady39?(photoPurpose39=="search"?"이 사진으로 찾기":"사진 확인하기"):"사진 찍기",()=>{if(!photoReady39){var shot=camera.Snapshot();if(shot!=null){if(selected39!=null)Destroy(selected39);selected39=shot;photoReady39=true;photoRevision39++;camera.StopCamera();}}else Run(SubmitPhoto39());},photoReady39||camera.Ready);
+   Primary(photoReady39?(photoPurpose39=="search"?"이 사진으로 찾기":"사진 확인하기"):"사진 찍기",()=>{if(!photoReady39){example39=false;galleryPhoto39=false;var shot=camera.Snapshot();if(shot!=null){if(selected39!=null)Destroy(selected39);selected39=shot;photoReady39=true;photoRevision39++;camera.StopCamera();}}else Run(SubmitPhoto39());},photoReady39||camera.Ready);
   }
   IEnumerator SubmitPhoto39(){int revision=photoRevision39;string key=assistKey39;
+   if(Local61){yield return null;if(revision!=photoRevision39)yield break;
+    hint39=OfflineTruck61.Check(selected39,arrivalStep.manual_step);Go(Page.PaperCheck);
+    Debug.Log("TRUCK61_OFFLINE "+key+" "+hint39.category);yield break;}
    if(photoPurpose39=="truck-parts"){yield return SubmitTruckParts(revision);yield break;}
-   if(photoPurpose39=="search"){SearchResults39 result=null;yield return api.Photo39<SearchResults39>("/v1/guide-search/photo",selected39.EncodeToJPG(94),null,v=>result=v,Fail);if(revision!=photoRevision39||result==null)yield break;search39=result.status=="number_unregistered"?null:result;query39=result.status=="number_unregistered"?result.product_number:"";filter39="";catalogScroll39=Vector2.zero;searchMessage39=result.status.StartsWith("number_")?"사진에서 읽은 번호 "+result.product_number+" · 맞는지 확인해 주세요.":result.status=="uncertain"?"정확한 일치가 없어요. 비슷한 가이드를 확인해 주세요.":"사진과 비슷한 가이드예요. 작품을 골라 주세요.";Go(Page.Home);Debug.Log("GUIDE39_PHOTO_SEARCH "+result.status);}
+   if(photoPurpose39=="search"){yield return FindLegoBox(revision);yield break;}
    else{Assist39 result=null;string origin=example39?"diagnostic_synthetic":galleryPhoto39?"gallery":"camera";yield return api.Photo39<Assist39>("/v1/guide-assist",selected39.EncodeToJPG(94),key,v=>result=v,Fail,origin);if(revision!=photoRevision39||result==null)yield break;if(result.model_key!=key||result.can_advance){notice="사진과 단계가 일치하지 않아요. 다시 확인해 주세요.";yield break;}hint39=result;Go(Page.PaperCheck);Debug.Log("GUIDE39_PHOTO_HINT "+key+" "+result.category);}
   }
   void PaperCheck39(){
@@ -110,7 +140,7 @@ namespace Yaneodo {
   void Settings39(){Header("설정",Page.Home,false);Label(22,87,346,30,"사진 안내",21,ink,true);Label(22,130,346,75,"사진 검색은 등록된 작품에서 후보를 찾아요.\n사진 확인 결과는 안내 그림과 함께 확인해 주세요.\n지원하지 않는 부분은 다시 촬영하도록 안내해요.",15,muted);
    Label(22,227,346,25,"가이드 서버",14,ink,true);api.BaseUrl=GUI.TextField(new Rect(20,262,350,45),api.BaseUrl,input);Secondary(321,"연결 주소 저장",()=>{if(ApiClient.IsValidBaseUrl(api.BaseUrl)){PlayerPrefs.SetString("yaneodo.api_url",api.BaseUrl.TrimEnd('/'));PlayerPrefs.Save();notice="저장했어요.";}else notice="서버 주소를 확인해 주세요.";});
    if(Btn(new Rect(20,388,350,37),developer39?"개발 도구 접기":"개발 도구",Color.white,muted))developer39=!developer39;
-   if(developer39){if(Btn(new Rect(20,573,170,35),"사진 검색 예시",Color.white,muted))Example39(true);if(Btn(new Rect(200,573,170,35),"접기 검사 예시",Color.white,muted))Example39(false);if(Btn(new Rect(20,438,350,36),"샘플 가이드 흐름",Color.white,muted))Run(StartLesson(true));if(Btn(new Rect(20,483,350,36),"합성 이미지 검사",Color.white,muted))Run(StartProbe());if(Btn(new Rect(20,528,350,36),"사진 위 3D 예시",Color.white,muted))OpenPhotoProbe(0);}
+   if(developer39){if(Btn(new Rect(20,438,350,36),"샘플 가이드 흐름",Color.white,muted))Run(StartLesson(true));if(Btn(new Rect(20,483,350,36),"합성 이미지 검사",Color.white,muted))Run(StartProbe());if(Btn(new Rect(20,528,350,36),"사진 위 3D 예시",Color.white,muted))OpenPhotoProbe(0);}
    Primary("가이드로 돌아가기",()=>Go(Page.Home));
   }
  }

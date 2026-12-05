@@ -16,6 +16,19 @@ namespace Yaneodo
                                     : "빨간 덮개가 붙는 옆면과 그 주위 부품이 보이게 찍어 주세요.";
         bool arAttempt61;
 
+        bool offline61=true;
+        bool Local61 => offline61 && photoPurpose39=="assist" && photoBack39==Page.Step61 && Reviewed61(arrivalStep);
+
+        void Example61(string state) {
+            var data=Resources.Load<TextAsset>("Offline31146/"+arrivalStep.manual_step+"-"+state);
+            if(data==null)return;
+            var tex=new Texture2D(2,2,TextureFormat.RGB24,false);
+            if(!tex.LoadImage(data.bytes)){Destroy(tex);return;}
+            if(selected39!=null)Destroy(selected39);
+            selected39=tex;example39=true;galleryPhoto39=false;photoReady39=true;
+            photoRevision39++;camera.StopCamera();
+        }
+
         void Select61(int number)
         {
             var row = Array.Find(arrivalIndex.steps, s => Reviewed61(s) && s.manual_step == number);
@@ -31,6 +44,9 @@ namespace Yaneodo
             Label(20, 88, 350, 48, Site61, 25, ink, true);
             Label(20, 148, 350, 84, Inspect61, 17, ink);
             Label(20, 238, 350, 74, "설명서 " + arrivalStep.pdf_pages[0] + "쪽과 비교해 이 위치를 검사해요.", 16, muted);
+            if(Btn(new Rect(20,324,350,43),offline61?"기기 내 검사 · 서버 없이 사용":"서버 검사 · 연결 필요",pale,teal)) offline61=!offline61;
+            if(Btn(new Rect(20,379,Wedge61?170:350,41),Wedge61?"삼각 타일 27263 ↗":"빨간 타일 63864 ↗",Color.white,teal))PartLink(Wedge61?"27263":"63864");
+            if(Wedge61 && Btn(new Rect(200,379,170,41),"긴 판 3832 ↗",Color.white,teal))PartLink("3832");
             Secondary(height - 132, "설명서 그림 보기", () => OpenTruckManual(arrivalStep, arrivalStep.pdf_pages[0], Page.Step61));
             Primary("내 조립 사진 확인", () => Photo61(false));
         }
@@ -97,10 +113,11 @@ namespace Yaneodo
             var area = new Rect(20, 151, 350, Mathf.Max(100, height - 405));
             Picture(area, viewer.Texture);
             ViewerGestures39(area);
+            if(Btn(new Rect(area.xMax-61,area.y+5,55,34),"＋",Color.white,teal))viewer.Dolly(.82f);
             Secondary(height - 232, "끼우는 동작 다시 보기", () => viewer.Lego.Replay());
             if (Btn(new Rect(20, height-171, 170, 43), "내 사진 위에 보기", Color.white, teal)) {
                 var c = hint39.correction;
-                OpenPhotoOverlay(c.model_key, c.animation_key, c.part_ids, selected39, false, Stage61 + " · " + Site61, Page.Repair61);
+                OpenPhotoOverlay(c.model_key, c.animation_key, c.part_ids, selected39, example39, Stage61 + " · " + Site61, Page.Repair61);
                 if (page == Page.PhotoOverlay) {
                     var b = hint39.bbox;
                     overlay.X = b.x + b.width * .5f - .5f;
@@ -131,7 +148,8 @@ namespace Yaneodo
             if (ar.Active) {
                 var area = new Rect(20,90,350,height-245);
                 OrbitSurface39(area, d => ar.Orbit(d.x*.5f,-d.y*.5f), r => ar.UserScale=Mathf.Clamp(ar.UserScale/r,.3f,2));
-                Label(20,82,350,56,ar.Status,14,ink);
+                Card(new Rect(20,78,350,52),Color.white);Label(30,88,326,32,ar.Status,14,ink,true);
+                if(Btn(new Rect(120,height-135,150,40),"부품 확대 ＋",Color.white,teal))ar.UserScale=Mathf.Min(2,ar.UserScale*1.25f);
                 Primary("3D 수정 안내로", () => Go(Page.Repair61));
                 return;
             }

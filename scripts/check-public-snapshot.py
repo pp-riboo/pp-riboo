@@ -17,6 +17,29 @@ PATTERNS = {
     'machine_id': re.compile(r'(?:DESKTOP|LAPTOP)-[A-Za-z0-9]{5,}', re.I),
 }
 
+OFFLINE_FOLDER = "unity/Assets/Yaneodo/Resources/Offline31146/"
+RENDER_CASES = {"11-normal", "11-missing", "11-misplaced", "40-normal", "40-missing"}
+
+
+def verify_offline(path, rel, data):
+    if rel != OFFLINE_FOLDER + path.name:
+        return False
+    if path.stem in RENDER_CASES:
+        from PIL import Image
+        with Image.open(path) as image:
+            return (image.format == 'JPEG' and image.size == (480, 340) and
+                    not image.getexif() and set(image.info) <= {'jfif', 'jfif_version', 'jfif_unit', 'jfif_density'})
+    if path.stem not in {'bank11', 'bank40'}:
+        return False
+    classes = 3 if path.stem == 'bank11' else 2
+    pixels = 128 * 96
+    record = 1 + pixels * 4
+    return (len(data) == 6 * classes * record and
+            all(data[i * record] == i % classes and
+                max(data[(i + 1) * record - pixels:(i + 1) * record]) <= 2
+                for i in range(classes * 6)))
+
+
 def main():
     manifest = json.loads((ROOT / 'SOURCE_MANIFEST.json').read_text(encoding='utf-8'))
     listed = {r['path'] for r in manifest}
@@ -37,9 +60,13 @@ def main():
             findings.append({'path': rel, 'rule': 'excluded_type'})
         data = path.read_bytes()
         # Git may normalize text line endings between Windows and other hosts.
-        canonical = data if path.suffix in {'.png', '.otf'} else data.replace(b'\r\n', b'\n')
+        canonical = data if path.suffix in {'.png', '.otf', '.bytes'} else data.replace(b'\r\n', b'\n')
         if hashlib.sha256(canonical).hexdigest() != record['sha256']:
             findings.append({'path': rel, 'rule': 'hash_changed'})
+        if path.suffix == '.bytes':
+            if not verify_offline(path, rel, data):
+                findings.append({'path': rel, 'rule': 'unknown_binary'})
+            continue
         if path.suffix in {'.png', '.otf'}:
             if path.suffix == '.png':
                 from PIL import Image

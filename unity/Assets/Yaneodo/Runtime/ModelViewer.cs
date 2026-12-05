@@ -47,9 +47,13 @@ namespace Yaneodo
             viewCamera.backgroundColor = new Color(.91f, .94f, .96f); viewCamera.nearClipPlane = .01f; viewCamera.farClipPlane = 2;
             MoveCamera();
         }
+        public void ShowViewer(bool visible) {
+            if(viewCamera!=null)viewCamera.enabled=visible;
+            if(Paper!=null)Paper.enabled=visible;
+        }
         public void Rotate(float degrees) { yaw += degrees; MoveCamera(); }
         public void Orbit(float horizontal,float vertical){yaw+=horizontal;pitch=Mathf.Clamp(pitch+vertical,-175,175);MoveCamera();}
-        public void Dolly(float ratio){distance=Mathf.Clamp(distance*ratio,.04f,1.5f);MoveCamera();}
+        public void Dolly(float ratio){float closest=Paper!=null&&Paper.gameObject.activeSelf?Paper.Bounds.extents.magnitude+.025f:.04f;distance=Mathf.Clamp(distance*ratio,closest,1.5f);MoveCamera();}
         public void ResetView(){yaw=15;pitch=25;distance=Paper!=null&&Paper.gameObject.activeSelf?.34f:Lego!=null?Mathf.Max(.07f,Lego.PresentationBounds.size.magnitude*1.3f):.45f;MoveCamera();}
         public void FrameGuide(float horizontal=12,float vertical=-8)
         {yaw=horizontal;pitch=vertical;if(Lego!=null)distance=Mathf.Max(.07f,Lego.PresentationBounds.size.magnitude*1.3f);MoveCamera();}
@@ -61,7 +65,7 @@ namespace Yaneodo
             if(Lego!=null) center=Lego.transform.TransformPoint(Lego.PresentationBounds.center);
             if(Paper!=null&&Paper.gameObject.activeSelf)center=Paper.transform.position;
             viewCamera.transform.position = center + Quaternion.Euler(pitch, yaw, 0) * new Vector3(0, 0, -distance);
-            viewCamera.transform.LookAt(center);
+            viewCamera.transform.rotation=Quaternion.Euler(pitch,yaw,0);
         }
         void OnDestroy() { if (Texture != null) { Texture.Release(); Destroy(Texture); } }
     }

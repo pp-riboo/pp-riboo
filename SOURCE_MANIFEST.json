@@ -1,8 +1,8 @@
 [
   {
     "path": ".gitattributes",
-    "bytes": 127,
-    "sha256": "56efee96b51b66fc13d9f4d7afeb47f6c20df8202315372c91d5976578dcfcb7"
+    "bytes": 142,
+    "sha256": "cc0c09a3140fec771c46807d874cacd91b68794534e57e0a26eeab3004237817"
   },
   {
     "path": ".gitignore",
@@ -11,8 +11,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 6804,
-    "sha256": "c1961dc903ace152d9e00a57f5a7c3fc9a52991e9c60934e791c26e509860294"
+    "bytes": 7457,
+    "sha256": "20f56acfc2c9154e7142d172c5a13df3b3943b774dfc8ee10cef1ffbfc85a3a6"
   },
   {
     "path": "THIRD_PARTY_NOTICES.md",
@@ -98,6 +98,11 @@
     "path": "assets/guides/truck31146/preparation.json",
     "bytes": 879,
     "sha256": "4a3cac8b86090d7b097454783069584a12e8174c86667860d2723512f6b6c65e"
+  },
+  {
+    "path": "docs/guide-preview.md",
+    "bytes": 7968,
+    "sha256": "92f0b5e4c9ed45bad88b0b6b01dc20784ce1e81181779f63ca8c47fc028a4f44"
   },
   {
     "path": "docs/model-release-v60.md",
@@ -5361,8 +5366,8 @@
   },
   {
     "path": "scripts/check-public-snapshot.py",
-    "bytes": 3528,
-    "sha256": "0bb030e08a842e0680463abbf846fbe7b052d8a47901a42fb0cd1ef0eef42f94"
+    "bytes": 4660,
+    "sha256": "3cae936125d1ab7958d24688be3c90118fadc86e072c77ad45affe6538649520"
   },
   {
     "path": "scripts/install-truck-real-model.py",
@@ -5600,6 +5605,11 @@
     "sha256": "7bff67994879b05358c8268dfca2236fc21a26c79f6fbf8b6e1d67385f89e686"
   },
   {
+    "path": "server/tests/test_offline_guide_catalog.py",
+    "bytes": 2305,
+    "sha256": "b9dcbad6ac1236659eaaa1f580c866fd691a2f88871ee6894e104dfb2a98b793"
+  },
+  {
     "path": "server/tests/test_omr_corrections.py",
     "bytes": 1561,
     "sha256": "b0ef4d18628d88273d0dcaa32e051c9926924b644ce78f60ddf296f064397bae"
@@ -5616,8 +5626,8 @@
   },
   {
     "path": "server/tests/test_truck_manual_parts.py",
-    "bytes": 3847,
-    "sha256": "8687c06ef69c5299ae9a4f1a18ea88992cf11a31b5923b3b2e7d6fa1f88cdc73"
+    "bytes": 4010,
+    "sha256": "b677891ae9c2f7f23b654aa3452b03dac24182e8f54375b4e1b7556b2c4641fd"
   },
   {
     "path": "server/tests/test_truck_part_manual_http.py",
@@ -5660,14 +5670,24 @@
     "sha256": "d304b0ba2c13129bce4bc5a67081dfab67b198e7399bd7cc378f842b88b68cdf"
   },
   {
+    "path": "tools/build_offline31146.py",
+    "bytes": 1990,
+    "sha256": "a1d0933c81c784a8fd4dbd9e9759e989c6f509150878d764b72f4677793b1f96"
+  },
+  {
     "path": "tools/build_origami39.py",
-    "bytes": 5347,
-    "sha256": "1bf5fd59462f4a1b79635342d97cb75436c08127e8fca7f6d27fafc1037c9e88"
+    "bytes": 5345,
+    "sha256": "f2aecefbf358a37a85af036c6807955c9702a0316a3de467606640e4fe364861"
   },
   {
     "path": "tools/build_origami40.py",
     "bytes": 1953,
     "sha256": "b8568c6d6b347db736bc85c2a75fffa9a3b1babb270503b580d37c2d90091e09"
+  },
+  {
+    "path": "tools/build_paper_basics.py",
+    "bytes": 4583,
+    "sha256": "83d5d5f869985d1f181bb9611e2f0ecfc72ea55cfd3c4d37c614e7d06145469d"
   },
   {
     "path": "tools/build_truck31146.py",
@@ -6025,6 +6045,16 @@
     "sha256": "9f9dfaafcca18facc537833702bb34c1be5b817d8962b8c87e29969c99d3b23a"
   },
   {
+    "path": "unity/Assets/Plugins/Android/BoxNumberReader.java",
+    "bytes": 1703,
+    "sha256": "4f26bfa81c04b2a672928bfa7dc62cdb57c87944a9abe35a6d31add0e99d2b3c"
+  },
+  {
+    "path": "unity/Assets/Plugins/Android/BoxNumberReader.java.meta",
+    "bytes": 60,
+    "sha256": "4c767f89e26d3ca4c0157c8977f321a39a8d5356c1d52e78245f84069d16b74c"
+  },
+  {
     "path": "unity/Assets/Plugins/Android/PhotoPickerBridge.java",
     "bytes": 4284,
     "sha256": "52d589cd065e81d0e519701ae86159ac434c929da3b186c831433112d27380d6"
@@ -6180,9 +6210,19 @@
     "sha256": "a369508aa8d51640a2adf8cd6d5e7de31652bcfeb4600065e713ed4a06662c66"
   },
   {
+    "path": "unity/Assets/Yaneodo/Editor/BoxOcrDependency.cs",
+    "bytes": 576,
+    "sha256": "d8837c996775e696a087738b63ff59ae3f0b295268d7fb17f5ebe9a17e14b5a2"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Editor/BoxOcrDependency.cs.meta",
+    "bytes": 60,
+    "sha256": "bcc99d6665b5c48725d7a70d3874f22d0e934ba750587120650d5d91cdc6b624"
+  },
+  {
     "path": "unity/Assets/Yaneodo/Editor/BuildTools.cs",
-    "bytes": 13442,
-    "sha256": "d9ef63af3478b195a812c86c2e7520aaa219f65cfe25b1fbc3c19c360fe4a9ba"
+    "bytes": 14227,
+    "sha256": "d2290c2c1f85f45c3c40fa85c0bd3858a56a6771b3f6968c12ca5403fbd2f573"
   },
   {
     "path": "unity/Assets/Yaneodo/Editor/BuildTools.cs.meta",
@@ -7655,6 +7695,131 @@
     "sha256": "35534c6c25b671dc6563763be851e3257c90334ac8cbe7dc7c343ea22f22e033"
   },
   {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146.meta",
+    "bytes": 169,
+    "sha256": "c467b8f817f5fee8568e070ef114c5b5d53ea071c0980c129489275566d4780c"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/11-misplaced-thumb.png",
+    "bytes": 6356,
+    "sha256": "387183ad367cbbb78529297ea83fe4d41d994ca416e547c8656d93b7abc17845"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/11-misplaced-thumb.png.meta",
+    "bytes": 3357,
+    "sha256": "30471437026e5297f97a5ad432e691d294dbc7298861474928db742be332093c"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/11-misplaced.bytes",
+    "bytes": 9717,
+    "sha256": "2b4d88e4052ca474843df4cee124cca4f2829519da5f92b272f59daeebed52f2"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/11-misplaced.bytes.meta",
+    "bytes": 155,
+    "sha256": "35c17d23a8a1a7a9541d2aa6e1f7a680d58bf5e5b19d5503ebedbbb4395f2e1b"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/11-missing-thumb.png",
+    "bytes": 5772,
+    "sha256": "956552f850aa8eca7d8ad1b35e9ca611dfeb20e79cea9d2ca04038cbc56a9c30"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/11-missing-thumb.png.meta",
+    "bytes": 3357,
+    "sha256": "060493375c6f39f2b45b2586945d66c48f1f199562596fdefbe98177800a7d57"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/11-missing.bytes",
+    "bytes": 9295,
+    "sha256": "9d514180ae4f2da7f7ff43386499a52f4f4a8250b7b6cac5ed08dabd1de0301a"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/11-missing.bytes.meta",
+    "bytes": 155,
+    "sha256": "480addae96de8fb61d37cc822640a22f03d2b2c03b544fcb9a138e897eb317ad"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/11-normal-thumb.png",
+    "bytes": 6115,
+    "sha256": "ba90d3fee2b9178b337cf85a1c21f9d50cf035df1422910e66cdab943e9189a1"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/11-normal-thumb.png.meta",
+    "bytes": 3357,
+    "sha256": "380abb0790117672a680d5f4f0373c31e51deaabb1334634608cb4184c1e55d1"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/11-normal.bytes",
+    "bytes": 9617,
+    "sha256": "a414fa89ecd593f00719ca1c80edfc48d44d44e29d24fd29af64eb66ab71a87a"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/11-normal.bytes.meta",
+    "bytes": 155,
+    "sha256": "b5db0f5c2f93bee6965cea0d511060adbfd632d1cda38f8dd8ffb2c66c7db0ca"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/40-missing-thumb.png",
+    "bytes": 3668,
+    "sha256": "fd76c9668373224bb5de4f76cb6d0b2536c4d1359896172f0ee0b8f46a3e1c3d"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/40-missing-thumb.png.meta",
+    "bytes": 3357,
+    "sha256": "b7a2adbaa45db4fcc00fb09ea6745d406d0d62a795f9b7b66235216fc8616b64"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/40-missing.bytes",
+    "bytes": 6801,
+    "sha256": "201327398b89190aa4a4469f2ef77e55d4fa4bfb72ce8adc8742d2a139b615a9"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/40-missing.bytes.meta",
+    "bytes": 155,
+    "sha256": "2956bce466c69c5f1e332cc1d79eb0aefae21cdd48531ebc7ce79feaff771fcd"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/40-normal-thumb.png",
+    "bytes": 3178,
+    "sha256": "ac5d7cf2091ab5b3b902a32927dbd9c125f9ed1ab849c4ddf81e082e28ea40ca"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/40-normal-thumb.png.meta",
+    "bytes": 3357,
+    "sha256": "b1802b54090f197dae128416afb03be61f7e82aa137f5e320201d60be549cb79"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/40-normal.bytes",
+    "bytes": 7010,
+    "sha256": "ce9d31abe3da49f21e9806f89ef38692c968bb96aee4bc3a04dce0c0f5af665e"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/40-normal.bytes.meta",
+    "bytes": 155,
+    "sha256": "881c39983ba136d651b5df39134441dfe6607ff8189463b70aca0bc62f37b6e4"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/bank11.bytes",
+    "bytes": 884754,
+    "sha256": "a27f1e8dfba33ae6f0994a949458d49e51034165f29c14c0b2dfb24967202232"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/bank11.bytes.meta",
+    "bytes": 155,
+    "sha256": "d6ce655d2a4e5e919c6613a2fbe943d471877ce08345647c54f86a2d202f08fb"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/bank40.bytes",
+    "bytes": 589836,
+    "sha256": "2f6be2eaa6cfa5b0a6dac190f6aef89910a1ca82eebadd2af3ea8ecfba258f64"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Offline31146/bank40.bytes.meta",
+    "bytes": 155,
+    "sha256": "dd0204efcfe40cbbc119ddf09d3d2cd92d5e45f459fdcad41d10b357b9bae354"
+  },
+  {
     "path": "unity/Assets/Yaneodo/Resources/Origami39.meta",
     "bytes": 172,
     "sha256": "4cf2a7dcd6dc3eaad3fa1d1f414c97b853f55db0a885496bc8f0949ec12053a3"
@@ -7971,8 +8136,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-01-crease-error.json",
-    "bytes": 628,
-    "sha256": "eb2aeadca8a4d6c2044321843356fab0b0fa74da22bf2b3deba07b8cdf81fac6"
+    "bytes": 629,
+    "sha256": "09748a156e507c464288aca93df7376262adf8ce9deeb015fc215a0dafe5a969"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-01-crease-error.json.meta",
@@ -7991,8 +8156,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-01.json",
-    "bytes": 446,
-    "sha256": "1c0a27eeaddf8ce623b5726c6af303609f96136aa098a5f484f608d393b7dfdf"
+    "bytes": 443,
+    "sha256": "4009f6023398d5305ea7348deb30887f145a51f65373ecbf78926c49d2bbeb33"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-01.json.meta",
@@ -8001,8 +8166,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-02-crease-error.json",
-    "bytes": 625,
-    "sha256": "0bc3d98545f39a8da21a314e707270b45bbd474b97a0b45a3980b20ea0628d44"
+    "bytes": 671,
+    "sha256": "780ffa498f795dd428f302fec54c97b88a823fe274383ede0edbb89673500b8f"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-02-crease-error.json.meta",
@@ -8021,8 +8186,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-02.json",
-    "bytes": 616,
-    "sha256": "14c06237e4f835bc02a9a3c54be3d6c4e92a569da17766ace5cb5fd7f14d72d0"
+    "bytes": 602,
+    "sha256": "8bfd7505168be43ce24bedba952318329d0a9461fae8325464d100f4a017615f"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-02.json.meta",
@@ -8031,8 +8196,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-03-crease-error.json",
-    "bytes": 1498,
-    "sha256": "1181edee27d484f0f4a49fa5fe51213e137c209160887bf606cd686407b7908b"
+    "bytes": 1503,
+    "sha256": "1e7cbe64206d55566e805af49ca18b8da39a5a0b4dcf844de3aed18c4b014499"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-03-crease-error.json.meta",
@@ -8051,8 +8216,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-03.json",
-    "bytes": 931,
-    "sha256": "caece21feff60c973c7bc3103b2e1a53ed67631f91385443e5d21594e69af234"
+    "bytes": 940,
+    "sha256": "c2c7f0ad8d522d67db7682faeb290e5e47899a2dcf65a88354f6ac93bc7e9df4"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-03.json.meta",
@@ -8061,8 +8226,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-04-crease-error.json",
-    "bytes": 1518,
-    "sha256": "5ef5ccd1fab685ad22fc960ff031bc6e64085854efba97f4e2d8e39f9c898260"
+    "bytes": 1373,
+    "sha256": "e493d5a2b31a0d572169aa079451d49a143368eafc2521f3cd2d67d5c2adb014"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-04-crease-error.json.meta",
@@ -8081,8 +8246,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-04.json",
-    "bytes": 1359,
-    "sha256": "d6b9afee73cfec82c5b3da16027bd30153884508c79dccf84696e07c62ddbb66"
+    "bytes": 1311,
+    "sha256": "5546982f8cdf820b54870a7389f1f7a731f09010d01e5ad8925476c18bba9705"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-04.json.meta",
@@ -8091,8 +8256,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-05-crease-error.json",
-    "bytes": 2183,
-    "sha256": "e9fadc6280e942d65d4a176e754afd5a9b16f7a7c530098aa708dbac1cd25778"
+    "bytes": 2069,
+    "sha256": "8433359874a1b9114b77c3ccca0d0cf6bd512835bba65d24ade38602929ee54e"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-05-crease-error.json.meta",
@@ -8111,8 +8276,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-05.json",
-    "bytes": 1390,
-    "sha256": "0393d1cc77f7a9fe95c35a7824061702d8c0afc255830baf4cd83051d150185f"
+    "bytes": 1378,
+    "sha256": "6c5052f297ab413ed15272118e1c2fa5706779de412f9f7a33673a7792c0c3fe"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-05.json.meta",
@@ -8121,8 +8286,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-06-crease-error.json",
-    "bytes": 2588,
-    "sha256": "3879e10799f19f1e00464163edabf9bd4bd573f159c5c33bd5a30b8d90692987"
+    "bytes": 2584,
+    "sha256": "7d927d2d4ea91305190df74c299d840d2d02acd108ee7f20b2457dc03f318632"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-06-crease-error.json.meta",
@@ -8141,8 +8306,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-06.json",
-    "bytes": 2385,
-    "sha256": "230e25f66199e501a6b54af39c76200d3a33b78b2382b8df1aad624dd14ae485"
+    "bytes": 2365,
+    "sha256": "a4f1b0ac010a15d8f3ec4c1f7d222191042331c82f74bffba9f6d4a077634754"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-06.json.meta",
@@ -8151,8 +8316,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-07-crease-error.json",
-    "bytes": 3479,
-    "sha256": "a5ea7244e3d510d8920674654a699968bf986d3e184fa3f4cf39400a97eb3ce2"
+    "bytes": 3468,
+    "sha256": "162ccbcee1971ff82449189c6588aaf982f3bbd8fbe67a0247764ad85bd3e00f"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-07-crease-error.json.meta",
@@ -8161,8 +8326,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-07-normal.png",
-    "bytes": 3473,
-    "sha256": "f7260c77e3b168062de10eea2378a12075cbb418237a5a65912b22f1a217548c"
+    "bytes": 6690,
+    "sha256": "85e68e7212c744dcf9827bfd138202a4a57edfa66ba6880f6219055d6ab1528b"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-07-normal.png.meta",
@@ -8171,8 +8336,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-07.json",
-    "bytes": 3310,
-    "sha256": "822272938d53cc9e3aa39dca1a75241d014922530fa0b25676a85a777d8c980d"
+    "bytes": 3241,
+    "sha256": "ce5b0304b4bdbbf04f96c0b97fc8a5c5233b9ab6609d44f90cdb905e49173b67"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane-07.json.meta",
@@ -8188,6 +8353,121 @@
     "path": "unity/Assets/Yaneodo/Resources/Origami39/paper-plane.json.meta",
     "bytes": 158,
     "sha256": "97ad7a7e37be97c4071e84c298c8a3902cfe6415a0cf2e47c8ac5649b71b9aef"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics.meta",
+    "bytes": 169,
+    "sha256": "83d94da31caf61a30e603051bd259b7dd14110ea8a2ca153eb2310c2e3674d56"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/bird.png",
+    "bytes": 6518,
+    "sha256": "14f6458d6fd5a6d8828fa2be9ef8a31b378d84338aa50f9a1e436501ebb46a11"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/bird.png.meta",
+    "bytes": 3357,
+    "sha256": "8a9725f0fde5d5c71b93820f6fe127c52a11cd1945250db5e7b7fa09f715a09c"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/blintz.png",
+    "bytes": 4084,
+    "sha256": "aa38e7dc6eb529f433477e08a6cc6166ae60476549b5be52413c381d3150d6dd"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/blintz.png.meta",
+    "bytes": 3357,
+    "sha256": "ed1a569d4b5a951d20bba0d6af7751c904fccb453c0df770c228ab7d9cf4e002"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/boat.png",
+    "bytes": 4949,
+    "sha256": "e55e008554b4cd50dc3c25dec9a546bd36ed894787751be3eaf70ab02fd73d91"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/boat.png.meta",
+    "bytes": 3357,
+    "sha256": "df21ca39b91ca4b6421569129d80b2d192655d74e944f518e38180e88385b4c6"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/door.png",
+    "bytes": 1337,
+    "sha256": "9f573622c445d54f9905509fe5e22a2394022dbe53538a3009bc798156d61bc1"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/door.png.meta",
+    "bytes": 3357,
+    "sha256": "2dff08dd73b3d5b57a5c30ee6d0e7f25dc6d951242587f3bcecf60007cdc4e7f"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/fish.png",
+    "bytes": 6296,
+    "sha256": "dbbc99b3ed3b20f55cb0bd22c2138889b6c1de0e1d9050bfdd8757793edeb1a3"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/fish.png.meta",
+    "bytes": 3357,
+    "sha256": "aea1282159386c3ab31a7a87d3d439365fededd5dcd7bf8ccca5514e2f2a8715"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/frog.png",
+    "bytes": 7631,
+    "sha256": "cafdec55efb06ec852ed886f728d805bfdc6584ef53b3570dc83ef51511c379a"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/frog.png.meta",
+    "bytes": 3357,
+    "sha256": "3cf2c32a323f2344308aa14d9cce6f608101a131764573a53f2f27d36969d486"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/kite.png",
+    "bytes": 5869,
+    "sha256": "e0636448685cd2cf6a2c0ffd6a5b32a3d12f09c93dd85635c751734ebbe91ede"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/kite.png.meta",
+    "bytes": 3357,
+    "sha256": "e6d4e718b76d8ec4b60e268f05acd480fd23f4303afe5f284dac9aaed2f0ab05"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/lessons.json",
+    "bytes": 4026,
+    "sha256": "1b4434950383a62deb22f0fb396d2ac860b134b67402e5e5446be89f0e0dba20"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/lessons.json.meta",
+    "bytes": 155,
+    "sha256": "d0c761893539c387f5d3a8f826d81d851f7f8385c6891f74fb2f7a3be50f5edf"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/preliminary.png",
+    "bytes": 8205,
+    "sha256": "e2f2509f2d985b3fc9ccffb41237b91e785b56ae5593c79236049692cac5991d"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/preliminary.png.meta",
+    "bytes": 3357,
+    "sha256": "54ad997ecb4ffb743344e167a3eb240aa6fb3e0729be4e73af1c0d197b910a79"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/triangle.png",
+    "bytes": 1970,
+    "sha256": "5ef2ad6db6719a54b98327446f0ccef36b9519a1539592a1e736bba593677cb7"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/triangle.png.meta",
+    "bytes": 3357,
+    "sha256": "15252eb189b6b46e64d14352644e5a119118c75d736582cdc04af357e3d32a6d"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/waterbomb.png",
+    "bytes": 6127,
+    "sha256": "0dff556b4fe69fb3eccc367ab678718940d019d76bb2f7a889761781312af4e3"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/PaperBasics/waterbomb.png.meta",
+    "bytes": 3357,
+    "sha256": "16bf5257b539ff474fb5bb1c0b717054a5967629aa80bee0e51c66cebd202ff3"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Photo38.meta",
@@ -8208,6 +8488,16 @@
     "path": "unity/Assets/Yaneodo/Resources/Truck31146/NOTICE.txt.meta",
     "bytes": 158,
     "sha256": "e6d2cdf2947422173e1f1f09725c27cb20936d0d7f3b7c180deb2b044c677686"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Truck31146/front-preview.png",
+    "bytes": 16500,
+    "sha256": "e3d5c5937831e84e8bd4109286dfe9e2ee0d8218bed791a84ddb776ef58e9c46"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Resources/Truck31146/front-preview.png.meta",
+    "bytes": 3357,
+    "sha256": "7a1f1537ba6ad4afea479db698ddad74ed08ac7ba636d14d4d2688b8cd528992"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/Truck31146/instruction-index.json",
@@ -8261,8 +8551,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/catalog39.json",
-    "bytes": 2215,
-    "sha256": "fb9ec7393e88025edc43712d422a39af81553f3a5c78e570c959efbe7f8f4dc7"
+    "bytes": 2217,
+    "sha256": "c5d1afb1ebdd59c0714198074a321f5bcc14e067a24173b226ec89c406963fd8"
   },
   {
     "path": "unity/Assets/Yaneodo/Resources/catalog39.json.meta",
@@ -8286,8 +8576,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/ApiClient.cs",
-    "bytes": 5557,
-    "sha256": "c57e8501aad435863b53461fb5c7711b64fc8e504e60208c31df9f04057d8949"
+    "bytes": 5585,
+    "sha256": "09f914fcee02f929643a66a8a4e4919be114b9faa6ef757cbe1ea421fff60373"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/ApiClient.cs.meta",
@@ -8316,8 +8606,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/ArGuideController.cs",
-    "bytes": 9325,
-    "sha256": "d5071545d14fb3175c1024eb9469ef8bdecfe8bd6f96602ceb8c8dabe65a9e74"
+    "bytes": 9537,
+    "sha256": "604750298620ac972cad54bf072cf2fb0097c19adf01cb3856a5de5e1a4d9fae"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/ArGuideController.cs.meta",
@@ -8325,9 +8615,19 @@
     "sha256": "1ff48cef07609a4bdc1044329a0f4534a09ca080181debc44a029174919f1120"
   },
   {
+    "path": "unity/Assets/Yaneodo/Runtime/BaseLessons.cs",
+    "bytes": 3772,
+    "sha256": "2ff93372201842d3c4fcffa2a88b1d6fac322f5c1155e0078def66ad41acb2f7"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Runtime/BaseLessons.cs.meta",
+    "bytes": 60,
+    "sha256": "ef9846561f53b13faa317ba159d937352070e8df5edda5d40ce51f7b6fe4fa48"
+  },
+  {
     "path": "unity/Assets/Yaneodo/Runtime/CameraCapture.cs",
-    "bytes": 4716,
-    "sha256": "1491690a0d142da144ce9081dd61323b895c1760ebe9cd3c9fb0e4ac242a9e69"
+    "bytes": 5142,
+    "sha256": "8be9c93b42ccdb0c99bed574de2367054397b93fde26d5d1e80ade15c72ab09d"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/CameraCapture.cs.meta",
@@ -8345,9 +8645,19 @@
     "sha256": "4d0e8d7beece43c4972b18f98b27afe9bd2c69e30e6e9065be6e91cf3bba58bc"
   },
   {
+    "path": "unity/Assets/Yaneodo/Runtime/GuideBoxSearch.cs",
+    "bytes": 1835,
+    "sha256": "dccc5102c227033c2522aa726a52046471384c86772e29e445d6335002c95908"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Runtime/GuideBoxSearch.cs.meta",
+    "bytes": 60,
+    "sha256": "b5cf9eb167e31a67d9d1c1722d14a54b2ac4b861b5adc55165defc7c77a63db6"
+  },
+  {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience.cs",
-    "bytes": 43414,
-    "sha256": "e010f759d26cf424569954a4ba7ceddbe8f8e87d6fdc6a6618d0bae01e74a7ab"
+    "bytes": 45029,
+    "sha256": "947e83fd754ddfe2b88281ec6d529751f5f92e7c3dfd7d2d5b32e943fc487231"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience.cs.meta",
@@ -8356,8 +8666,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience39.cs",
-    "bytes": 20783,
-    "sha256": "bc81d1d3a74509737ac2b870f11e312b097e5e9141d64ca4fd4670dc4920cda2"
+    "bytes": 21364,
+    "sha256": "7002bc3189ab3aee3ebda73687651dbab270c0c89e10edf2b31261decc4270e2"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience39.cs.meta",
@@ -8386,8 +8696,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/ModelViewer.cs",
-    "bytes": 4987,
-    "sha256": "142e5be7a0518efa815c1fa0804d443b14b132e552c685dd156fb257353580a7"
+    "bytes": 5278,
+    "sha256": "30543826c3891cf7374d99076326120ce8d4504a951fe2163c857c76c7ec96fa"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/ModelViewer.cs.meta",
@@ -8395,9 +8705,19 @@
     "sha256": "64774f71973221d57c6411407a31d5b8921763b6bba50df45a1600aadff160de"
   },
   {
+    "path": "unity/Assets/Yaneodo/Runtime/OfflineTruck61.cs",
+    "bytes": 6025,
+    "sha256": "9c9b9462a49d7e8650627b951047b7c55f6b17ad695e4fee7e76895285943a93"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Runtime/OfflineTruck61.cs.meta",
+    "bytes": 60,
+    "sha256": "42fd2eafb2efc82a21774ff6c97ed09e9eead8a2c704d80896acf911ee06a40a"
+  },
+  {
     "path": "unity/Assets/Yaneodo/Runtime/PaperModel39.cs",
-    "bytes": 3945,
-    "sha256": "e3d68a309a52da6bfaa5630cb0bfcd326a3f879a7ab210a91859ef9e8ce055c4"
+    "bytes": 4020,
+    "sha256": "3a1ceb4f2e5654b7a90d7f2f89c9f79f549d9837bdc28e3f1c38d2099b1f61f4"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/PaperModel39.cs.meta",
@@ -8426,8 +8746,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/TruckPartManual.cs",
-    "bytes": 11832,
-    "sha256": "93e5c26270bcc217d8f88b05d924f8d58be308052ecb59cf3baa2a20e9d86775"
+    "bytes": 13713,
+    "sha256": "c540236ee7afa0ae3cad0d01d38f31ba2bc466bea0c835e8d8b44e10b089fe3a"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/TruckPartManual.cs.meta",
@@ -8446,8 +8766,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/TruckStepInspection.cs",
-    "bytes": 8322,
-    "sha256": "87822dccad093f45e637fa718a4d099e6b8b6aa430875483b6f135d4b10008b8"
+    "bytes": 9702,
+    "sha256": "99bd63594b2172cea799d9608f081d2152356b3f5ea6e8ba705b8843e6afaf0c"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/TruckStepInspection.cs.meta",

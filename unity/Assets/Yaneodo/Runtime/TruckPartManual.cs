@@ -65,6 +65,43 @@ namespace Yaneodo
             ShowTruckParts(response.status == "candidates" ? response.part_matches : null, Page.Arrival);
         }
 
+        [Serializable] class DesignFile { public string id, part_file; }
+        [Serializable] class DesignFiles { public DesignFile[] parts; }
+        readonly SortedDictionary<string,int> requiredDesigns = new SortedDictionary<string,int>();
+
+        void OpenRequiredParts()
+        {
+            requiredDesigns.Clear();
+            var model = Resources.Load<TextAsset>("Lego/" + Step.model_key);
+            if (model == null) { notice = "부품 목록을 열지 못했어요."; return; }
+            var designs = JsonUtility.FromJson<DesignFiles>(model.text);
+            foreach (var part in designs.parts)
+            {
+                if (Array.IndexOf(Step.assembly_part_ids, part.id) < 0) continue;
+                var design = Path.GetFileNameWithoutExtension(part.part_file);
+                if (string.IsNullOrEmpty(design)) continue;
+                requiredDesigns.TryGetValue(design, out int count);
+                requiredDesigns[design] = count + 1;
+            }
+            Go(Page.RequiredParts);
+            Debug.Log("GUIDE_REQUIRED_PARTS " + Step.model_key + " " + requiredDesigns.Count);
+        }
+
+        void RequiredPartsPage()
+        {
+            Header("이번 단계에 필요한 부품", Page.Guide, false);
+            Label(20,86,350,42,Step.title,23,ink,true);
+            Label(20,133,350,50,"부품 번호를 누르면 사진과 모양을 볼 수 있어요.",15,muted);
+            int i = 0;
+            foreach (var entry in requiredDesigns)
+            {
+                var cell = new Rect(20 + (i % 2) * 179, 197 + (i / 2) * 56, 169, 47);
+                if (Btn(cell,entry.Key + " · " + entry.Value + "개 ↗",Color.white,teal)) PartLink(entry.Key);
+                i++;
+            }
+            Primary("조립 설명으로", () => Go(Page.Guide));
+        }
+
         ArrivalStep LinkedStep(TruckManualRef link)
         {
             if (link == null || arrivalIndex?.steps == null || link.booklet_id != "6497655" ||
@@ -121,7 +158,7 @@ namespace Yaneodo
                     bool missing = match.evidence == "missing";
                     Label(118, y, 206, 22, missing ? "누락 후보 · 예상 위치" : "부품 후보 · 사진 속 위치", 13, teal);
                     string name = string.IsNullOrEmpty(match.part_name) ? "부품" : match.part_name;
-                    Label(118, y + 22, 206, 51, name + " · " + match.design_id, 16, ink, true);
+                    if (Btn(new Rect(116,y+25,210,45), name+" · "+match.design_id+" ↗",pale,teal, Time.unscaledTime>stepsDragUntil)) PartLink(match.design_id);
                     y += 88;
                     string hint = PartCheckHint(match);
                     if (hint != null)

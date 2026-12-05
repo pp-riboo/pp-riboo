@@ -14,13 +14,14 @@ namespace Yaneodo
         public static bool IsValidBaseUrl(string value)
         {
             return Uri.TryCreate(value, UriKind.Absolute, out var uri)
-                && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
+                && (uri.Scheme == Uri.UriSchemeHttps || (uri.Scheme == Uri.UriSchemeHttp && uri.IsLoopback))
                 && string.IsNullOrEmpty(uri.UserInfo) && string.IsNullOrEmpty(uri.Query) && string.IsNullOrEmpty(uri.Fragment);
         }
         void Authenticate(UnityWebRequest request)
         {
             // A redirected API request must never forward the user's key to another origin.
-            if (!string.IsNullOrEmpty(Token)) { request.SetRequestHeader("X-API-Key", Token); request.redirectLimit = 0; }
+            request.redirectLimit = 0;
+            if (!string.IsNullOrEmpty(Token)) request.SetRequestHeader("X-API-Key", Token);
         }
         public IEnumerator Json<T>(string method, string path, object body, Action<T> done, Action<string> fail)
         {
