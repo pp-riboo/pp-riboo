@@ -40,6 +40,10 @@ wrong*.zip
 *.log
 *.apk
 *.aab
+# Private Android rehearsal calibration and compiled libraries
+anchors.bin
+libriboo_site.so
+ribooRehearsal/
 logs/
 output/
 dist/

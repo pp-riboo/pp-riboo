@@ -88,8 +88,15 @@ namespace Yaneodo {
             int best=Array.IndexOf(scores,Mathf.Min(scores));
             if(scores[best]>20)return result;
             for(int i=0;i<3;i++)if(i!=best && scores[i]-scores[best]<1.6f)return result;
-            result.category=new[]{"normal","missing","misplaced"}[best];result.bbox=bounds[best];
-            result.reason="기기 내 공개 3D 비교 · "+(best==0?"확인한 부위가 정상 모형과 일치해요.":best==2?"긴 판의 끝을 확인해 주세요.":"표시한 타일 자리를 확인해 주세요.");
+            return SiteResult(step,best,bounds[best],false);
+        }
+
+        internal static Assist39 SiteResult(int step,int best,Bounds2D box,bool real) {
+            var result=new Assist39{model_key="truck31146-step-"+step,model_version="truck-step61",source="model",category="uncertain",
+                reason="검사할 부위를 맞추기 어려워요. 주변 차체까지 보이게 다른 각도로 찍어 주세요."};
+            if(best<0 || best>2 || box==null)return result;
+            result.category=new[]{"normal","missing","misplaced"}[best];result.bbox=box;
+            result.reason=(real?"실사진 부위 비교 · ":"기기 내 공개 3D 비교 · ")+(best==0?"표시한 부위가 정상 상태와 일치해요.":best==2?"긴 회색 판의 끝을 두 삼각 타일 사이에 맞춰 주세요.":step==11?"양옆의 연회색 삼각 타일 자리를 확인해 주세요.":"보닛 옆의 매끄러운 빨간 덮개 자리를 확인해 주세요.");
             if(best!=0)result.correction=new TruckCorrection{model_key="truck31146-repair-"+step,basis="reviewed_site_comparison",
                 slot=best==2?"plate11":step==11?"wedge11":"hood40",animation_key=best==2?"seat-long-plate":"assemble",
                 part_ids=best==2?new[]{"s11-long-plate"}:step==11?new[]{"s11-gray-left","s11-gray-right"}:new[]{"s40-side-cover"}};

@@ -73,10 +73,17 @@ namespace Yaneodo.Editor
             PlayerSettings.companyName = "pp-riboo";
             var output = Environment.GetEnvironmentVariable("YANEODO_BUILD_OUTPUT") ?? "";
             bool preview = string.Equals(Path.GetFileName(output.TrimEnd('/', '\\')), "guide-preview", StringComparison.OrdinalIgnoreCase);
+            bool rehearsal = string.Equals(Path.GetFileName(output.TrimEnd('/', '\\')), "guide-rehearsal", StringComparison.OrdinalIgnoreCase);
             PlayerSettings.productName = preview ? "리부 가이드 예비판" : "야 너도 할수있어";
             PlayerSettings.bundleVersion = preview ? "0.2.0-preview.2" : "0.1.0";
             if (preview) PlayerSettings.Android.bundleVersionCode = 2;
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, preview ? "org.ppriboo.yaneodo.preview" : "org.ppriboo.yaneodo.dev");
+            if(rehearsal) {
+                PlayerSettings.productName = "리부 조립 가이드 · 시연";
+                PlayerSettings.bundleVersion = "0.2.1";
+                PlayerSettings.Android.bundleVersionCode = 3;
+                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android,"org.ppriboo.yaneodo.rehearsal");
+            }
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             PlayerSettings.Android.targetSdkVersion = (AndroidSdkVersions)36;

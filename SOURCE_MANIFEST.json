@@ -6,13 +6,13 @@
   },
   {
     "path": ".gitignore",
-    "bytes": 860,
-    "sha256": "7661c13501f9a895865fcbc2aaf862831a2efd0aa0b11ee5764531bac54a0fb9"
+    "bytes": 968,
+    "sha256": "1c96c5428ba63387dbc47120f91795ac9506a5e8cb0ec87184fa2b622e365741"
   },
   {
     "path": "README.md",
-    "bytes": 7827,
-    "sha256": "ac011ec6442901fe9454477657d86143e60682f917f4ff999332c7ecd94014e8"
+    "bytes": 8255,
+    "sha256": "6527fed074b281400371518db80b98d70e102c8c54b2605e1abba83d4a3ca0aa"
   },
   {
     "path": "THIRD_PARTY_NOTICES.md",
@@ -108,6 +108,11 @@
     "path": "docs/guide-preview.md",
     "bytes": 8133,
     "sha256": "c8c08dbe5c059c0b3de80892b439ea28aeb2293ee8846785927d7c7cb812df33"
+  },
+  {
+    "path": "docs/guide-rehearsal.md",
+    "bytes": 4282,
+    "sha256": "0c36f2510ee960d1f6479fef2e915bdb0adb16de52e89cdde24767a07f932584"
   },
   {
     "path": "docs/model-release-v60.md",
@@ -5965,6 +5970,21 @@
     "sha256": "a5f58883ec6b95a811a85eda0ae207bc5df258a4cc9bc9133810a791c86a44f5"
   },
   {
+    "path": "tools/rehearsal/build_native.py",
+    "bytes": 2666,
+    "sha256": "477d3775c369c4e71ee32f95fd521bdedf52d3eadf957fa2c4555c75484f8e76"
+  },
+  {
+    "path": "tools/rehearsal/install-demo.ps1",
+    "bytes": 2233,
+    "sha256": "c22e7ca06d469540a273d476badf8ebfe9f6a93edc2546e7332a6540cdc3cd94"
+  },
+  {
+    "path": "tools/rehearsal/reviewed_site.cpp",
+    "bytes": 8743,
+    "sha256": "935815b2fb7738327696c40fa764c5db3c3a2655b1de883b8faba8d238db915c"
+  },
+  {
     "path": "tools/run_guide30_server.py",
     "bytes": 919,
     "sha256": "241211d8ef9df9d332c4ac75832a0c5d5e52b9045bb91ed9060911bdbb287d69"
@@ -6241,8 +6261,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Editor/BoxOcrDependency.cs",
-    "bytes": 576,
-    "sha256": "d8837c996775e696a087738b63ff59ae3f0b295268d7fb17f5ebe9a17e14b5a2"
+    "bytes": 1729,
+    "sha256": "a24d7fffe65f32f340133298fc0bf9dc4ae51d9aa3f54bbdfe3a68f3a08b02bd"
   },
   {
     "path": "unity/Assets/Yaneodo/Editor/BoxOcrDependency.cs.meta",
@@ -6251,8 +6271,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Editor/BuildTools.cs",
-    "bytes": 14298,
-    "sha256": "c41e07d56e733f5dbb1c286234e084a248240ff73ba6727a34c6aacf8612b4ce"
+    "bytes": 14799,
+    "sha256": "4485eb9c449fdbcff6e8396b2da4e78c7d008630185b7cb6ab378b8c95551419"
   },
   {
     "path": "unity/Assets/Yaneodo/Editor/BuildTools.cs.meta",
@@ -8696,8 +8716,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience39.cs",
-    "bytes": 22031,
-    "sha256": "187d78f41949f02d87ff41c93df5e23b0edb113947621f8a915a52a59c91dc3e"
+    "bytes": 22474,
+    "sha256": "b4da032f0e656dd2661f78c040340b75b050527bc60c846b76467675801ceff5"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/GuideExperience39.cs.meta",
@@ -8746,8 +8766,8 @@
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/OfflineTruck61.cs",
-    "bytes": 6025,
-    "sha256": "9c9b9462a49d7e8650627b951047b7c55f6b17ad695e4fee7e76895285943a93"
+    "bytes": 6677,
+    "sha256": "4f3051fccd508b75b6c15e3908637bf7bdbd737f28f2901eb5a9ab76cd643998"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/OfflineTruck61.cs.meta",
@@ -8783,6 +8803,16 @@
     "path": "unity/Assets/Yaneodo/Runtime/PhotoOverlay38.cs.meta",
     "bytes": 59,
     "sha256": "4bf551daa4ce782975d7bab33b4aa13137f0176dc67986a774a0e7e4a2692311"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Runtime/ReviewedPhotoDevice.cs",
+    "bytes": 738,
+    "sha256": "1454f557df4223b46ddb258cb90e81a99613121c06fc284bd670ad83f9007d7e"
+  },
+  {
+    "path": "unity/Assets/Yaneodo/Runtime/ReviewedPhotoDevice.cs.meta",
+    "bytes": 59,
+    "sha256": "e01474ed00807d7d845b4a40b6b363a2279270d231b5685c12fdbd352e9bc7b0"
   },
   {
     "path": "unity/Assets/Yaneodo/Runtime/TruckBook.cs",

@@ -84,7 +84,15 @@ namespace Yaneodo {
   IEnumerator SubmitPhoto39(){int revision=photoRevision39;string key=assistKey39;
    if(photoPurpose39=="book-compare"){compareBookPhoto=true;Go(Page.TruckBook);Debug.Log("TRUCK_BOOK_COMPARE "+BookStep.id);yield break;}
    if(Local61){yield return null;if(revision!=photoRevision39)yield break;
-    hint39=OfflineTruck61.Check(selected39,arrivalStep.manual_step);Go(Page.PaperCheck);
+    int step=arrivalStep.manual_step;
+    if(!example39 && ReviewedPhotoDevice.Available){
+     byte[] jpg=selected39.EncodeToJPG(94);
+     var inspection=System.Threading.Tasks.Task.Run(()=>ReviewedPhotoDevice.Check(jpg,step));
+     while(!inspection.IsCompleted)yield return null;
+     if(revision!=photoRevision39 || page!=Page.FindPhoto)yield break;
+     hint39=inspection.IsFaulted?OfflineTruck61.SiteResult(step,-1,null,true):inspection.Result;
+    }else hint39=OfflineTruck61.Check(selected39,step);
+    Go(Page.PaperCheck);
     Debug.Log("TRUCK61_OFFLINE "+key+" "+hint39.category);yield break;}
    if(photoPurpose39=="truck-parts"){yield return SubmitTruckParts(revision);yield break;}
    if(photoPurpose39=="search"){yield return FindLegoBox(revision);yield break;}
