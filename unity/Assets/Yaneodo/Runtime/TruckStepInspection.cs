@@ -34,13 +34,14 @@ namespace Yaneodo
             var row = Array.Find(arrivalIndex.steps, s => Reviewed61(s) && s.manual_step == number);
             if (row == null) return;
             arrivalStep = row;
+            RememberBookStep(Array.IndexOf(arrivalIndex.steps,row), 0);
             truckRecheck = false;
             Go(Page.Step61);
         }
 
         void StepGuide61()
         {
-            Header(Stage61, Page.Arrival, false);
+            Header(Stage61, Page.TruckBook, false);
             Label(20, 88, 350, 48, Site61, 25, ink, true);
             Label(20, 148, 350, 84, Inspect61, 17, ink);
             Label(20, 238, 350, 74, "설명서 " + arrivalStep.pdf_pages[0] + "쪽과 비교해 이 위치를 검사해요.", 16, muted);
@@ -89,7 +90,7 @@ namespace Yaneodo
             if (correctable) Primary("해당 부품 끼우기 · 3D", OpenRepair61);
             else if (normal) Primary("다음 설명서 단계 보기", () => {
                 var next = Array.Find(arrivalIndex.steps, s => s.component == "truck" && s.manual_step == arrivalStep.manual_step + 1);
-                if (next != null) OpenTruckManual(next, next.pdf_pages[0], Page.PaperCheck);
+                if (next != null) OpenBookStep(Array.IndexOf(arrivalIndex.steps, next));
             });
             else Primary(misplaced ? "판을 고친 뒤 다시 찍기" : "다시 찍어 확인", () => Photo61(misplaced || truckRecheck));
         }

@@ -1,0 +1,19 @@
+{
+    admin {$GUIDE_ADMIN:localhost:2019}
+}
+
+{$GUIDE_SITE_ADDRESS} {
+    route {
+        @write not method GET HEAD
+        respond @write 405
+        @library path /v1/guide-library.json
+        handle @library {
+            root * "{$GUIDE_SITE_ROOT}"
+            header Cache-Control "public, max-age=300"
+            header X-Content-Type-Options nosniff
+            file_server
+        }
+        respond /healthz "ok" 200
+        respond 404
+    }
+}

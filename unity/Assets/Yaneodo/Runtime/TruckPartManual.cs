@@ -214,12 +214,20 @@ namespace Yaneodo
             Primary("돌아가기", () => Go(truckManualBack));
         }
 
-        static bool VerifiedTruckPdf(string path)
+        long checkedPdfTicks = -1;
+        bool VerifiedTruckPdf(string path)
         {
             if (!File.Exists(path) || new FileInfo(path).Length != 16715280) return false;
+            var ticks = File.GetLastWriteTimeUtc(path).Ticks;
+            bool cached = path.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase);
+            if (cached && checkedPdfTicks == ticks) return true;
             using (var stream = File.OpenRead(path))
             using (var hash = SHA256.Create())
-                return BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant() == TruckPdfHash;
+            {
+                bool matches = BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant() == TruckPdfHash;
+                if (cached && matches) checkedPdfTicks = ticks;
+                return matches;
+            }
         }
 
         void ReleaseTruckManual()

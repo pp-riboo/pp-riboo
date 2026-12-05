@@ -74,7 +74,8 @@ namespace Yaneodo.Editor
             var output = Environment.GetEnvironmentVariable("YANEODO_BUILD_OUTPUT") ?? "";
             bool preview = string.Equals(Path.GetFileName(output.TrimEnd('/', '\\')), "guide-preview", StringComparison.OrdinalIgnoreCase);
             PlayerSettings.productName = preview ? "리부 가이드 예비판" : "야 너도 할수있어";
-            PlayerSettings.bundleVersion = preview ? "0.2.0-preview.1" : "0.1.0";
+            PlayerSettings.bundleVersion = preview ? "0.2.0-preview.2" : "0.1.0";
+            if (preview) PlayerSettings.Android.bundleVersionCode = 2;
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, preview ? "org.ppriboo.yaneodo.preview" : "org.ppriboo.yaneodo.dev");
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
