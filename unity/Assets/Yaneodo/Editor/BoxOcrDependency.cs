@@ -16,6 +16,15 @@ namespace Yaneodo.Editor {
             const string deviceSource = "\nandroid.sourceSets.main.jniLibs.srcDirs += ['ribooPartsLibs']\nandroid.sourceSets.main.assets.srcDirs += ['ribooPartsAssets']\n";
             gradle = gradle.Replace(deviceSource, "");
             bool rehearsal = UnityEditor.PlayerSettings.GetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android) == "org.ppriboo.yaneodo.rehearsal";
+            const string poseDependency = "\ndependencies { implementation 'org.opencv:opencv:4.12.0' }\n";
+            const string poseSource = "\nandroid.sourceSets.main.jniLibs.srcDirs += ['ribooBoxLibs']\n";
+            gradle = gradle.Replace(poseDependency, "").Replace(poseSource, "");
+            var poseDir = Path.Combine(path,"ribooBoxLibs","arm64-v8a");
+            Directory.CreateDirectory(poseDir);
+            File.Copy(Path.Combine(UnityEngine.Application.dataPath,"Yaneodo","Editor","AndroidBox~","arm64-v8a","libriboo_box.so"),
+                Path.Combine(poseDir,"libriboo_box.so"),true);
+            gradle += poseSource;
+            if (!rehearsal) gradle += poseDependency;
             if (rehearsal) {
                 string input = System.Environment.GetEnvironmentVariable("RIBOO_NATIVE_DIR");
                 if (string.IsNullOrEmpty(input)) throw new System.InvalidOperationException("Local rehearsal libraries are required.");

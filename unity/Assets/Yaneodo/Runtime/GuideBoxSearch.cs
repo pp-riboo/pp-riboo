@@ -10,9 +10,10 @@ namespace Yaneodo {
 #if UNITY_ANDROID && !UNITY_EDITOR
         AndroidJavaClass reader=null;
         int ticket=0;
+        byte[] boxPhoto=selected39.EncodeToJPG(92);
         try {
             reader=new AndroidJavaClass("org.ppriboo.yaneodo.BoxNumberReader");
-            ticket=reader.CallStatic<int>("start",selected39.EncodeToJPG(92));
+            ticket=reader.CallStatic<int>("start",boxPhoto);
         } catch(AndroidJavaException){reader?.Dispose();reader=null;}
         if(reader!=null){
             using(reader){
@@ -34,6 +35,18 @@ namespace Yaneodo {
         bool numbered=false;
         foreach(var token in read)if(token.Length==5)numbered=true;
         bool visual=matches.Count==0 && !numbered && BoxFront31146.Suggest(selected39);
+#if UNITY_ANDROID && !UNITY_EDITOR
+        if(matches.Count==0 && !numbered && !visual){
+            var task=BoxLayout31146.Check(boxPhoto);
+            while(!task.IsCompleted){
+                if(revision!=photoRevision39 || page!=Page.FindPhoto)yield break;
+                yield return null;
+            }
+            if(revision!=photoRevision39 || page!=Page.FindPhoto)yield break;
+            visual=task.Status==System.Threading.Tasks.TaskStatus.RanToCompletion && task.Result;
+            if(visual)Debug.Log("BOX_LAYOUT_MATCH 31146");
+        }
+#endif
         if(visual)matches.Add(new SearchMatch39{id="lego-31146"});
         if(matches.Count==1 && !visual && read.Count==1 && matches[0].id=="lego-31146"){
             foreach(var item in catalog39.items)if(item.id==matches[0].id){
