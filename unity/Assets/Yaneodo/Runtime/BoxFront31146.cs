@@ -11,6 +11,7 @@ namespace Yaneodo
         const int Inputs = Width * Height * Channels;
         static float[] weights, bias, output;
         static float threshold, intercept;
+        static BoxShape31146 shape;
 
         static bool Load()
         {
@@ -80,13 +81,21 @@ namespace Yaneodo
             if (Math.Min(w,h) < 40) return false;
             var pixels = photo.GetPixels32();
             var input = new float[Inputs];
-            if (Score(pixels,w,h,0,0,w,h,input) >= threshold) return true;
-            foreach (var window in Windows)
+            var regions = new RectInt[1 + Windows.Length];
+            regions[0] = new RectInt(0,0,w,h);
+            for (int i=0; i<Windows.Length; i++)
             {
-                float cw = Math.Max(1, Math.Min(w,h*4/3)*window.x);
-                float ch = Math.Max(1, Math.Min(h,w*3/4)*window.x);
-                if (Score(pixels,w,h,(int)((w-cw)*window.y),(int)((h-ch)*window.z),
-                    Math.Max(1,(int)cw),Math.Max(1,(int)ch),input) >= threshold) return true;
+                var window=Windows[i];
+                float cw=Math.Max(1,Math.Min(w,h*4/3)*window.x);
+                float ch=Math.Max(1,Math.Min(h,w*3/4)*window.x);
+                regions[i+1]=new RectInt((int)((w-cw)*window.y),(int)((h-ch)*window.z),
+                    Math.Max(1,(int)cw),Math.Max(1,(int)ch));
+            }
+            foreach (var region in regions)
+            {
+                if (Score(pixels,w,h,region.x,region.y,region.width,region.height,input)<threshold) continue;
+                if (shape == null) shape=BoxShape31146.Load();
+                return shape != null && shape.Accept(pixels,w,h,regions);
             }
             return false;
         }
