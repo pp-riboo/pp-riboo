@@ -74,8 +74,8 @@ namespace Yaneodo {
    if(GUI.Button(area,GUIContent.none,GUIStyle.none))Example61(state);
   }
   void FindPhotoPage39(){
-   Header(example39?"생성 사진 예시":photoPurpose39=="book-compare"?"설명서와 직접 비교":photoPurpose39=="truck-parts"?"부품으로 설명서 찾기":photoPurpose39=="search"?"사진으로 찾기":"만든 모습 확인",photoBack39,false);Label(22,84,346,54,photoPurpose39=="truck-parts"?"찾을 부품이 보이게\n가까이 찍어 주세요.":photoPurpose39=="search"?"상자의 제품번호가 크게\n보이도록 찍어 주세요.":photoBack39==Page.Step61 && Reviewed61(arrivalStep)?(truckRecheck?"고친 부위가 보이게 찍어 주세요.":Site61+" 부위가 보이게 찍어 주세요."):ActiveTruckPhoto?(truckRecheck?"고친 트럭 ":"트럭 ")+arrivalStep.manual_step+"단계의 모습을\n전체가 보이게 찍어 주세요.":"작품 전체가\n잘 보이게 찍어 주세요.",22,ink,true);
-   Picture(new Rect(20,Local61?234:155,350,height-(Local61?419:340)),photoReady39?selected39:camera.Preview);Label(24,height-171,342,45,photoPurpose39=="book-compare"?"사진은 이 기기에서 설명서 그림과 함께 표시해요.":photoPurpose39=="truck-parts"?"사진에서 식별한 부품을 쓰는 단계를 찾아요.":photoPurpose39=="search"?"상자에 인쇄된 제품번호를 기기에서 읽어요.":"사진 판단은 참고용이에요. 안내 모양과 함께 확인해요.",13,muted);
+   Header(photoPurpose39=="loose-part"?"낱개 부품 찾기":example39?"생성 사진 예시":photoPurpose39=="book-compare"?"설명서와 직접 비교":photoPurpose39=="truck-parts"?"부품으로 설명서 찾기":photoPurpose39=="search"?"사진으로 찾기":"만든 모습 확인",photoBack39,false);Label(22,84,346,54,photoPurpose39=="loose-part"?"단색 바닥에 부품 하나를 놓고\n가까이 찍어 주세요.":photoPurpose39=="truck-parts"?"찾을 부품이 보이게\n가까이 찍어 주세요.":photoPurpose39=="search"?"상자의 제품번호가 크게\n보이도록 찍어 주세요.":photoBack39==Page.Step61 && Reviewed61(arrivalStep)?(truckRecheck?"고친 부위가 보이게 찍어 주세요.":Site61+" 부위가 보이게 찍어 주세요."):ActiveTruckPhoto?(truckRecheck?"고친 트럭 ":"트럭 ")+arrivalStep.manual_step+"단계의 모습을\n전체가 보이게 찍어 주세요.":"작품 전체가\n잘 보이게 찍어 주세요.",22,ink,true);
+   Picture(new Rect(20,Local61?234:155,350,height-(Local61?419:340)),photoReady39?selected39:camera.Preview);Label(24,height-171,342,45,photoPurpose39=="loose-part"?"촬영한 사진을 설정된 분석 서버로 보내 부품 후보를 찾아요.":photoPurpose39=="book-compare"?"사진은 이 기기에서 설명서 그림과 함께 표시해요.":photoPurpose39=="truck-parts"?"사진에서 식별한 부품을 쓰는 단계를 찾아요.":photoPurpose39=="search"?"상자에 인쇄된 제품번호를 기기에서 읽어요.":"사진 판단은 참고용이에요. 안내 모양과 함께 확인해요.",13,muted);
    if(Local61){SampleCard(22,"normal","정상");SampleCard(141,"missing","타일 누락");if(Wedge61)SampleCard(260,"misplaced","긴 판 위치");}
    if(Btn(new Rect(20,height-123,170,36),"사진 선택",Color.white,ink)){picking39=true;PickPhoto();}
    if(Btn(new Rect(200,height-123,170,36),"다시 찍기",Color.white,ink)){example39=false;galleryPhoto39=false;photoReady39=false;photoRevision39++;StartCoroutine(camera.StartCamera());}
@@ -94,6 +94,7 @@ namespace Yaneodo {
     }else hint39=OfflineTruck61.Check(selected39,step);
     Go(Page.PaperCheck);
     Debug.Log("TRUCK61_OFFLINE "+key+" "+hint39.category);yield break;}
+   if(photoPurpose39=="loose-part"){yield return SubmitLoosePart(revision);yield break;}
    if(photoPurpose39=="truck-parts"){yield return SubmitTruckParts(revision);yield break;}
    if(photoPurpose39=="search"){yield return FindLegoBox(revision);yield break;}
    else{Assist39 result=null;string origin=example39?"diagnostic_synthetic":galleryPhoto39?"gallery":"camera";yield return api.Photo39<Assist39>("/v1/guide-assist",selected39.EncodeToJPG(94),key,v=>result=v,Fail,origin);if(revision!=photoRevision39||result==null)yield break;if(result.model_key!=key||result.can_advance){notice="사진과 단계가 일치하지 않아요. 다시 확인해 주세요.";yield break;}hint39=result;Go(Page.PaperCheck);Debug.Log("GUIDE39_PHOTO_HINT "+key+" "+result.category);}

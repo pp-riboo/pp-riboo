@@ -120,6 +120,7 @@ namespace Yaneodo
 
         void ShowTruckParts(TruckPartMatch[] matches, Page back)
         {
+            loosePartResult = null;
             truckMatches = matches == null ? Array.Empty<TruckPartMatch>() :
                 Array.FindAll(matches, match => LinkedMatch(match, back == Page.PaperCheck));
             truckPartScroll = Vector2.zero;
@@ -139,6 +140,7 @@ namespace Yaneodo
 
         void TruckPartsPage()
         {
+            if (loosePartResult != null) { LoosePartPage(); return; }
             Header("부품과 설명서", truckPartsBack, false);
             bool found = truckMatches != null && truckMatches.Length > 0;
             Label(20, 82, 350, 44, found ? "부품을 쓰는 단계" : "부품을 특정하기 어려워요", 23, ink, true);

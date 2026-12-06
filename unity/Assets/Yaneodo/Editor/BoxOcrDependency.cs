@@ -13,6 +13,8 @@ namespace Yaneodo.Editor {
             string gradle = File.ReadAllText(file);
             const string localSource = "\nandroid.sourceSets.main.jniLibs.srcDirs += ['ribooRehearsal']\n";
             gradle = gradle.Replace(localSource, "");
+            const string deviceSource = "\nandroid.sourceSets.main.jniLibs.srcDirs += ['ribooPartsLibs']\nandroid.sourceSets.main.assets.srcDirs += ['ribooPartsAssets']\n";
+            gradle = gradle.Replace(deviceSource, "");
             bool rehearsal = UnityEditor.PlayerSettings.GetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android) == "org.ppriboo.yaneodo.rehearsal";
             if (rehearsal) {
                 string input = System.Environment.GetEnvironmentVariable("RIBOO_NATIVE_DIR");
@@ -22,6 +24,18 @@ namespace Yaneodo.Editor {
                 foreach (var name in new[]{"libriboo_site.so","libopencv_java4.so","libc++_shared.so"})
                     File.Copy(Path.Combine(input,name), Path.Combine(target,name), true);
                 gradle += localSource;
+                string bundle = System.Environment.GetEnvironmentVariable("RIBOO_DEVICE_PARTS");
+                if (!string.IsNullOrEmpty(bundle)) {
+                    var libs = Path.Combine(path,"ribooPartsLibs","arm64-v8a");
+                    var assets = Path.Combine(path,"ribooPartsAssets");
+                    Directory.CreateDirectory(libs);
+                    Directory.CreateDirectory(assets);
+                    foreach (var name in new[]{"libonnxruntime.so","libriboo_parts.so"})
+                        File.Copy(Path.Combine(bundle,name), Path.Combine(libs,name),true);
+                    foreach (var name in new[]{"parts31146.onnx","parts31146-notices.txt"})
+                        File.Copy(Path.Combine(bundle,name), Path.Combine(assets,name),true);
+                    gradle += deviceSource;
+                }
             }
             File.WriteAllText(file,gradle);
         }

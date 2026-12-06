@@ -88,7 +88,8 @@ namespace Yaneodo {
    Picture(new Rect(20,82,350,160),arrivalCover);
    Label(20,254,350,34,"헬리콥터 운송 트럭",24,ink,true);
    Label(20,296,350,40,"트럭 63단계 · 헬리콥터 33단계",14,muted);
-   if(Btn(new Rect(20,350,350,53),"부품 사진으로 설명서 찾기",pale,teal))StartTruckParts();
+   if(Btn(new Rect(20,350,170,53),"조립 사진 → 설명서",pale,teal))StartTruckParts();
+   if(Btn(new Rect(200,350,170,53),"낱개 부품 찾기",pale,teal))StartLoosePart();
    if(Btn(new Rect(20,417,170,45),"11 · 회색 모서리",Color.white,teal))Select61(11);
    if(Btn(new Rect(200,417,170,45),"40 · 빨간 덮개",Color.white,teal))Select61(40);
    if(developer39 && Btn(new Rect(20,469,350,35),"실사진 모델 점검",Color.white,muted))OpenPhoto39("assist","truck31146-real-review",Page.Arrival);
