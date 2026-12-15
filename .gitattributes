@@ -7,3 +7,10 @@
 *.png binary
 *.otf binary
 *.bytes binary
+*.so binary
+*.dll binary
+*.mp4 binary
+*.zip binary
+*.pdf binary
+*.cmd text eol=crlf
+*.csv text eol=crlf

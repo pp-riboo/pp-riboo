@@ -1,0 +1,1 @@
+{"schema_version":1,"model_key":"paper-fox-01","axis_from":[-0.174,0.0,0.0],"axis_to":[0.174,0.0,0.0],"angle":-180,"color":[0.8705882352941177,0.4549019607843137,0.20784313725490197],"units":"metres","authored":true,"faces":[{"vertices":[-0.087,0.0,0.0,0.087,0.0,0.0,0.0,0.087,0.0],"moving":true},{"vertices":[-0.087,0.0,0.0,0.0,-0.087,0.0,0.087,0.0,0.0],"moving":false}]}

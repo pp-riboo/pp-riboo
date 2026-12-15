@@ -5,7 +5,7 @@ namespace Yaneodo {
   string overlayTitle="",alignmentMessage="사진 위 위치를 맞춰 보세요.";Page overlayReturn;PhotoProbes38 photoProbes;
   void OpenPhotoOverlay(string key,string motion,string[] ids,Texture2D background,bool synthetic,string title,Page back){
    if(overlay==null)overlay=gameObject.AddComponent<PhotoOverlay38>();if(!overlay.Open(key,motion,ids)){notice="이 단계의 3D 자산을 열지 못했어요.";return;}
-   overlayReturn=back;overlayTitle=title;Go(Page.PhotoOverlay);overlay.SetVisible(true);SetOverlayPhoto(background,synthetic,false);
+   overlayReturn=back;overlayTitle=title;Go(Page.PhotoOverlay);overlay.enabled=true;overlay.SetVisible(true);SetOverlayPhoto(background,synthetic,false);
   }
   void OpenPhotoProbe(int index){
    if(photoProbes==null){var t=Resources.Load<TextAsset>("Photo38/probes");if(t==null){notice="생성 시험 자료가 없어요.";return;}photoProbes=JsonUtility.FromJson<PhotoProbes38>(t.text);}
@@ -18,7 +18,10 @@ namespace Yaneodo {
    if(value!=null)overlay.SetImageSize(value.width,value.height);alignmentMessage=synthetic?"생성 사진 · 부품 형태/정답 미검증":"사진의 레고 위치와 3D를 맞춰 주세요.";
    Debug.Log("GUIDE38_PHOTO_OPEN "+overlay.Key+" generated="+synthetic);
   }
-  void LeavePhotoOverlay(){overlayGeneration++;alignmentPending=false;overlayCamera=false;if(overlay!=null)overlay.SetVisible(false);}
+  void LeavePhotoOverlay(){overlayGeneration++;alignmentPending=false;overlayCamera=false;if(overlay!=null){overlay.SetVisible(false);overlay.enabled=false;}
+   if(overlayOwnsPhoto&&overlayPhoto!=null)Destroy(overlayPhoto);
+   overlayPhoto=null;overlayOwnsPhoto=false;
+  }
   float OverlaySlider(float y,string caption,float value,float min,float max){Label(20,y,74,21,caption,12,muted);return GUI.HorizontalSlider(new Rect(99,y+5,270,19),value,min,max);}
   void PhotoOverlayPage(){
    Header("사진 위 3D 안내",overlayReturn,false);Label(20,74,350,23,overlayTitle,16,ink,true);Label(20,100,350,35,alignmentMessage,12,muted);

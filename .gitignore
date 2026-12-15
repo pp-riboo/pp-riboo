@@ -78,3 +78,11 @@ unity/.utmp/
 unity/Assets/StreamingAssets/
 .DS_Store
 Thumbs.db
+/.runtime88/
+/unity/Builds/
+/unity/Library/
+/unity/.utmp/
+/unity/Logs/
+!demo88/Practice-PNG.zip
+!demo88/Riboo-Mobile-v88-demo.mp4
+!demo88/Riboo-31146-capture-v88.pdf

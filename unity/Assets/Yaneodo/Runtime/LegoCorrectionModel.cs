@@ -54,6 +54,71 @@ namespace Yaneodo
                 motion=m;
             }
             if(correction && motion==null) return false;
+            return Build(asset,correction);
+        }
+
+        public Bounds TargetBounds {get;private set;}
+        public Vector3 GoalCenter {get;private set;}
+        public Vector3 MovingCenter {get;private set;}
+        public float Progress {get;private set;}
+        bool placement;
+        int poseError;
+        Vector3 errorPivot, errorOffset;
+        Quaternion errorRotation;
+        public bool LoadPlacement(AssemblyScene scene,int target,int variant)
+        {
+            if(parts.Count!=0 || scene==null || target<0 || target>=scene.added.Length)return false;
+            var mapped=new LegoPartAsset[scene.parts.Length];
+            int[] selection=scene.Members(target);
+            for(int i=0;i<mapped.Length;i++){
+                var p=scene.parts[i];
+                int[] t=new int[p.t.Length*2];
+                for(int j=0;j<p.t.Length;j+=3)for(int k=0;k<3;k++)
+                    t[2*j+k]=t[2*j+5-k]=p.t[j+k];
+                mapped[i]=new LegoPartAsset{id=i.ToString(),part_file=p.name,base_color=p.color,vertices=p.v,triangles=t};
+            }
+            // Stage browsing uses the fully seated pieces in their real colours.
+            if(variant<0)return Build(new LegoAsset{parts=mapped},false);
+            placement=true;
+            poseError=variant;
+            if(variant>=2){
+                foreach(int index in selection){
+                    var c=scene.parts[index].center;
+                    errorPivot+=new Vector3(c[0],c[1],c[2])/selection.Length;
+                }
+                errorOffset=variant==2?Vector3.right*.008f:variant==3?Vector3.left*.008f:
+                    variant==4?Vector3.forward*.008f:variant==5?Vector3.back*.008f:Vector3.zero;
+                errorRotation=variant==6?Quaternion.Euler(0,90,0):variant==7?Quaternion.Euler(0,180,0):
+                    variant==8?Quaternion.Euler(180,0,0):Quaternion.identity;
+            }
+            // An exploded view, not a mechanically validated insertion trajectory.
+            Vector3 offset=Quaternion.Euler(scene.pitch,scene.yaw,0)*new Vector3(0,.014f,-.012f);
+            motion=new LegoMotionAsset{key="place",part_ids=Array.ConvertAll(selection,i=>i.ToString()),start_offset=offset};
+            bool ok=Build(new LegoAsset{parts=mapped},true);
+            var frame=parts[motion.part_ids[0]].GetComponent<MeshFilter>().sharedMesh.bounds;
+            foreach(string id in motion.part_ids)frame.Encapsulate(parts[id].GetComponent<MeshFilter>().sharedMesh.bounds);
+            GoalCenter=frame.center;
+            // Fit the start, lifted and seated positions even when the misplaced
+            // piece extends beyond the assembled model's bounds.
+            var full=PresentationBounds;
+            var corners=frame.extents;
+            var motionFrame=frame;
+            for(int k=0;k<8;k++){
+                var point=frame.center+Vector3.Scale(corners,new Vector3((k&1)==0?-1:1,(k&2)==0?-1:1,(k&4)==0?-1:1));
+                for(int j=0;j<=8;j++){
+                    Pose(j/8f,out var r,out var p);
+                    motionFrame.Encapsulate(r*point+p);
+                }
+            }
+            full.Encapsulate(motionFrame);
+            PresentationBounds=full;
+            TargetBounds=motionFrame;
+            ManualPlayback=true;
+            SetProgress(0);
+            return ok;
+        }
+        bool Build(LegoAsset asset,bool correction)
+        {
             bool first=true;
             foreach(var p in asset.parts)
             {
@@ -85,16 +150,46 @@ namespace Yaneodo
             float cycle=Mathf.Repeat((Time.unscaledTime-start)/4f,1);
             SetProgress(Mathf.SmoothStep(0,1,Mathf.Clamp01((cycle-.15f)/.6f)));
         }
+        void Pose(float t,out Quaternion rotation,out Vector3 position)
+        {
+            if(poseError<2){
+                rotation=Quaternion.identity;
+                position=motion.start_offset*(1-(placement?Mathf.SmoothStep(0,1,t):t));
+                return;
+            }
+            float wrong=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.27f,.72f,t));
+            float lift=Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Min(t,1-t)/.27f));
+            rotation=Quaternion.Slerp(Quaternion.identity,errorRotation,wrong);
+            position=errorPivot-rotation*errorPivot+errorOffset*wrong+motion.start_offset*lift;
+        }
         public void SetProgress(float t)
         {
-            if(motion==null)return;t=Mathf.Clamp01(t);
-            foreach(var p in parts)
+            if(motion==null)return;
+            Progress=t=Mathf.Clamp01(t);
+            Pose(t,out var rotation,out var position);
+            MovingCenter=rotation*GoalCenter+position;
+            foreach(string id in motion.part_ids)
             {
-                bool selected=Array.IndexOf(motion.part_ids,p.Key)>=0;
-                p.Value.localPosition=selected?motion.start_offset*(1-t):Vector3.zero;
-                p.Value.GetComponent<Renderer>().sharedMaterial.color=selected?(StudioMaterials?Color.Lerp(new Color(.04f,.65f,.49f),colors[p.Key],Mathf.SmoothStep(0,1,(t-.85f)/.15f)):new Color(.05f,.68f,.55f)):colors[p.Key];
+                var part=parts[id];
+                if(placement)part.GetComponent<Renderer>().enabled=true;
+                part.localPosition=position;
+                if(poseError>=2)part.localRotation=rotation;
+                var accent=poseError>=2?Color.Lerp(new Color(.98f,.35f,.06f),new Color(.02f,.68f,.49f),Mathf.SmoothStep(0,1,Mathf.InverseLerp(.2f,.47f,t))):new Color(.02f,.68f,.49f);
+                part.GetComponent<Renderer>().sharedMaterial.color=placement?
+                    Color.Lerp(accent,colors[id],Mathf.SmoothStep(0,1,Mathf.InverseLerp(.85f,1,t))):StudioMaterials?
+                    Color.Lerp(new Color(.04f,.65f,.49f),colors[id],Mathf.SmoothStep(0,1,(t-.85f)/.15f)):new Color(.05f,.68f,.55f);
             }
             foreach(var cue in cues)cue.SetActive(t<.96f);
+        }
+        public void RevealLocation(bool empty){
+            if(!placement)return;
+            SetProgress(empty?0:1);
+            foreach(string id in motion.part_ids){
+                var renderer=parts[id].GetComponent<Renderer>();
+                renderer.enabled=!empty;
+                if(!empty)renderer.sharedMaterial.color=new Color(.02f,.7f,.47f);
+            }
+            foreach(var cue in cues)cue.SetActive(empty);
         }
         void CreateCues() {
             Bounds selected=new Bounds();bool first=true;
@@ -102,6 +197,8 @@ namespace Yaneodo
                 var ghost=new GameObject("Target silhouette",typeof(MeshFilter),typeof(MeshRenderer));ghost.transform.SetParent(transform,false);ghost.GetComponent<MeshFilter>().sharedMesh=UnityEngine.Object.Instantiate(mesh);ghost.GetComponent<Renderer>().sharedMaterial=new Material(Resources.Load<Shader>("GuideGhost32")){color=new Color(.05f,.7f,.52f,.48f)};cues.Add(ghost);
                 if(first){selected=mesh.bounds;first=false;}else selected.Encapsulate(mesh.bounds);
             }
+            GoalCenter=selected.center;
+            if(placement)return;
             var endpoint=selected.center;var startpoint=endpoint+motion.start_offset;
             // Dashed insertion path stays offset from the part, so it does not hide studs.
             var side=Vector3.Cross(motion.start_offset.normalized,Vector3.up);if(side.sqrMagnitude<.1f)side=Vector3.right;
@@ -110,8 +207,8 @@ namespace Yaneodo
         }
         void OnDestroy()
         {
-            foreach(var f in GetComponentsInChildren<MeshFilter>()) Destroy(f.sharedMesh);
-            foreach(var r in GetComponentsInChildren<Renderer>()) Destroy(r.sharedMaterial);
+            foreach(var f in GetComponentsInChildren<MeshFilter>(true)) Destroy(f.sharedMesh);
+            foreach(var r in GetComponentsInChildren<Renderer>(true)) Destroy(r.sharedMaterial);
         }
     }
 }

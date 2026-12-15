@@ -245,9 +245,18 @@ namespace Yaneodo
 #if UNITY_ANDROID && !UNITY_EDITOR
             string cache = Path.Combine(Application.temporaryCachePath, "31146-6497655.pdf");
             string partial = cache + "." + generation + ".part";
-            string pageFile = cache + "." + generation + ".png";
+
             try
             {
+                if(!VerifiedTruckPdf(cache)){
+                    var book=Resources.Load<TextAsset>("Guided81/Manual");
+                    if(book!=null){
+                        try {
+                            File.WriteAllBytes(partial,book.bytes);
+                            if(VerifiedTruckPdf(partial))File.Copy(partial,cache,true);
+                        } catch(IOException){} finally { Resources.UnloadAsset(book); }
+                    }
+                }
                 if (!VerifiedTruckPdf(cache))
                 {
                     using (var request = UnityWebRequest.Get(TruckPdf))
@@ -268,25 +277,39 @@ namespace Yaneodo
                     File.Move(partial, cache);
                 }
                 if (generation != manualGeneration) yield break;
-                try
-                {
-                    using (var pdf = new AndroidJavaClass("org.ppriboo.yaneodo.TruckManualBridge"))
-                        pdf.CallStatic("render", cache, number, pageFile);
-                    var rendered = new Texture2D(2, 2, TextureFormat.RGB24, false);
-                    if (rendered.LoadImage(File.ReadAllBytes(pageFile), true))
-                    {
-                        truckPageImage = rendered;
-                        Debug.Log("TRUCK_MANUAL_RENDERED " + truckManualStep.id + " " + number);
+                AndroidJavaClass bridge = null;
+                int ticket = 0;
+                try {
+                    bridge = new AndroidJavaClass("org.ppriboo.yaneodo.TruckManualBridge");
+                    ticket = bridge.CallStatic<int>("start",cache,number);
+                } catch (AndroidJavaException) { bridge?.Dispose(); bridge = null; }
+                if (bridge != null) using (bridge) {
+                    sbyte[] data = null;
+                    float timeout=Time.realtimeSinceStartup+15f;
+                    while (generation == manualGeneration && Time.realtimeSinceStartup<timeout) {
+                        yield return null;
+                        if (generation != manualGeneration) yield break;
+                        try { data = bridge.CallStatic<sbyte[]>("poll",ticket); }
+                        catch (AndroidJavaException) { break; }
+                        if (data != null) break;
                     }
-                    else Destroy(rendered);
+                    if (generation != manualGeneration) yield break;
+                    if (data != null && data.Length > 0) {
+                        var png = new byte[data.Length];
+                        Buffer.BlockCopy(data,0,png,0,data.Length);
+                        var rendered = new Texture2D(2,2,TextureFormat.RGB24,false);
+                        if (rendered.LoadImage(png,true)) {
+                            truckPageImage = rendered;
+                            Debug.Log("TRUCK_MANUAL_RENDERED " + truckManualStep.id + " " + number);
+                        } else Destroy(rendered);
+                    }
                 }
-                catch (Exception) { /* The original page link remains available on renderer failure. */ }
                 if (truckPageImage == null) manualMessage = "페이지를 열지 못했어요. 원본 PDF에서 " + number + "쪽을 열어 주세요.";
             }
             finally
             {
                 if (File.Exists(partial)) File.Delete(partial);
-                if (File.Exists(pageFile)) File.Delete(pageFile);
+
             }
 #else
             manualMessage = "원본 PDF에서 " + number + "쪽을 열어 주세요.";

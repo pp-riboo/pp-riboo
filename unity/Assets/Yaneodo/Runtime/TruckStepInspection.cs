@@ -42,12 +42,15 @@ namespace Yaneodo
         void StepGuide61()
         {
             Header(Stage61, Page.TruckBook, false);
-            Label(20, 88, 350, 48, Site61, 25, ink, true);
-            Label(20, 148, 350, 84, Inspect61, 17, ink);
-            Label(20, 238, 350, 74, "설명서 " + arrivalStep.pdf_pages[0] + "쪽과 비교해 이 위치를 검사해요.", 16, muted);
-            if(Btn(new Rect(20,324,350,43),offline61?"기기 내 검사 · 서버 없이 사용":"서버 검사 · 연결 필요",pale,teal)) offline61=!offline61;
-            if(Btn(new Rect(20,379,Wedge61?170:350,41),Wedge61?"삼각 타일 27263 ↗":"빨간 타일 63864 ↗",Color.white,teal))PartLink(Wedge61?"27263":"63864");
-            if(Wedge61 && Btn(new Rect(200,379,170,41),"긴 판 3832 ↗",Color.white,teal))PartLink("3832");
+            Label(20, 80, 350, 44, Site61, 24, ink, true);
+            Label(20, 137, 350, 77, Inspect61, 17, ink);
+            Label(20, 226, 350, 35, "설명서 "+arrivalStep.pdf_pages[0]+"쪽 · 확인할 부품", 15, muted);
+            if(Btn(new Rect(20,265,Wedge61?170:350,46),Wedge61?"삼각 타일 27263 ↗":"빨간 타일 63864 ↗",Color.white,teal))PartLink(Wedge61?"27263":"63864");
+            if(Wedge61 && Btn(new Rect(200,265,170,46),"긴 판 3832 ↗",Color.white,teal))PartLink("3832");
+            Label(20,345,350,30,"사진을 어디에서 확인할까요?",16,ink,true);
+            if(Btn(new Rect(20,387,170,46),"내 기기",offline61?teal:Color.white,offline61?Color.white:ink))offline61=true;
+            if(Btn(new Rect(200,387,170,46),"검사 서버",offline61?Color.white:teal,offline61?ink:Color.white))offline61=false;
+            Label(20,446,350,62,offline61?"인터넷 없이 확인할 수 있어요. 사진은 이 기기에서만 처리해요.":"사진을 설정한 서버에 보내요. 서버 주소는 홈의 설정에서 바꿀 수 있어요.",15,muted);
             Secondary(height - 132, "설명서 그림 보기", () => OpenTruckManual(arrivalStep, arrivalStep.pdf_pages[0], Page.Step61));
             Primary("내 조립 사진 확인", () => Photo61(false));
         }
@@ -75,11 +78,11 @@ namespace Yaneodo
 
         void Result61()
         {
-            Header(Stage61 + (truckRecheck ? " · 재확인" : " · 사진 결과"), Page.Step61, false);
+            Header(Stage61 + (example39 ? " · 연습 결과" : truckRecheck ? " · 재확인" : " · 사진 결과"), Page.Step61, false);
             bool normal = hint39.category == "normal";
             bool correctable = Repairable61();
             bool misplaced = hint39.category == "misplaced";
-            Label(20, 79, 350, 50, normal ? "확인한 부분은 정상이에요" :
+            Label(20, 79, 350, 50, normal ? (example39 ? "정상 예시를 확인했어요" : "확인한 부분은 정상이에요") :
                 misplaced ? "긴 판의 위치를 확인해 주세요" : correctable ? "이 부품 자리가 설명서와 달라요" : "이 각도로는 판단하기 어려워요", 22, ink, true);
             var area = new Rect(20, 138, 350, Mathf.Max(100, height - 436));
             Picture(area, selected39, hint39.bbox);
@@ -87,6 +90,7 @@ namespace Yaneodo
             if (Btn(new Rect(20, height-180, 170, 38), "설명서 보기", Color.white, teal))
                 OpenTruckManual(arrivalStep, arrivalStep.pdf_pages[0], Page.PaperCheck);
             if (Btn(new Rect(200, height-180, 170, 38), "다른 각도 확인", Color.white, teal)) Photo61(truckRecheck);
+            if(example39)Label(20,height-132,350,42,"연습 결과예요. 내 조립 상태는 따로 확인해 주세요.",14,muted);
             if (correctable) Primary("해당 부품 끼우기 · 3D", OpenRepair61);
             else if (normal) Primary("다음 설명서 단계 보기", () => {
                 var next = Array.Find(arrivalIndex.steps, s => s.component == "truck" && s.manual_step == arrivalStep.manual_step + 1);
@@ -115,7 +119,7 @@ namespace Yaneodo
             Picture(area, viewer.Texture);
             ViewerGestures39(area);
             if(Btn(new Rect(area.xMax-61,area.y+5,55,34),"＋",Color.white,teal))viewer.Dolly(.82f);
-            Secondary(height - 232, "끼우는 동작 다시 보기", () => viewer.Lego.Replay());
+            MotionShortcuts(height-232);
             if (Btn(new Rect(20, height-171, 170, 43), "내 사진 위에 보기", Color.white, teal)) {
                 var c = hint39.correction;
                 OpenPhotoOverlay(c.model_key, c.animation_key, c.part_ids, selected39, example39, Stage61 + " · " + Site61, Page.Repair61);

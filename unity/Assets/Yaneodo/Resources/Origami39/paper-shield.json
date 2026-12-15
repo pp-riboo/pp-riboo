@@ -1,0 +1,47 @@
+{
+ "id": "paper-shield",
+ "title": "방패",
+ "category": "origami",
+ "steps": [
+  {
+   "id": "paper-shield-01",
+   "index": 1,
+   "title": "왼쪽 밑단 접기",
+   "instruction": "왼쪽 아래 모서리를 안쪽으로 접어요.",
+   "model_key": "paper-shield-01",
+   "normal": "paper-shield-01-normal"
+  },
+  {
+   "id": "paper-shield-02",
+   "index": 2,
+   "title": "오른쪽 밑단 접기",
+   "instruction": "오른쪽도 같은 위치에서 대칭으로 접어요.",
+   "model_key": "paper-shield-02",
+   "normal": "paper-shield-02-normal"
+  },
+  {
+   "id": "paper-shield-03",
+   "index": 3,
+   "title": "왼쪽 모서리",
+   "instruction": "왼쪽 끝을 접어 모서리를 둥글게 만들어요.",
+   "model_key": "paper-shield-03",
+   "normal": "paper-shield-03-normal"
+  },
+  {
+   "id": "paper-shield-04",
+   "index": 4,
+   "title": "오른쪽 모서리",
+   "instruction": "오른쪽도 같은 위치에서 대칭으로 접어요.",
+   "model_key": "paper-shield-04",
+   "normal": "paper-shield-04-normal"
+  },
+  {
+   "id": "paper-shield-05",
+   "index": 5,
+   "title": "윗단 접기",
+   "instruction": "맨 위를 조금 내려 방패의 윗선을 만들어요.",
+   "model_key": "paper-shield-05",
+   "normal": "paper-shield-05-normal"
+  }
+ ]
+}

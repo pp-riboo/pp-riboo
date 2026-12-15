@@ -74,10 +74,10 @@ namespace Yaneodo.Editor
             var output = Environment.GetEnvironmentVariable("YANEODO_BUILD_OUTPUT") ?? "";
             bool preview = string.Equals(Path.GetFileName(output.TrimEnd('/', '\\')), "guide-preview", StringComparison.OrdinalIgnoreCase);
             bool rehearsal = string.Equals(Path.GetFileName(output.TrimEnd('/', '\\')), "guide-rehearsal", StringComparison.OrdinalIgnoreCase);
-            PlayerSettings.productName = preview ? "리부 가이드 예비판" : "야 너도 할수있어";
-            PlayerSettings.bundleVersion = preview ? "0.2.0-preview.2" : "0.1.0";
-            if (preview) PlayerSettings.Android.bundleVersionCode = 2;
-            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, preview ? "org.ppriboo.yaneodo.preview" : "org.ppriboo.yaneodo.dev");
+            PlayerSettings.productName = preview ? "리부 가이드" : "야 너도 할수있어";
+            PlayerSettings.bundleVersion = preview ? "0.2.88-preview" : "0.1.0";
+            if (preview) PlayerSettings.Android.bundleVersionCode = 88;
+            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, preview ? "org.ppriboo.yaneodo.lab87" : "org.ppriboo.yaneodo.dev");
             if(rehearsal) {
                 PlayerSettings.productName = "리부 조립 가이드 · 시연";
                 PlayerSettings.bundleVersion = "0.2.1";
@@ -128,7 +128,7 @@ namespace Yaneodo.Editor
                 arcoreSettings = ScriptableObject.CreateInstance<ARCoreSettings>();
                 AssetDatabase.CreateAsset(arcoreSettings, arcorePath);
             }
-            arcoreSettings.requirement = ARCoreSettings.Requirement.Required;
+            arcoreSettings.requirement = ARCoreSettings.Requirement.Optional;
             // Marker tracking needs ARCore, but not the optional depth API.
             arcoreSettings.depth = ARCoreSettings.Requirement.Optional;
             ARCoreSettings.currentSettings = arcoreSettings;
@@ -208,6 +208,12 @@ namespace Yaneodo.Editor
             });
             File.WriteAllText(Path.Combine(outputDirectory, "build-report.txt"),
                 "result=" + report.summary.result + "\nerrors=" + report.summary.totalErrors + "\nwarnings=" + report.summary.totalWarnings + "\nsize=" + report.summary.totalSize + "\nphysical_device_test=not_run\n");
+            foreach (var step in report.steps)
+                foreach (var msg in step.messages)
+                    if (msg.type == LogType.Error || msg.type == LogType.Exception) {
+                        var line=System.Text.RegularExpressions.Regex.Replace(msg.content, @"[a-zA-Z]:[\\/]\S+", "[file]");
+                        Debug.Log("LAB81 BUILDERR "+line.Substring(0, Math.Min(line.Length,154)));
+                    }
             if (report.summary.result != BuildResult.Succeeded || report.summary.totalErrors > 0) throw new BuildFailedException("Android build failed. See Editor log and Builds/build-report.txt.");
             Debug.Log("YANEODO_APK_BUILT: " + apk + "; device verification remains required.");
         }

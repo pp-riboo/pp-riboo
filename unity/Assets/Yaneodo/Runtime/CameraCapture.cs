@@ -11,6 +11,7 @@ namespace Yaneodo
         WebCamTexture cameraTexture;
         Texture2D preview;
         float nextPreview;
+        public int Revision86 {get;private set;}
         Color32[] cameraPixels, orientedPixels;
         int requestGeneration;
         public string Status { get; private set; } = "Camera is off / 카메라 꺼짐";
@@ -53,8 +54,15 @@ namespace Yaneodo
         void Update()
         {
             if (!Ready || !cameraTexture.didUpdateThisFrame || Time.unscaledTime < nextPreview) return;
-            nextPreview = Time.unscaledTime + 0.25f;
-            preview=Normalize(preview);
+            nextPreview = Time.unscaledTime + .095f;
+            preview=Normalize(preview);Revision86++;
+        }
+        // Store an oriented copy for the worker. Reuse its buffer across camera frames.
+        public Color32[] CopyPreview87(Color32[] copy){
+            if(preview==null||orientedPixels==null||preview.width*preview.height!=orientedPixels.Length)return null;
+            if(copy==null||copy.Length!=orientedPixels.Length)copy=new Color32[orientedPixels.Length];
+            System.Array.Copy(orientedPixels,copy,copy.Length);
+            return copy;
         }
         public Texture2D Snapshot()
         {
