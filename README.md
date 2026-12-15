@@ -2,7 +2,24 @@
 
 레고 조립 사진을 현재 단계의 3D 모델과 비교하고, 수정할 자리를 확인한 뒤 다시 촬영합니다. 종이접기는 설명서를 선택해 움직임을 돌려 보면서 따라 합니다. 이 페이지는 **preview/guide-usability 브랜치의 Android v88** 기준입니다.
 
-## 바로 실행하기
+## 팀원용 통합 실행판
+
+**[Windows 주력 + 경량 모델 ZIP 다운로드](https://github.com/pp-riboo/pp-riboo/releases/download/riboo-team-v1/Riboo-Team-v1.zip)** · [실행 순서와 버전별 학습 이력](Team/README.md) · [가중치 파일 및 SHA-256](https://github.com/pp-riboo/pp-riboo/releases/tag/riboo-team-v1)
+
+전체 압축을 풀고 하나를 고르세요. 저장소를 복제했다면 루트에서 PowerShell로 `.\Get-Team.ps1`을 실행해 같은 ZIP을 받고 검증할 수 있습니다. 실행 정책이 스크립트를 제한하면 위 링크를 사용하세요.
+
+| 원하는 검사 | 실행 방법 | 사용 모델 |
+|---|---|---|
+| PC에서 31146 주력 검사 | Run-Core.cmd → 내 사진 열기 또는 합성 연습 | v81 RF-DETR-Seg Small 내부 DINOv2, 3D 시점 정렬, 위치별 비교망 |
+| 휴대폰에서 주력 검사 | 아래 APK 설치 → PC에서 Start-USB.cmd → 31146 USB 검사 | 같은 주력 엔진, 로컬 USB 연결 |
+| 인터넷과 GPU 없이 실행 | Run-Lite.cmd 또는 APK 사진 검사 | v84 영역 모델 + v85 부품 비교 모델 |
+| 개발용 원본과 추가 학습 | [v81·v83 가중치와 Python 로더](https://github.com/pp-riboo/pp-riboo/releases/tag/riboo-rf-v83) | v83은 비교 실험용입니다. |
+
+Windows x64와 .NET Framework 4.8이 필요합니다. 주력 검사는 Python 3.12 x64와 BF16 지원 NVIDIA GPU가 필요하고 처음에 CUDA 의존성을 다운로드합니다. 발표 전 Check-Core.cmd와 Check-Lite.cmd로 점검하세요. 개인 사진 기반 보조 비교는 제외했습니다. 검출된 차이는 사용자가 확인해야 합니다.
+
+Team/Core에 주력 추론 코드, desktop88에 경량 소스가 있습니다. 대형 가중치와 3D 자료는 릴리스 ZIP에서 받으세요. 저장소의 자동 생성 Source code만 내려받으면 주력 검사를 실행할 수 없습니다.
+
+## Android 및 경량 모델 개별 다운로드
 
 | 원하는 작업 | 받을 것 | 실행 |
 |---|---|---|
@@ -13,7 +30,7 @@
 
 [릴리스 및 해시](https://github.com/pp-riboo/pp-riboo/releases/tag/riboo-mobile-v88) · [조작 방법](demo88/README.md) · [학습·평가 기록](demo88/Training.md) · [위치별 부품표](demo88/Parts.csv) · [실기기 점검표](demo88/Phone-check.csv)
 
-휴대폰과 PC 모두 검사 모델을 기기에서 실행합니다. 기본 시연에는 사용자 계정, 개발자 PC, Python, GPU, USB 서버 또는 클라우드 연결이 필요 없습니다. 앱에서 USB 검사는 선택하지 마세요. 별도 대형 연구 모델과 서버가 필요한 개발용 메뉴입니다. PC용 묶음은 휴대폰과 같은 경량 모델을 독립적으로 실행합니다.
+휴대폰과 PC 모두 검사 모델을 기기에서 실행합니다. 기본 시연에는 사용자 계정, 개발자 PC, Python, GPU, USB 서버 또는 클라우드 연결이 필요 없습니다. 이 표의 개별 Windows 모델 ZIP은 휴대폰과 같은 경량 모델만 실행합니다. USB 검사에는 위 통합판의 Start-USB.cmd가 필요합니다.
 
 ### Android 첫 실행
 

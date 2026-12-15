@@ -76,4 +76,4 @@ Android 15 에뮬레이터에서 실제 빌드를 실행해 합성 사진과 가
 
 ## 팀원용 실행 방법
 
-[처음 화면](../README.md)에서 Windows용 모델과 Android 앱을 받을 수 있습니다. 기본 사진 검사에는 서버가 필요 없습니다. USB 검사는 개발 중 사용한 별도 서버용입니다. [촬영표 PDF](Riboo-31146-capture-v88.pdf)와 [학습 기록](Training.md)을 함께 제공합니다.
+[처음 화면](../README.md)에서 Windows용 모델과 Android 앱을 받을 수 있습니다. 기본 사진 검사에는 서버가 필요 없습니다. USB 검사는 [팀원용 통합판](../Team/README.md)의 Start-USB.cmd를 사용하세요. [촬영표 PDF](Riboo-31146-capture-v88.pdf)와 [학습 기록](Training.md)을 함께 제공합니다.

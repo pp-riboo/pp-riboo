@@ -86,3 +86,9 @@ Thumbs.db
 !demo88/Practice-PNG.zip
 !demo88/Riboo-Mobile-v88-demo.mp4
 !demo88/Riboo-31146-capture-v88.pdf
+
+/Riboo-Team-v1/
+/Riboo-Team-v1.zip
+/Team/Core/cache/
+/Team/Core/.venv/
+/Team/Core/*.exe

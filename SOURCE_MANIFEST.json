@@ -6,13 +6,18 @@
   },
   {
     "path": ".gitignore",
-    "bytes": 1134,
-    "sha256": "fc4ccfd4ff6c59e21fe48df4b51156f86312c730277ae05d3850d40aab311e86"
+    "bytes": 1223,
+    "sha256": "03c58d25c4dbb750035cd623030edb81ad939a308a5323fb1104d4d7884d9940"
   },
   {
     "path": "Build-Android88.cmd",
     "bytes": 1068,
     "sha256": "0426ba3eadd105ed4effd4cf54c9ebf04be8556d06e53f7b0a87862602a7378e"
+  },
+  {
+    "path": "Get-Team.ps1",
+    "bytes": 929,
+    "sha256": "37b17357acfe58197bcacea04a80c1c4ecc0b453903c21a65e104bfc7895efb7"
   },
   {
     "path": "README-previous.md",
@@ -21,8 +26,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 6423,
-    "sha256": "16214be9345310ba6f0251b2e18650f9418907f4c50999e0afb57e7724f3aeba"
+    "bytes": 8285,
+    "sha256": "2934d0f25c244ee44b893dced5ca637a9031f772a031e8b294490dc6063c20c1"
   },
   {
     "path": "Run-Riboo.cmd",
@@ -33,6 +38,56 @@
     "path": "THIRD_PARTY_NOTICES.md",
     "bytes": 2924,
     "sha256": "3f2f5d0af8dffb30893b0504d7dc46ba750a72d9b8edc42d68a1513080bfc9e6"
+  },
+  {
+    "path": "Team/Core/DepthRaster.cs",
+    "bytes": 3137,
+    "sha256": "b0dd59b875d5beaf624d2988d7d19f971ccc05cea0e55c616fc64b7da60e7c3d"
+  },
+  {
+    "path": "Team/Core/Peel35.cs",
+    "bytes": 3456,
+    "sha256": "4207d092c8e074990094c3f8e3d25ddeb8e08577974825b1537ac98746b73af0"
+  },
+  {
+    "path": "Team/Core/Run.cmd",
+    "bytes": 1969,
+    "sha256": "a28a4ad56bb2abbd4fff617eca08ad36b1f70af3647bd12c523756a3211cad98"
+  },
+  {
+    "path": "Team/Core/check.py",
+    "bytes": 2526,
+    "sha256": "d064324f1d75ae7fca6a2a3bd02ed222ab8ce1b8c30f79e80585324e6873f12c"
+  },
+  {
+    "path": "Team/Core/core92.py",
+    "bytes": 112582,
+    "sha256": "4d218ac45ae21e559ec49127a13a6a94b85a10e8a383645c7eb890ca68d5037a"
+  },
+  {
+    "path": "Team/Core/depth.py",
+    "bytes": 1914,
+    "sha256": "4e799bc410e8ebe728d6d8cc233180595cf4a9f462c527162cb9ee7294580263"
+  },
+  {
+    "path": "Team/Core/desk.py",
+    "bytes": 7289,
+    "sha256": "2cdf13a604c04ace739865c17e4df0d9a40b598042bcc7733c2e74697e7134b9"
+  },
+  {
+    "path": "Team/Core/requirements.txt",
+    "bytes": 114,
+    "sha256": "bf11315611da9cde5d9d01a5f3d58c04bf5e9dad3f803f1efd7283a44b8ffcfd"
+  },
+  {
+    "path": "Team/Core/usb.py",
+    "bytes": 5446,
+    "sha256": "c33b88b6c32f9c0d9f1779a49767f5a0e54955767e1c28c755e1daa63e331a74"
+  },
+  {
+    "path": "Team/README.md",
+    "bytes": 8681,
+    "sha256": "eff0abf1e67ea59ee9ae9b4eb1e78882e57db54cd3930720235cb21672245199"
   },
   {
     "path": "assets/guides/car32/guide.json",
@@ -146,8 +201,8 @@
   },
   {
     "path": "demo88/README.md",
-    "bytes": 12055,
-    "sha256": "eed4d5cd1f261c6279ff52cf514830f7cab363c8500d109bf93800153b15202a"
+    "bytes": 12085,
+    "sha256": "2267b0ea1cdad03b7b32c8bca354868994c17c32912d771413db7695dcd50ee9"
   },
   {
     "path": "demo88/Riboo-31146-capture-v88.pdf",
@@ -161,8 +216,8 @@
   },
   {
     "path": "demo88/Training.md",
-    "bytes": 14882,
-    "sha256": "1b06cd86022c6cf1b699dbda2b765ffc02da5c5ba9948859d3124f331f67613e"
+    "bytes": 15065,
+    "sha256": "f695e2778ca5c74db8e780afebfecc85e0acb0f028a15edfb057549522696d40"
   },
   {
     "path": "desktop88/Assembly.cs",
