@@ -1,0 +1,36 @@
+{
+ "code": {
+  "metrics25": "6f317fa5c66d4bc08c9d914400f4cb09d29c35b4c417ba6c28302cca41270b21",
+  "mix26": "2c1ce166e12933854699938b8310dca598d5eefaf9738aa592d9573474190f20",
+  "sampling25": "b718fd72c19b4310d25e167b0f7f7d53133ccff0eada6f4b7ef8b5d90f483370",
+  "vision81": "943564f3e3b19f8d61aee48b858e0dd6f732b16f9f1ed2274db3fa99f084f7ce"
+ },
+ "crops": 44,
+ "dev": 14,
+ "development_controls": 96,
+ "exposed": 802,
+ "parent": "f8602aa0b0e8f9353c32c0ebea143ea0ee189fe29ccf5c1e67ffbb1a44ef1211",
+ "public_CAD": 480,
+ "public_RGB": 480,
+ "recipe": {
+  "augmentation": "Per update full or detail resampled directly from up-to-720 RGB, one zoom, one public MobileBrick pose, one public CAD scene. Shared rotation, flip, illumination, rectangular partial cover, unknown mask.",
+  "automatic": false,
+  "epochs": 5,
+  "lr": {
+   "dino": 1.7e-06,
+   "projector": 6e-06,
+   "rf": 1.9e-05
+  },
+  "mask": "Label only healthy exposed CAD and unaltered parts outside a dilated visual ROI. Projection metadata is not an image feature. Ignore unknowns. Synthetic cover deletes corresponding visible pixels.",
+  "min_pose": 0.82,
+  "min_train_area": 60,
+  "preserve": "Fixed .35. Score .34 local sparse box recall + .18 local small recall + .20 full mask recall + .20 public recall + .08 public small recall - off object penalty. No more than .35 extra background boxes/view vs base, at most 3pp drop on public/dev full recall. Retain epoch zero if needed.",
+  "public": "train subset v24 camera labels and v25 rendered assemblies. Development first 96 evenly spread by source, disjoint from historical trial.",
+  "public_per_batch": 2,
+  "real_per_batch": 2,
+  "seed": 810203,
+  "threshold": 0.35,
+  "updates": 96
+ },
+ "small": 316
+}

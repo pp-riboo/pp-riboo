@@ -2,6 +2,10 @@
 
 레고 조립 사진을 현재 단계의 3D 모델과 비교하고, 수정할 자리를 확인한 뒤 다시 촬영합니다. 종이접기는 설명서를 선택해 움직임을 돌려 보면서 따라 합니다. 이 페이지는 **preview/guide-usability 브랜치의 Android v88** 기준입니다.
 
+## PC AI 연구 자료
+
+[3D 카메라 정렬·데이터 생성·모델 비교 및 사용법](research/pc-ai/README.md) · [연구 키트 ZIP](https://github.com/pp-riboo/pp-riboo/releases/download/riboo-pc-research-v1/Riboo-PC-Research-v1.zip)
+
 ## 팀원용 통합 실행기
 
 **[Windows 실행기 ZIP 다운로드](https://github.com/pp-riboo/pp-riboo/releases/download/riboo-launcher-v1/Riboo-Launcher-v1.zip)** · [Android v89 APK](https://github.com/pp-riboo/pp-riboo/releases/download/riboo-android-v89/Riboo-Guide-v89.apk)

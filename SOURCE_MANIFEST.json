@@ -26,8 +26,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 7836,
-    "sha256": "0c3226668e1f20a722bb41476bb3bffd4ed46a0e25f257a246b4fc4041e516ec"
+    "bytes": 8081,
+    "sha256": "c9e41e23b52a48bffdedbc8e7ec7a044c2b4ffa530824ecc2a8c0ea8224de1ae"
   },
   {
     "path": "Run-Riboo.cmd",
@@ -3433,6 +3433,251 @@
     "path": "research/parts_v47_train/verify.py",
     "bytes": 4384,
     "sha256": "fd9ffd57daf7878a7c86a60f33ce3b6e42f1d764530236933a08d25e0994f8f7"
+  },
+  {
+    "path": "research/pc-ai/.gitignore",
+    "bytes": 200,
+    "sha256": "35af877aed3624e39f296e8e8695e97be46b42fdc94158b121f17a6fa2494e60"
+  },
+  {
+    "path": "research/pc-ai/DATA.md",
+    "bytes": 3957,
+    "sha256": "64ef048ad761d06a8c07651322694a63b694438f44cbe07e8675fdbdbe4d4674"
+  },
+  {
+    "path": "research/pc-ai/GEOMETRY.md",
+    "bytes": 5332,
+    "sha256": "c627f58800747b19e816a59e67adb59be45812af872d8f1e396efa1710d5c4b0"
+  },
+  {
+    "path": "research/pc-ai/README.md",
+    "bytes": 5664,
+    "sha256": "b7270fca53e57350fe3cec7d3147b49d7df093869bcc2b10a9ee0b2985514972"
+  },
+  {
+    "path": "research/pc-ai/RESULTS.md",
+    "bytes": 6071,
+    "sha256": "e427e7e9cea1be22949e007918162232a180e762c40accfb14e58f76db5f7abe"
+  },
+  {
+    "path": "research/pc-ai/SOURCES.md",
+    "bytes": 2600,
+    "sha256": "17008087e860d8512933d80978f85d42dd1458ec8d5bb6aed3a02929c65d1763"
+  },
+  {
+    "path": "research/pc-ai/align.py",
+    "bytes": 3308,
+    "sha256": "0a55df30696af8ad267ff8408a25cd4c700ca7dc4077504a53154ac7bfaf0908"
+  },
+  {
+    "path": "research/pc-ai/alignment_parity.json",
+    "bytes": 466,
+    "sha256": "aa0ba337cc2b66fe7d1911d6b94c1d58e68114b7ef20cf2ab375efe0481c21eb"
+  },
+  {
+    "path": "research/pc-ai/batch.py",
+    "bytes": 1938,
+    "sha256": "998a6bfe2b30611deb84c0c40e7217a3cfa479c970013844d95ca3a7f0886af6"
+  },
+  {
+    "path": "research/pc-ai/cad.py",
+    "bytes": 5225,
+    "sha256": "6ea2c4e93b0c28d5e774afd9961fb43c82472c7dde475fe69a23771732fcb31b"
+  },
+  {
+    "path": "research/pc-ai/checksums.json",
+    "bytes": 21218,
+    "sha256": "28ddbbff75ccc355bf8feebe7db91e5cf4dba32d564e41167524051b69db3515"
+  },
+  {
+    "path": "research/pc-ai/demo.csv",
+    "bytes": 126,
+    "sha256": "3d8ccdf64764c473fb0f3aff631916ca8ddf6b8ba9c11fe9cd623ffd66cf1705"
+  },
+  {
+    "path": "research/pc-ai/examples.py",
+    "bytes": 2093,
+    "sha256": "6426257b451af90c4326333f687d1d4e52375da98641cb8a69cbcbe8c3e504ba"
+  },
+  {
+    "path": "research/pc-ai/generate.py",
+    "bytes": 2414,
+    "sha256": "a23892b8b0ef4905bcce69e9767c2291d16b9235dbf8300c029374c31e367100"
+  },
+  {
+    "path": "research/pc-ai/get_core.py",
+    "bytes": 1541,
+    "sha256": "3ac3f75d9355c0a9a33fc80252e8e4ae4e580a33c12f2d4b5922f85c6db26321"
+  },
+  {
+    "path": "research/pc-ai/historical.py",
+    "bytes": 17504,
+    "sha256": "115b0feb18db7f6679962fd66ca5e82e83209f5fde6bbe65500bb9764bd1b779"
+  },
+  {
+    "path": "research/pc-ai/logs/v81/change/design.json",
+    "bytes": 2254,
+    "sha256": "4a816f1fb7049cfe2639f7b0da881421db9758f6e497cf297784f6bbbb76d6f7"
+  },
+  {
+    "path": "research/pc-ai/logs/v81/change/training.json",
+    "bytes": 10708,
+    "sha256": "5ea75ea59944c278ad2ce909632a038a937da09de3193690b8d745abe022fdd5"
+  },
+  {
+    "path": "research/pc-ai/logs/v81/rf/choice.json",
+    "bytes": 6013,
+    "sha256": "c7e6af9a1f56aa076a8f840d59ef2e0579dbadaca9c7b74f76c8be5f3587aa69"
+  },
+  {
+    "path": "research/pc-ai/logs/v81/rf/plan.json",
+    "bytes": 1719,
+    "sha256": "70f7491ef11aad60d1228f4d363cbd5d6653a64a3d6ba54114a44d56a46f7a9b"
+  },
+  {
+    "path": "research/pc-ai/logs/v83/change-control/selection.json",
+    "bytes": 6138,
+    "sha256": "8926492f34215a7d5aab74d511b27c7e54a586172e0bf267c3ce36202eb9f824"
+  },
+  {
+    "path": "research/pc-ai/logs/v83/change-paired/selection.json",
+    "bytes": 6141,
+    "sha256": "7b303e4c674f8e1a4d94e1d98ba485ba69cd7e2663786462f349ae301b304b5c"
+  },
+  {
+    "path": "research/pc-ai/logs/v83/rf-visible-control/selection.json",
+    "bytes": 6968,
+    "sha256": "04e8f6369f9b594a9e6be83cc9d9904da9d66e32d34b716686b2a77d92db3298"
+  },
+  {
+    "path": "research/pc-ai/logs/v83/rf-visible-paired/plan.json",
+    "bytes": 1623,
+    "sha256": "9faa5161d2a587ec557534958078f8ef9abadb48c4af3d635416c9e3eb56c316"
+  },
+  {
+    "path": "research/pc-ai/logs/v83/rf-visible-paired/selection.json",
+    "bytes": 6973,
+    "sha256": "83d4339933eff721b25121ede40ac4e7182394d0921d33cf00b6f86fbcde76bf"
+  },
+  {
+    "path": "research/pc-ai/manifest/dev.json",
+    "bytes": 17170,
+    "sha256": "20cde76ea687d8e40316cd25663c8059a387b08ffa1ac7fab9d5f69d267abd45"
+  },
+  {
+    "path": "research/pc-ai/manifest/edits.json",
+    "bytes": 658323,
+    "sha256": "0a315fbd353c39dcad0e777eada5c91b9277a3d36373d71f0d6631defde52474"
+  },
+  {
+    "path": "research/pc-ai/manifest/practice.json",
+    "bytes": 11375,
+    "sha256": "31a159cadbdf58942548cf44aa8a193a42b9974ae739624ecedf87ac22f70567"
+  },
+  {
+    "path": "research/pc-ai/manifest/products.json",
+    "bytes": 89953,
+    "sha256": "f410ecff366952db33782fdb3e2938e9697895e48d60e03779975b50ab08f677"
+  },
+  {
+    "path": "research/pc-ai/manifest/train.json",
+    "bytes": 294867,
+    "sha256": "41d822ce0f8d6854ba098042473422ce5f13d669579918436f6b7bb830ddcdfb"
+  },
+  {
+    "path": "research/pc-ai/manifest/v81-public.json",
+    "bytes": 188615,
+    "sha256": "efc4b127b99f557f45b3777e68377cb67bee37b4ad0df292eba7566e4166f657"
+  },
+  {
+    "path": "research/pc-ai/metrics.py",
+    "bytes": 1431,
+    "sha256": "e7f455f9936746acabc2e68e0c801b9e40661d50b66c5cfad9d722ecbbe6680b"
+  },
+  {
+    "path": "research/pc-ai/pairs.py",
+    "bytes": 1177,
+    "sha256": "8182e3b249c29577c440b9d6efdf20d4474300dd276dbb090ff40952d6dd8eef"
+  },
+  {
+    "path": "research/pc-ai/pose_dev.json",
+    "bytes": 985,
+    "sha256": "878863ce9b4fa19e2ff772c20ad4850114fcc9614c3af44880bde2491e678338"
+  },
+  {
+    "path": "research/pc-ai/prepare.py",
+    "bytes": 2456,
+    "sha256": "0a5a929729efd717e48650ce10e4235cbd3c3d8dc98ed36735327d71344b4978"
+  },
+  {
+    "path": "research/pc-ai/raster.py",
+    "bytes": 2705,
+    "sha256": "2a4755524c26c5477e49f5a79dad31dc7aa384dc92b37941405c4762eba21c47"
+  },
+  {
+    "path": "research/pc-ai/reference/batches39.py",
+    "bytes": 7030,
+    "sha256": "4261f5f12916f699561b082ed3d3a5fdb09a97cc03422f775cccf69f68c0ff37"
+  },
+  {
+    "path": "research/pc-ai/reference/compare83.py",
+    "bytes": 5632,
+    "sha256": "4cbbf416f8a9b6f3e8922457ef010e530901ba6b92d64362aaea37b6f85288d8"
+  },
+  {
+    "path": "research/pc-ai/reference/detector83.py",
+    "bytes": 9236,
+    "sha256": "0dad47d15e242f11f6d1469648fec5888a79a8098da7746a9c4d1c02cc7a227c"
+  },
+  {
+    "path": "research/pc-ai/reference/fit81.py",
+    "bytes": 13856,
+    "sha256": "1759d21b479df30a0331bf79bd98a0ff78cad78864a9f473902891bf74ecab25"
+  },
+  {
+    "path": "research/pc-ai/reference/metrics25.py",
+    "bytes": 6267,
+    "sha256": "6f317fa5c66d4bc08c9d914400f4cb09d29c35b4c417ba6c28302cca41270b21"
+  },
+  {
+    "path": "research/pc-ai/reference/mix26.py",
+    "bytes": 9644,
+    "sha256": "2c1ce166e12933854699938b8310dca598d5eefaf9738aa592d9573474190f20"
+  },
+  {
+    "path": "research/pc-ai/reference/sampling25.py",
+    "bytes": 8987,
+    "sha256": "b718fd72c19b4310d25e167b0f7f7d53133ccff0eada6f4b7ef8b5d90f483370"
+  },
+  {
+    "path": "research/pc-ai/reference/vision81.py",
+    "bytes": 11131,
+    "sha256": "943564f3e3b19f8d61aee48b858e0dd6f732b16f9f1ed2274db3fa99f084f7ce"
+  },
+  {
+    "path": "research/pc-ai/select_stage.py",
+    "bytes": 1893,
+    "sha256": "864f0312f57c1947982e5809520fb8887663ab043e574b3fc0b97b0356275584"
+  },
+  {
+    "path": "research/pc-ai/surface.py",
+    "bytes": 2790,
+    "sha256": "340f3f68baece345d66d8031cfdf28cc9753b5f06c62749f9486ba66c2133926"
+  },
+  {
+    "path": "research/pc-ai/validate_pose.py",
+    "bytes": 1538,
+    "sha256": "9e0a86653d4fc2111f532b4531eafc50674716e1993024d53c23fa1eb9c0b11a"
+  },
+  {
+    "path": "research/pc-ai/verify.py",
+    "bytes": 454,
+    "sha256": "16344492ecfedb19e693eb671fdeb23b4398d87c6e6fdecf5ef7abb3a0bab273"
+  },
+  {
+    "path": "research/pc-ai/views.py",
+    "bytes": 1390,
+    "sha256": "261f00d1c5a90703e502002c4f0d5515a46cebd10788c60b3e21242f269671e4"
   },
   {
     "path": "research/photo_manual_v57/assembly_compare.py",

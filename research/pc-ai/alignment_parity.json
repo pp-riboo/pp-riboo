@@ -1,0 +1,29 @@
+[
+  {
+    "stage": "truck-05",
+    "portable_support": 0.959771377038638,
+    "max_difference": {
+      "R": 0.0,
+      "T": 0.0,
+      "f": 0.0
+    }
+  },
+  {
+    "stage": "truck-10",
+    "portable_support": 0.9344506434259431,
+    "max_difference": {
+      "R": 0.0,
+      "T": 0.0,
+      "f": 0.0
+    }
+  },
+  {
+    "stage": "truck-14",
+    "portable_support": 0.9480071643743648,
+    "max_difference": {
+      "R": 0.0,
+      "T": 0.0,
+      "f": 0.0
+    }
+  }
+]
