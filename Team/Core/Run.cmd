@@ -1,4 +1,15 @@
 @echo off
+if not exist "%~dp0..\..\Start-Riboo.cmd" goto legacy
+if /i "%~1"=="check" goto forward
+if /i "%~1"=="usb" goto forward
+if /i "%~1"=="desk" goto deskentry
+"%~dp0..\..\Start-Riboo.cmd"
+:deskentry
+"%~dp0..\..\Start-Riboo.cmd" core
+:forward
+"%~dp0..\..\Start-Riboo.cmd" %1
+:legacy
+@echo off
 setlocal
 cd /d "%~dp0"
 set "PYTHONPATH="

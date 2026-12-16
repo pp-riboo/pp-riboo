@@ -1,5 +1,41 @@
 # 리부 팀원용 실행 안내 · 예비판
 
+## 팀원용 통합 실행기
+
+**[Windows 실행기 ZIP 다운로드](https://github.com/pp-riboo/pp-riboo/releases/download/riboo-launcher-v1/Riboo-Launcher-v1.zip)** · [Android v89 APK](https://github.com/pp-riboo/pp-riboo/releases/download/riboo-android-v89/Riboo-Guide-v89.apk)
+
+1. Windows 10/11 x64에서 ZIP 전체를 쓰기 가능한 짧은 경로에 풀고 **Start-Riboo.cmd**를 더블클릭하세요. 예비 브랜치를 복제했다면 저장소 최상위의 같은 파일을 실행하세요.
+2. 처음에는 **4번**으로 두 모델을 점검하세요. 지원 GPU가 없으면 **6번**으로 경량 검사만 점검할 수 있습니다.
+3. **1번**은 PC 주력 모델, **2번**은 경량 모델입니다. 31146의 단계와 사진을 선택하거나 합성 예시로 연습하세요. **3번**은 Android 앱의 USB 검사에 연결하며 **5번**은 파일만 복구합니다.
+
+첫 실행에는 인터넷과 .NET Framework 4.8이 필요합니다. 주력 모델은 CUDA 12.4와 BF16 연산을 지원하는 NVIDIA GPU, 호환 드라이버, 패키지 설치 전 10 GiB 이상 여유 공간이 필요합니다. 기존 Python을 설치하거나 가중치를 따로 옮길 필요가 없습니다. 주력 모델이 실패해도 경량 모델로 자동 전환하지 않습니다.
+
+### 설치와 점검
+
+전용 Python 3.12.16은 Astral GitHub 릴리스에서, [검사 자료 356개](https://github.com/pp-riboo/pp-riboo/releases/tag/riboo-team-v1)는 팀 릴리스에서 받습니다. SHA-256을 확인하고 실행할 때마다 압축 원본과 대조해 누락·손상된 파일을 복구합니다. 기존 Riboo-Team-v1.zip이 있다면 실행기 옆에 두어도 됩니다. 주력 검사에는 PyTorch 공식 cu124 저장소와 PyPI에서 여러 GB를 추가 설치합니다. .riboo는 실행기 전용 폴더입니다. 개인 사진을 넣거나 공유하지 마세요. 검사 사진은 로컬에서 처리합니다.
+
+| 점검 | 명령 | 통과 기준 |
+|---|---|---|
+| 파일 | `Start-Riboo.cmd files` | 주력 5개, 경량 2개를 포함한 배포본 일치 |
+| 주력 | `Start-Riboo.cmd check` | GPU BF16 연산, 96단계, 합성 3장 모두 RF-DETR과 내부 DINOv2 호출, ANGLE → REVIEW T032 → CLEARED |
+| 경량 | `Start-Riboo.cmd lite-check` | 666단계, 2451곳, 합성 25세트 |
+| 둘 다 | `Start-Riboo.cmd all` | 경량과 주력 모두 통과해야 종료 코드 0 |
+
+주력 가중치는 riboo-v81, camera, surface, local, expert입니다. DINOv2가 riboo-v81에 포함되어 별도 파일이 필요하지 않습니다. 경량은 Mask.bytes와 Compare.bytes를 사용합니다. 검사 통과는 프로그램 동작 확인입니다. 실제 누락을 모두 검출하거나 정상 조립을 자동 승인하지 않습니다. 개인 사진을 필요로 하던 보조 비교는 공개 모델에 포함되지 않습니다.
+
+### 오류가 나면
+
+- E01~06은 ZIP 전체 압축 해제, Windows curl·tar·certutil 및 GitHub 연결을 확인하세요. E08은 다른 실행기 창을 닫고 다시 시도하세요.
+- E09~14는 다운로드 또는 파일 검사 문제입니다. E11은 해시 불일치로 중단됐으니 다시 받으세요. E14는 .NET Framework 4.8을 확인하세요.
+- E21~28은 설치 문제입니다. 네트워크, 여유 공간, 짧은 경로, 쓰기 권한, Microsoft Visual C++ x64 런타임을 확인하세요.
+- E30~34는 NVIDIA 드라이버, CUDA 초기화, BF16, 실제 연산 호환성, GPU 메모리 순입니다. 2번으로 경량 모델을 사용할 수 있습니다.
+- E40~44는 검사 실패입니다. 5번 후 4번으로 다시 점검하세요. E51~54는 ADB와 휴대폰 한 대의 USB 디버깅 승인, 포트 47181을 확인하세요. ADB가 없으면 사용 조건을 확인한 뒤 선택적으로 받습니다.
+- 해결되지 않으면 선택 번호와 오류 코드만 공유하세요. 사진, 파일 경로, 기기 정보는 보내지 마세요.
+
+## 기존 수동 설치판과 버전 이력
+
+아래 명령은 별도 대용량 ZIP 기준입니다. 위 자동 실행기를 쓰면 수동 설치가 필요 없습니다.
+
 [통합 ZIP](https://github.com/pp-riboo/pp-riboo/releases/download/riboo-team-v1/Riboo-Team-v1.zip) 하나에 Windows용 주력 검사기와 경량 검사기, 합성 예시, 검사 가중치, 단계별 3D 자료가 들어 있습니다. 전체를 쓰기 가능한 짧은 폴더에 압축 해제하세요. 모든 실행 파일은 ZIP 최상단에 있습니다. 같은 검사기를 동시에 여러 번 실행하지 마세요.
 
 | 목적 | 실행 | 준비 |

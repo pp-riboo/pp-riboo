@@ -6,8 +6,8 @@
   },
   {
     "path": ".gitignore",
-    "bytes": 1223,
-    "sha256": "03c58d25c4dbb750035cd623030edb81ad939a308a5323fb1104d4d7884d9940"
+    "bytes": 1232,
+    "sha256": "6258d079761e0108547929ed4ff394c637ae1ce65f4aabc24f5d9c264da56389"
   },
   {
     "path": "Build-Android88.cmd",
@@ -26,13 +26,18 @@
   },
   {
     "path": "README.md",
-    "bytes": 8285,
-    "sha256": "2934d0f25c244ee44b893dced5ca637a9031f772a031e8b294490dc6063c20c1"
+    "bytes": 7836,
+    "sha256": "0c3226668e1f20a722bb41476bb3bffd4ed46a0e25f257a246b4fc4041e516ec"
   },
   {
     "path": "Run-Riboo.cmd",
     "bytes": 1047,
     "sha256": "eb131d1593f8e264d1eae542eeff0c93931ad68129dc8d76678523f9b7a7eefc"
+  },
+  {
+    "path": "Start-Riboo.cmd",
+    "bytes": 1669,
+    "sha256": "739bb26c81f4dd662d64aebb5a5a21384c7686de4d0ca7e0c12f2e4445e58e35"
   },
   {
     "path": "THIRD_PARTY_NOTICES.md",
@@ -51,8 +56,8 @@
   },
   {
     "path": "Team/Core/Run.cmd",
-    "bytes": 1969,
-    "sha256": "a28a4ad56bb2abbd4fff617eca08ad36b1f70af3647bd12c523756a3211cad98"
+    "bytes": 2257,
+    "sha256": "f915cbc00b9148b1ab1d9422a510674b91b7edbed47de96c2e2bc5829475960a"
   },
   {
     "path": "Team/Core/check.py",
@@ -86,8 +91,13 @@
   },
   {
     "path": "Team/README.md",
-    "bytes": 8681,
-    "sha256": "eff0abf1e67ea59ee9ae9b4eb1e78882e57db54cd3930720235cb21672245199"
+    "bytes": 12762,
+    "sha256": "f0fb2b5d44a946e7b183b92a98d38226439f837946782d9e4969fe0ee7d7e554"
+  },
+  {
+    "path": "Team/launcher.py",
+    "bytes": 15506,
+    "sha256": "e3d83847f775cd3b323acb1f4c95f2fc56bcbccd02f8c4d2d140aa4f44568257"
   },
   {
     "path": "assets/guides/car32/guide.json",

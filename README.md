@@ -2,22 +2,17 @@
 
 레고 조립 사진을 현재 단계의 3D 모델과 비교하고, 수정할 자리를 확인한 뒤 다시 촬영합니다. 종이접기는 설명서를 선택해 움직임을 돌려 보면서 따라 합니다. 이 페이지는 **preview/guide-usability 브랜치의 Android v88** 기준입니다.
 
-## 팀원용 통합 실행판
+## 팀원용 통합 실행기
 
-**[Windows 주력 + 경량 모델 ZIP 다운로드](https://github.com/pp-riboo/pp-riboo/releases/download/riboo-team-v1/Riboo-Team-v1.zip)** · [실행 순서와 버전별 학습 이력](Team/README.md) · [가중치 파일 및 SHA-256](https://github.com/pp-riboo/pp-riboo/releases/tag/riboo-team-v1)
+**[Windows 실행기 ZIP 다운로드](https://github.com/pp-riboo/pp-riboo/releases/download/riboo-launcher-v1/Riboo-Launcher-v1.zip)** · [Android v89 APK](https://github.com/pp-riboo/pp-riboo/releases/download/riboo-android-v89/Riboo-Guide-v89.apk)
 
-전체 압축을 풀고 하나를 고르세요. 저장소를 복제했다면 루트에서 PowerShell로 `.\Get-Team.ps1`을 실행해 같은 ZIP을 받고 검증할 수 있습니다. 실행 정책이 스크립트를 제한하면 위 링크를 사용하세요.
+1. Windows 10/11 x64에서 ZIP 전체를 쓰기 가능한 짧은 경로에 풀고 **Start-Riboo.cmd**를 더블클릭하세요. 예비 브랜치를 복제했다면 저장소 최상위의 같은 파일을 실행하세요.
+2. 처음에는 **4번**으로 두 모델을 점검하세요. 지원 GPU가 없으면 **6번**으로 경량 검사만 점검할 수 있습니다.
+3. **1번**은 PC 주력 모델, **2번**은 경량 모델입니다. 31146의 단계와 사진을 선택하거나 합성 예시로 연습하세요. **3번**은 Android 앱의 USB 검사에 연결하며 **5번**은 파일만 복구합니다.
 
-| 원하는 검사 | 실행 방법 | 사용 모델 |
-|---|---|---|
-| PC에서 31146 주력 검사 | Run-Core.cmd → 내 사진 열기 또는 합성 연습 | v81 RF-DETR-Seg Small 내부 DINOv2, 3D 시점 정렬, 위치별 비교망 |
-| 휴대폰에서 주력 검사 | 아래 APK 설치 → PC에서 Start-USB.cmd → 31146 USB 검사 | 같은 주력 엔진, 로컬 USB 연결 |
-| 인터넷과 GPU 없이 실행 | Run-Lite.cmd 또는 APK 사진 검사 | v84 영역 모델 + v85 부품 비교 모델 |
-| 개발용 원본과 추가 학습 | [v81·v83 가중치와 Python 로더](https://github.com/pp-riboo/pp-riboo/releases/tag/riboo-rf-v83) | v83은 비교 실험용입니다. |
+첫 실행에는 인터넷과 .NET Framework 4.8이 필요합니다. 주력 모델은 CUDA 12.4와 BF16 연산을 지원하는 NVIDIA GPU, 호환 드라이버, 패키지 설치 전 10 GiB 이상 여유 공간이 필요합니다. 기존 Python을 설치하거나 가중치를 따로 옮길 필요가 없습니다. 주력 모델이 실패해도 경량 모델로 자동 전환하지 않습니다.
 
-Windows x64와 .NET Framework 4.8이 필요합니다. 주력 검사는 Python 3.12 x64와 BF16 지원 NVIDIA GPU가 필요하고 처음에 CUDA 의존성을 다운로드합니다. 발표 전 Check-Core.cmd와 Check-Lite.cmd로 점검하세요. 개인 사진 기반 보조 비교는 제외했습니다. 검출된 차이는 사용자가 확인해야 합니다.
-
-Team/Core에 주력 추론 코드, desktop88에 경량 소스가 있습니다. 대형 가중치와 3D 자료는 릴리스 ZIP에서 받으세요. 저장소의 자동 생성 Source code만 내려받으면 주력 검사를 실행할 수 없습니다.
+[실행 방법과 버전별 학습 이력](Team/README.md) · [연구용 가중치](https://github.com/pp-riboo/pp-riboo/releases/tag/riboo-rf-v83)
 
 ## Android 및 경량 모델 개별 다운로드
 
