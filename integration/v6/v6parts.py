@@ -96,6 +96,7 @@ class Parts:
         self.c=c
         self.engine=c.boot()
     @torch.no_grad()
+    @torch.jit.optimized_execution(False)
     def inspect(self,raw,stage):
         with Image.open(io.BytesIO(raw),formats=['JPEG','PNG']) as im:
             if max(im.size)>3072 or min(im.size)<128:raise ValueError('dimensions')

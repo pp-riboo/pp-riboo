@@ -24,6 +24,7 @@ class Test(unittest.TestCase):
             # Rebind module globals exactly as for an imported bridge.
             import types
             m=types.ModuleType('mock_bridge')
+            m.__dict__["__builtins__"]=__builtins__
             m.infer=b.infer
             m.cycle=types.FunctionType(b.cycle.__code__,m.__dict__)
             def part(raw,stage,prior,budget):

@@ -8,6 +8,9 @@ def main():
         from v6parts import Parts,fuse
         from shadow6 import check
         check()
+        import hashlib
+        for name,expected in json.loads((ROOT/'models.json').read_text()).items():
+            if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=expected:raise ValueError('graph digest')
         model=Parts(ROOT/'Core',ROOT/'portable')
         if sys.argv[1:]==['check']:
             if len(model.c.catalog())!=96:raise ValueError('catalog')

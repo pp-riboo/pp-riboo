@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parent
 OLD=Path.home()/'lego-ai/service/v5/aws-r3/bridge.py'
 
 def local(raw,stage,v5,seconds):
-    p=subprocess.run([str(ROOT/'.venv/bin/python'),'-I','-B',str(ROOT/'run6.py'),stage,v5],
+    p=subprocess.run([str(ROOT/'.venv39/bin/python'),'-I','-B',str(ROOT/'run6.py'),stage,v5],
         input=raw,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=seconds,check=True,cwd=ROOT)
     return json.loads(p.stdout)
 

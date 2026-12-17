@@ -9,7 +9,14 @@ def sha(path):
     with path.open('rb') as f:
         for block in iter(lambda:f.read(1048576),b''):h.update(block)
     return h.hexdigest()
+sys.path.insert(0,str(ROOT))
+from rebuild import build
 def ensure(root,archive=None):
+    restore(root,archive)
+    build(root)
+    for name,expected in json.loads((root/'models.json').read_text()).items():
+        if sha(root/name)!=expected:raise ValueError('graph mismatch: '+name)
+def restore(root,archive=None):
     manifest=json.loads((root/'files.json').read_text())
     need=[]
     for name,digest in manifest.items():
