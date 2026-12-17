@@ -23,7 +23,7 @@ namespace Yaneodo {
             var item=basicBook.items[i];
             var card=new Rect(20+180*(i%2),130+pitch*(i/2),170,pitch-9);
             Card(card,Color.white);
-            var art=Cover("PaperBasics/"+item.id);
+            var art=Cover("PaperCovers91/"+item.id);
             if(art!=null)GUI.DrawTexture(new Rect(card.x+10,card.y+6,150,card.height-40),art,ScaleMode.ScaleToFit);
             Label(card.x,card.yMax-34,170,29,item.title,16,ink,true,TextAnchor.MiddleCenter);
             if(PlayerPrefs.GetInt("fold.base."+item.id)==1){

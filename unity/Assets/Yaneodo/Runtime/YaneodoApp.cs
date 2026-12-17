@@ -316,7 +316,7 @@ namespace Yaneodo
             if (Button("AR 종료 / Exit AR")) { ar?.Exit(); SetPage(returnFromAr); }
             GUI.enabled = true; GUILayout.EndArea();
         }
-        void DrawImage(Texture2D texture, float maxHeight, bool drawIssues, Bounds2D[] researchRegions = null)
+        void DrawImage(Texture texture, float maxHeight, bool drawIssues, Bounds2D[] researchRegions = null)
         {
             var area = GUILayoutUtility.GetRect(640, maxHeight, GUILayout.ExpandWidth(true));
             float ratio = Mathf.Min(area.width / texture.width, area.height / texture.height);

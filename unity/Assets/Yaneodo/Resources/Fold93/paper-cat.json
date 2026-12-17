@@ -1,0 +1,39 @@
+{
+ "id": "paper-cat",
+ "title": "고양이 얼굴",
+ "category": "origami",
+ "steps": [
+  {
+   "id": "paper-cat-01",
+   "index": 1,
+   "title": "삼각형 접기",
+   "instruction": "마름모로 놓고 아래 꼭짓점을 위로 올려 반 접어요.",
+   "model_key": "paper-cat-01",
+   "normal": "paper-cat-01-normal"
+  },
+  {
+   "id": "paper-cat-02",
+   "index": 2,
+   "title": "이마 낮추기",
+   "instruction": "위 꼭짓점을 밑변 가까이 내려 윗선을 평평하게 만들어요.",
+   "model_key": "paper-cat-02",
+   "normal": "paper-cat-02-normal"
+  },
+  {
+   "id": "paper-cat-03",
+   "index": 3,
+   "title": "왼쪽 귀 세우기",
+   "instruction": "왼쪽 끝을 비스듬히 올려 이마 위로 뾰족하게 나오게 해요.",
+   "model_key": "paper-cat-03",
+   "normal": "paper-cat-03-normal"
+  },
+  {
+   "id": "paper-cat-04",
+   "index": 4,
+   "title": "오른쪽 귀와 얼굴",
+   "instruction": "오른쪽 귀를 같은 높이로 올려요. 얼굴에 눈과 코를 그려요.",
+   "model_key": "paper-cat-04",
+   "normal": "paper-cat-04-normal"
+  }
+ ]
+}

@@ -27,7 +27,7 @@ namespace Yaneodo
         struct Corner {
             public Vector3 position,normal,stackAxis;
             public float rank;
-            public bool moving;
+            public bool moving,ink;
         }
         Corner[] corners;
         Vector3[] vertices,normals;
@@ -35,7 +35,7 @@ namespace Yaneodo
         float separation;
 
         public bool Load(string key){
-            var data=Resources.Load<TextAsset>("Origami39/"+key);
+            var data=Resources.Load<TextAsset>("Fold93/"+key) ?? Resources.Load<TextAsset>("Origami39/"+key);
             if(data==null)return false;
             var paper=JsonUtility.FromJson<PaperAsset39>(data.text);
             if(paper==null||paper.model_key!=key||paper.units!="metres"||paper.schema_version!=1)return false;
@@ -73,7 +73,7 @@ namespace Yaneodo
                         var p=j==0?a:j==1?b:c;
                         if(points.Count==0)bounds=new Bounds(p,Vector3.zero);else bounds.Encapsulate(p);
                         points.Add(new Corner{position=p,normal=normal,stackAxis=stack,
-                            moving=face.moving,rank=separation-f-.5f});
+                            moving=face.moving,ink=face.ink,rank=separation-f-.5f});
                         // Mask internal diagonals of this convex polygon's triangle fan.
                         edges.Add(new Vector3(j==0?1:0,i<size-2||j==1?1:0,i>1||j==2?1:0));
                         var delta=p-Pivot;
@@ -103,7 +103,7 @@ namespace Yaneodo
         }
         static Vector3 Point(float[] v,int i)=>new Vector3(v[i],v[i+1],v[i+2]);
         public void Replay(){
-            elapsed=-.45f;
+            hold95=0;elapsed=-.45f;
             Playing=true;
             SetProgress(0);
         }
@@ -113,7 +113,10 @@ namespace Yaneodo
             elapsed=Duration*Mathf.Acos(1-2*Progress)/Mathf.PI;
             Playing=true;
         }
+        float hold95;
+        public void Hold95(float time){hold95=time+.08f;elapsed=0;}
         void Update(){
+            if(hold95>0){hold95-=Mathf.Min(.06f,Time.unscaledDeltaTime);return;}
             if(!Playing)return;
             elapsed+=Mathf.Min(.08f,Time.unscaledDeltaTime)*Speed;
             if(elapsed<0)return;
@@ -122,10 +125,11 @@ namespace Yaneodo
         }
         public void SetProgress(float t){
             Progress=Mathf.Clamp01(t);
+            stock.SetFloat("_Settled",Mathf.SmoothStep(0,1,Mathf.InverseLerp(.94f,1f,Progress)));
             var rotation=Quaternion.AngleAxis(Angle*Progress,Axis);
             for(int i=0;i<corners.Length;i++){
                 var p=corners[i];
-                vertices[i]=p.moving?Pivot+rotation*(p.position-Pivot):p.position;
+                vertices[i]=p.ink && Progress<.999f?Vector3.zero:p.moving?Pivot+rotation*(p.position-Pivot):p.position;
                 normals[i]=p.moving?rotation*p.normal:p.normal;
             }
             mesh.vertices=vertices;
@@ -146,7 +150,7 @@ namespace Yaneodo
                 if(p.moving&&Progress>.5f&&Mathf.Abs(Angle)>150)
                     order+=(2*separation+1)*Mathf.Sign(view.z);
                 var uv=folds[i];
-                uv.z=order;
+                uv.z=order; if(p.ink)uv.x=-1f;
                 folds[i]=uv;
             }
             mesh.SetUVs(1,folds);

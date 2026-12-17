@@ -15,7 +15,7 @@ namespace Yaneodo
             float side=Mathf.Min(Mathf.Min(w,h),Mathf.Max(.23f*Mathf.Max(w,h),2.8f*Mathf.Max(r-l+1,t-b+1)));
             return new Rect(Mathf.Clamp(.5f*(l+r+1-side),0,w-side)/w,Mathf.Clamp(.5f*(b+t+1-side),0,h-side)/h,side/w,side/h);
         }
-        void Detail81(Rect rect,Texture2D tex,Rect src,Texture2D overlay){
+        void Detail81(Rect rect,Texture tex,Rect src,Texture2D overlay){
             Card(rect,Color.white);
             if(tex==null)return;
             float d=Mathf.Min(rect.width,rect.height);

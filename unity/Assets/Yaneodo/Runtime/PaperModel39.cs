@@ -1,6 +1,6 @@
 using System;using System.Collections.Generic;using UnityEngine;
 namespace Yaneodo {
- [Serializable] public class PaperFace39 {public float[] vertices;public bool moving;}
+ [Serializable] public class PaperFace39 {public float[] vertices;public bool moving,ink;}
  [Serializable] public class PaperAsset39 {public int schema_version;public string model_key,units;public float[] axis_from,axis_to,color;public float angle;public PaperFace39[] faces;}
  [Serializable] public class PaperStep39 {public string id,title,instruction,model_key,normal;public int index;}
  [Serializable] public class PaperGuide39 {public string id,title;public PaperStep39[] steps;}

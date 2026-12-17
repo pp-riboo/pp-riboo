@@ -6,8 +6,8 @@ using UnityEngine;
 
 namespace Yaneodo {
     [Serializable] public sealed class Basics87 {public Base87[] items;}
-    [Serializable] public sealed class Base87 {public string id,title,color;public Motion87[] steps;}
-    [Serializable] public sealed class Motion87 {public string title,tip,body,description;public int pitch,yaw;}
+    [Serializable] public sealed class Base87 {public string id,title,color,keywords;public Motion87[] steps;public int[] legacy;}
+    [Serializable] public sealed class Motion87 {public string title,tip,body,description,join;public int pitch,yaw;public float[] tones;public bool cut;}
     [RequireComponent(typeof(MeshFilter),typeof(MeshRenderer))]
     public sealed class PaperHinges87:MonoBehaviour {
         public const string Location="Fold87/";
@@ -24,6 +24,7 @@ namespace Yaneodo {
         public bool Running{get;private set;}
         public float Progress{get;private set;}
         public Bounds Envelope{get;private set;}
+        public float TurnRadius{get;private set;}
         public Vector3 End=>data[best*vertices.Length+tip];
         public Vector3 Tip=>vertices[tip];
         public float EndProgress=>best/(Frames-1f);
@@ -45,7 +46,7 @@ namespace Yaneodo {
             using(var reader=new BinaryReader(stream)){
                 if(reader.ReadInt32()!=0x41373846)throw new InvalidDataException();
                 int panels=reader.ReadInt32();
-                if(panels<1||panels>48||reader.ReadInt32()!=Frames)throw new InvalidDataException();
+                if(panels<1||panels>64||reader.ReadInt32()!=Frames)throw new InvalidDataException();
                 for(int j=0;j<panels;j++){
                     int count=reader.ReadInt32();
                     if(count<3||count>8)throw new InvalidDataException();
@@ -61,7 +62,7 @@ namespace Yaneodo {
                         int v=i==0?0:i==1?k:k+1;
                         // Triangulation is only for drawing. Hide interior fan diagonals.
                         edge.Add(new Vector3(i==0?1:0,k<count-2||i==1?1:0,k>1||i==2?1:0));
-                        labels.Add(new Vector3(delta>.000001f?1:0,j-panels*.5f,0));
+                        labels.Add(new Vector3(delta>.000001f?1:0,j-panels*.5f,step.tones!=null&&j<step.tones.Length?step.tones[j]:0));
                         sequence.Add(points[v]);
                     }
                 }
@@ -81,6 +82,13 @@ namespace Yaneodo {
                 }
             }
             if(max<=0)throw new InvalidDataException();
+            // Include the full swept volume of authored folds at any orbit angle.
+            TurnRadius=0;
+            {
+                var center=Envelope.center;
+                foreach(var v in data)TurnRadius=Mathf.Max(TurnRadius,(v-center).sqrMagnitude);
+                TurnRadius=Mathf.Sqrt(TurnRadius);
+            }
             if(model==null){
                 model=new Mesh{name="Square fold tutorial"};model.MarkDynamic();
                 GetComponent<MeshFilter>().sharedMesh=model;
@@ -92,7 +100,7 @@ namespace Yaneodo {
             model.SetUVs(0,edge);model.SetUVs(1,labels);model.triangles=indices;
             Restart();
         }
-        public void Restart(){elapsed=-.32f;UpdatePose(0);Running=true;}
+        public void Restart(){hold95=0;elapsed=-.32f;UpdatePose(0);Running=true;}
         public void Scrub(float value){
             UpdatePose(value);Running=false;
             elapsed=Length*Mathf.Acos(1-2*Progress)/Mathf.PI;
@@ -102,7 +110,10 @@ namespace Yaneodo {
             else if(Progress>.998f)Restart();
             else Running=true;
         }
+        float hold95;
+        public void Hold95(float time){hold95=time+.08f;elapsed=0;}
         void Update(){
+            if(hold95>0){hold95-=Mathf.Min(.06f,Time.unscaledDeltaTime);return;}
             if(!Running||data==null)return;
             elapsed+=Mathf.Min(.08f,Time.unscaledDeltaTime)*Speed;
             if(elapsed<0)return;
@@ -146,10 +157,8 @@ namespace Yaneodo {
             Lesson87.Load(step,tone);Lesson87.Speed=rate;FitLesson87();
         }
         public void FitLesson87(){
-            yaw=Lesson87.Rotation;pitch=Lesson87.Elevation;
-            float s=Mathf.Tan(viewCamera.fieldOfView*Mathf.Deg2Rad*.5f);
-            var ext=Lesson87.Envelope.extents;
-            distance=Mathf.Max(.08f,ext.magnitude+.022f,Mathf.Max(ext.x,ext.y)*1.27f/s+ext.z*.76f);
+            ResetLens();yaw=Lesson87.Rotation;pitch=Lesson87.Elevation;
+            distance=FitSphere(Lesson87.TurnRadius);
             MoveCamera();
         }
         public void HideLesson87(){if(Lesson87!=null)Lesson87.gameObject.SetActive(false);}

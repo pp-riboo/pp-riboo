@@ -1,0 +1,39 @@
+{
+ "id": "paper-cup",
+ "title": "종이컵",
+ "category": "origami",
+ "steps": [
+  {
+   "id": "paper-cup-01",
+   "index": 1,
+   "title": "삼각형 접기",
+   "instruction": "마름모로 놓고 아래 꼭짓점을 위로 올려 반 접어요.",
+   "model_key": "paper-cup-01",
+   "normal": "paper-cup-01-normal"
+  },
+  {
+   "id": "paper-cup-02",
+   "index": 2,
+   "title": "왼쪽을 오른쪽으로",
+   "instruction": "왼쪽 끝을 오른쪽 빗변에 대고 접어요. 접은 부분의 위쪽 선은 수평으로 맞춰요.",
+   "model_key": "paper-cup-02",
+   "normal": "paper-cup-02-normal"
+  },
+  {
+   "id": "paper-cup-03",
+   "index": 3,
+   "title": "오른쪽을 왼쪽으로",
+   "instruction": "오른쪽 끝을 왼쪽 빗변으로 보내요. 두 겹의 윗선을 포개세요.",
+   "model_key": "paper-cup-03",
+   "normal": "paper-cup-03-normal"
+  },
+  {
+   "id": "paper-cup-04",
+   "index": 4,
+   "title": "컵 덮개 내리기",
+   "instruction": "남은 삼각형을 내려 컵 모양을 만들어요. 실제 종이는 앞뒤로 한 장씩 나눠 접어요.",
+   "model_key": "paper-cup-04",
+   "normal": "paper-cup-04-normal"
+  }
+ ]
+}

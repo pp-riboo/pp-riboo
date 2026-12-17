@@ -14,6 +14,7 @@ namespace Yaneodo {
   string previousQuery,previousFilter;
   SearchResults39 previousSearch;
   int otherHits;
+  string paperCount91;
   void LoadCatalog39(){
    if(catalog39!=null)return;
    listView=PlayerPrefs.GetInt("workshop.list")==1;
@@ -23,6 +24,14 @@ namespace Yaneodo {
     entries.AddRange(JsonUtility.FromJson<Catalog39>(data.text).items);
     Resources.UnloadAsset(data);
    }
+   LoadBasics87();
+   int at=0;
+   foreach(var work in scripts87.items){
+    if(!work.id.StartsWith("fold-"))continue;
+    entries.Insert(at++,new CatalogEntry39{id=work.id,title=work.title,category="origami",
+     destination="fold91",keywords=work.keywords,product_number="",count=work.steps.Length,
+     subtitle="정사각형 종이 · "+work.steps.Length+"단계"});
+   }
    foreach(var item in entries){
     if(item.destination=="truck"){item.count=arrivalIndex.steps.Length;item.keywords+=" 플랫베드 트럭과 헬리콥터 flatbed truck with helicopter 헬기";}
     if(item.destination=="car"){item.count=21;item.keywords+=" 사막 레이서 데저트 레이서";}
@@ -31,6 +40,7 @@ namespace Yaneodo {
      item.count=JsonUtility.FromJson<PaperGuide39>(Resources.Load<TextAsset>("Origami39/"+item.id).text).steps.Length;
     item.searchKey=SearchKey(item.product_number+" "+item.title+" "+item.keywords+(item.category=="lego"?" 레고 LEGO":" 종이접기"));
    }
+   paperCount91=entries.FindAll(e=>e.category=="origami").Count+"종";
    catalog39=new Catalog39{items=entries.ToArray()};
    var lastId=PlayerPrefs.GetString("guide39.last","");
    var last=entries.Find(item=>item.id==lastId);
@@ -72,7 +82,7 @@ namespace Yaneodo {
    return filteredEntries;
   }
   Texture2D Artwork(CatalogEntry39 entry){
-   if(entry.destination=="paper")return icons.Get(entry.id);
+   if(entry.category=="origami")return Cover("PaperCovers91/"+entry.id);
    return Cover(entry.destination=="kit"||entry.destination=="basic"?entry.cover:"Model-"+entry.destination);
   }
   int SavedIndex(CatalogEntry39 item){
@@ -80,7 +90,7 @@ namespace Yaneodo {
     var saved=PlayerPrefs.GetString(BookPosition,"");
     return Array.FindIndex(arrivalIndex.steps,x=>x.id==saved);
    }
-   if(item.destination=="paper")return PlayerPrefs.GetInt("paper.manual."+item.id,-1);
+   if(item.category=="origami")return PlayerPrefs.GetInt("paper.manual."+item.id,-1);
    if(item.destination=="kit")return PlayerPrefs.GetInt("kit.step."+item.id,-1);
    return PlayerPrefs.GetString("guide.mode."+item.id)=="manual"?PlayerPrefs.GetInt("manual.step."+item.id,-1):-1;
   }
@@ -125,7 +135,7 @@ namespace Yaneodo {
    string tab=lego?"레고":"종이접기",other=lego?"종이접기":"레고";
    string alternate=lego?"origami":"lego";
    Label(20,9,166,45,tab,26,ink,true,TextAnchor.MiddleLeft);
-   Label(lego?82:136,12,64,42,"20종",15,muted,true,TextAnchor.MiddleLeft);
+   Label(lego?82:136,12,64,42,lego?"20종":paperCount91,15,muted,true,TextAnchor.MiddleLeft);
    var display=new Rect(209,10,91,43);
    Icon(listView?"grid":"list",new Rect(221,23,17,17),teal);
    Label(246,10,53,43,listView?"격자":"목록",15,teal,true,TextAnchor.MiddleLeft);
@@ -230,6 +240,10 @@ namespace Yaneodo {
 
   void Choose39(CatalogEntry39 entry,bool resume=false){
    GUI.FocusControl(null);
+   if(entry.destination=="fold91"){
+    basicLesson=new BaseLesson{id=entry.id,title=entry.title};
+    OpenBasics87();return;
+   }
    if(entry.destination=="basic"){
     basicLesson=Array.Find(basicBook.items,x=>x.id==entry.id);OpenBasics87();return;
    }
@@ -247,7 +261,7 @@ namespace Yaneodo {
    StartStepCheck(step.id,paper39.title+" "+(paperStep39+1)+"단계",step.instruction,Cover("Origami39/"+step.normal));
   }
   CatalogEntry39 paperEntry;
-  void OpenPaper39(string id){paperEntry=Array.Find(catalog39.items,x=>x.id==id);foldFocus=foldPicker=false;paper39=JsonUtility.FromJson<PaperGuide39>(Resources.Load<TextAsset>("Origami39/"+id).text);paperStep39=Mathf.Clamp(PlayerPrefs.GetInt("paper.manual."+id,0),0,paper39.steps.Length-1);paperFinished39=false;SetPaperStep39(paperStep39);paperFinished39=paperStep39==paper39.steps.Length-1&&PlayerPrefs.GetInt("paper.manual.complete."+id,0)==1;if(paperFinished39){viewer.Paper.Pause();viewer.Paper.SetProgress(1);}}
+  void OpenPaper39(string id){paperEntry=Array.Find(catalog39.items,x=>x.id==id);foldFocus=foldPicker=false;paper39=JsonUtility.FromJson<PaperGuide39>((Resources.Load<TextAsset>("Fold93/"+id) ?? Resources.Load<TextAsset>("Origami39/"+id)).text);paperStep39=Mathf.Clamp(PlayerPrefs.GetInt("paper.manual."+id,0),0,paper39.steps.Length-1);paperFinished39=false;SetPaperStep39(paperStep39);paperFinished39=paperStep39==paper39.steps.Length-1&&PlayerPrefs.GetInt("paper.manual.complete."+id,0)==1;if(paperFinished39){foldFocus=true;viewer.Paper.Pause();viewer.Paper.SetProgress(1);}}
   void SetPaperStep39(int index){paperStep39=Mathf.Clamp(index,0,paper39.steps.Length-1);hint39=null;paperFinished39=false;viewer.OpenPaper(paper39.steps[paperStep39].model_key);viewer.Paper.Speed=guideSpeed;Go(Page.PaperGuide);RememberProject(paper39.id,"origami");if(PlayerPrefs.GetInt("paper.manual.complete."+paper39.id)==0)PlayerPrefs.SetInt("paper.manual."+paper39.id,paperStep39);PlayerPrefs.Save();Debug.Log("GUIDE39_PAPER_STEP "+paper39.steps[paperStep39].id);}
   bool foldPicker,foldFocus;
   void FoldList(){
@@ -272,7 +286,7 @@ namespace Yaneodo {
    var step=paper39.steps[paperStep39];
    var paper=viewer.Paper;
    if(BackIcon(new Rect(10,11,45,45))){
-    if(foldFocus)foldFocus=false;else Go(Page.Home);
+    if(foldFocus&&!paperFinished39)foldFocus=false;else Go(Page.Home);
     return;
    }
    Label(62,11,143,45,paper39.title,18,ink,true,TextAnchor.MiddleLeft);
@@ -285,26 +299,27 @@ namespace Yaneodo {
     float pitch=355f/count;
     Card(new Rect(20+i*pitch,68,pitch-5,5),i<=paperStep39?teal:new Color(.83f,.87f,.94f));
    }
-   if(Btn(new Rect(20,87,133,44),"단계 선택  "+(paperStep39+1)+"/"+count,pale,teal)){foldPicker=true;return;}
-   Label(164,83,206,50,paperFinished39?"작품을 완성했어요":step.title,step.title.Length>10?16:18,ink,true,TextAnchor.MiddleLeft);
+   if(Btn(new Rect(20,87,133,44),"단계 선택  "+(paperStep39+1)+"/"+count,pale,teal)){CancelFold95();foldPicker=true;return;}
+   Label(164,83,206,50,paperFinished39&&paper.Progress>.999f?"작품을 완성했어요":step.title,step.title.Length>10?16:18,ink,true,TextAnchor.MiddleLeft);
    float top=foldFocus?141:212;
    if(!foldFocus)Instruction(new Rect(22,136,346,67),paperFinished39?"완성한 작품을 돌려 보세요.":step.instruction);
    float bar=height-165;
    var area=new Rect(20,top,350,bar-top-22);
    ModelPanel(area);
    ViewerGestures39(area);
-   if(paper.Progress<.83f)DirectionCue(area,viewer.ProjectTip(paper.Progress),viewer.ProjectTip(1),false,true);
+   if(!viewer.Changing95&&!settling95&&paper.Progress<.83f)DirectionCue(area,viewer.ProjectTip(paper.Progress),viewer.ProjectTip(1),false,true);
+   if(settling95){Label(20,bar+22,350,45,"이 단계를 마무리해요",16,teal,true,TextAnchor.MiddleCenter);return;}
    float position=PlaybackBar(bar,paper.Progress);
    if(Mathf.Abs(position-paper.Progress)>.001f){paper.Pause();paper.SetProgress(position);}
    float y=bar+21;
    if(Btn(new Rect(20,y,112,45),paper.Playing?"일시 정지":paper.Progress>=.999f?"다시 접기":"계속 재생",pale,teal)){
     if(paper.Playing)paper.Pause();else paper.Resume();
    }
-   if(Btn(new Rect(141,y,110,45),"기본 각도",Color.white,ink))viewer.ResetView();
+   if(Btn(new Rect(141,y,110,45),"기본 각도",Color.white,ink)){viewer.EndJoin95();viewer.ResetView();}
    if(Btn(new Rect(260,y,110,45),foldFocus?"설명 보기":"크게 보기",Color.white,ink)){foldFocus=!foldFocus;return;}
    if(paperFinished39){
     if(Btn(new Rect(20,height-81,165,56),"처음부터 다시",Color.white,ink)){
-     PlayerPrefs.SetInt("paper.manual.complete."+paper39.id,0);SetPaperStep39(0);
+     foldFocus=false;PlayerPrefs.SetInt("paper.manual.complete."+paper39.id,0);SetPaperStep39(0);
     }
     if(Btn(new Rect(195,height-81,175,56),"작품 목록"))Go(Page.Home);
     return;
@@ -312,8 +327,8 @@ namespace Yaneodo {
    if(Btn(new Rect(20,height-81,113,56),"이전",Color.white,ink,paperStep39>0)){SetPaperStep39(paperStep39-1);return;}
    bool last=paperStep39==count-1;
    if(Btn(new Rect(143,height-81,227,56),last?"다 접었어요":"다음 단계")){
-    if(last){paper.Pause();paper.SetProgress(1);paperFinished39=true;PlayerPrefs.SetInt("paper.manual.complete."+paper39.id,1);PlayerPrefs.Save();}
-    else SetPaperStep39(paperStep39+1);
+    if(last){paper.Pause();paper.SetProgress(1);paperFinished39=true;foldFocus=true;viewer.ResetView();resumeLabel=null;PlayerPrefs.SetInt("paper.manual.complete."+paper39.id,1);PlayerPrefs.Save();}
+    else Continue95(false);
    }
   }
   bool localLoosePhoto;

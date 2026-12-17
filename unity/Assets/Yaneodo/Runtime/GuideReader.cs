@@ -5,9 +5,47 @@ namespace Yaneodo {
             Icon("back",new Rect(rect.center.x-10,rect.center.y-10,20,20),ink);
             return PressArea(rect);
         }
+
+        bool settling95;
+        int version95;
+        void CancelFold95(){version95++;settling95=false;viewer.EndJoin95();}
+        void Continue95(bool book){
+            if(settling95)return;
+            StartCoroutine(Finish95(book,version95));
+        }
+        System.Collections.IEnumerator Finish95(bool book,int token){
+            settling95=true;
+            viewer.EndJoin95();
+            float start=book?viewer.Lesson87.Progress:viewer.Paper.Progress;
+            if(book)viewer.Lesson87.Scrub(start);else viewer.Paper.Pause();
+            float span=Mathf.Clamp((1-start)*.82f,.14f,.82f);
+            if(start<.9999f){
+                for(float t=0;t<span;){
+                    if(token!=version95)yield break;
+                    t+=Mathf.Min(.06f,Time.unscaledDeltaTime);
+                    float u=Mathf.SmoothStep(start,1,t/span);
+                    if(book)viewer.Lesson87.Scrub(u);else viewer.Paper.SetProgress(u);
+                    yield return null;
+                }
+            }
+            if(token!=version95)yield break;
+            settling95=false;
+            if(book){
+                var now=lesson87.steps[basicStep];
+                var next=lesson87.steps[basicStep+1];
+                viewer.Remember95(now.cut||next.cut||!string.IsNullOrEmpty(next.join));
+                float speed=viewer.Lesson87.Speed;
+                PlayBasic87(basicStep+1);viewer.Lesson87.Speed=speed;
+            }else{
+                viewer.Remember95(false);
+                SetPaperStep39(paperStep39+1);
+            }
+            viewer.BeginJoin95();
+        }
         void ModelPanel(Rect rect){
             Card(rect,page==Page.PaperGuide?Color.white:new Color(.91f,.94f,.96f));
             GUI.DrawTexture(rect,viewer.Texture,ScaleMode.ScaleToFit);
+            viewer.DrawJoin95(rect);
         }
 
         string lastInstruction,formattedInstruction;

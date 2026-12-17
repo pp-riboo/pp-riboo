@@ -1,0 +1,31 @@
+{
+ "id": "paper-boat",
+ "title": "돛단배",
+ "category": "origami",
+ "steps": [
+  {
+   "id": "paper-boat-01",
+   "index": 1,
+   "title": "돛 접기",
+   "instruction": "왼쪽 꼭짓점을 오른쪽에 포개 세로로 반 접어요.",
+   "model_key": "paper-boat-01",
+   "normal": "paper-boat-01-normal"
+  },
+  {
+   "id": "paper-boat-02",
+   "index": 2,
+   "title": "선체 올리기",
+   "instruction": "아래 꼭짓점을 왼쪽 위로 비스듬히 올려 돛 아래에 선체를 만들어요.",
+   "model_key": "paper-boat-02",
+   "normal": "paper-boat-02-normal"
+  },
+  {
+   "id": "paper-boat-03",
+   "index": 3,
+   "title": "뱃머리 정리",
+   "instruction": "오른쪽 끝을 조금 안으로 접어 정리해요.",
+   "model_key": "paper-boat-03",
+   "normal": "paper-boat-03-normal"
+  }
+ ]
+}

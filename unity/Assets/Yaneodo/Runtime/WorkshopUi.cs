@@ -91,7 +91,7 @@ namespace Yaneodo
             var product=activeProduct;
             int saved=SavedIndex(product);
             bool complete=Finished(product),resume=saved>=0||HasSession(product);
-            float y=height-(Supports86?390:341);
+            float y=height-341;
             Card(new Rect(20,73,350,y-92),Color.white);
             GUI.DrawTexture(new Rect(40,88,310,y-122),Artwork(product),ScaleMode.ScaleToFit);
             LikeButton(product,new Rect(319,77,46,46));
@@ -105,14 +105,9 @@ namespace Yaneodo
                 return;
             }
             if(Btn(new Rect(20,y+154,170,51),"단계 찾기",Color.white,ink)){OpenKitGrid(false);return;}
-            if(Btn(new Rect(200,y+154,170,51),"단계별 사진 검사",pale,teal)){OpenKitGrid(true);return;}
+            if(Btn(new Rect(200,y+154,170,51),"단계별 사진 검사",pale,teal)){if(Supports86)Choose94(-1);else OpenKitGrid(true);return;}
             if(Btn(new Rect(20,y+215,170,51),"조립 영상",Color.white,ink)){Run(OpenFilm());return;}
             if(Btn(new Rect(200,y+215,170,51),"자료와 도구",Color.white,ink)){Go(Page.ResourcesMenu);return;}
-            if(Supports86){
-                if(Btn(new Rect(20,y+277,170,49),"사진으로 단계 찾기",Color.white,teal)){Finder86();return;}
-                if(Btn(new Rect(200,y+277,170,49),"사진 검사 연습",pale,teal)){Practice86();return;}
-                y+=55;
-            }
             if(!complete&&(saved>0||saved<0&&resume||IsTruck&&PlayerPrefs.GetInt(BookPosition+".page")>0)){
                 if(Btn(new Rect(20,y+273,350,47),"1단계부터 보기  ·  저장 위치 유지",bg,teal))FirstPage();
             }else Label(20,y+274,350,43,complete?"다시 볼 때도 완성 기록을 유지해요.":"단계마다 설명서와 3D 안내를 볼 수 있어요.",14,muted,false,TextAnchor.MiddleCenter);
@@ -152,6 +147,7 @@ namespace Yaneodo
 
         string ProductStepKey(int index)=>IsTruck?arrivalIndex.steps[index].id:IsKit?activeProduct.stages[index].id:pack.steps[index].id;
         void CheckProduct(int index){
+            if(IsTruck){Choose94(index);return;}
             if(Supports86&&Has86(ProductStepKey(index))){Start86(ProductStepKey(index));return;}
             if(IsTruck){OpenBookStep(index);Start81(BookStep);return;}
             BeginParts(ProductStepKey(index),activeProduct.product_number+" · "+StageLabel(index));
@@ -268,8 +264,11 @@ namespace Yaneodo
         }
 
         Page filmOrigin;
+        bool filmFailed93;
         IEnumerator OpenFilm(int index=0){
-            filmOrigin=page;
+            if(activeProduct==null||activeProduct.count<1){notice="목록에서 작품을 선택해 주세요.";yield break;}
+            filmOrigin=page;filmFailed93=false;
+            index=Mathf.Clamp(index,0,activeProduct.count-1);
             Go(Page.AssemblyFilm);
             VideoSize(512,512);
             string name=activeProduct.product_number+".mp4";
@@ -277,20 +276,21 @@ namespace Yaneodo
             if(!path.Contains("://"))path="file://"+path;
             using(var request=UnityWebRequest.Get(path)){
                 yield return request.SendWebRequest();
-                if(request.result!=UnityWebRequest.Result.Success){notice="영상을 열지 못했어요.";yield break;}
+                if(request.result!=UnityWebRequest.Result.Success){filmFailed93=true;notice="영상을 열지 못했어요.";yield break;}
                 string cache=Path.Combine(Application.temporaryCachePath,"workshop-"+name);
                 File.WriteAllBytes(cache,request.downloadHandler.data);
                 player.url=cache;
             }
             player.Prepare();
             float end=Time.realtimeSinceStartup+15;
-            while(!player.isPrepared&&Time.realtimeSinceStartup<end)yield return null;
+            while(!filmFailed93&&!player.isPrepared&&Time.realtimeSinceStartup<end)yield return null;
+            if(filmFailed93)yield break;
             if(player.isPrepared){
-                if(index>0)player.time=2d*index;
+                if(index>0&&player.canSetTime)player.time=player.length*index/activeProduct.count;
                 if(player.canSetPlaybackSpeed)player.playbackSpeed=guideSpeed;
                 player.Play();Debug.Log("ASSEMBLY_FILM "+name+" "+index);
             }
-            else notice="영상을 준비하지 못했어요. 3D 조립 보기를 이용해 주세요.";
+            else {filmFailed93=true;notice="영상을 준비하지 못했어요. 3D 조립 보기를 이용해 주세요.";}
         }
 
         float PlaybackBar(float center,float progress,float left=20){
@@ -314,7 +314,14 @@ namespace Yaneodo
         void FilmPage(){
             Header("조립 영상",filmOrigin,false);
             if(page!=Page.AssemblyFilm)return;
-            int index=Mathf.Clamp((int)(player.time/2),0,activeProduct.count-1);
+            if(filmFailed93){
+                Label(20,122,350,75,"영상을 불러오지 못했어요.\n설명서에서 3D 조립을 볼 수 있어요.",17,ink,true);
+                Primary("이전 화면",()=>Go(filmOrigin));return;
+            }
+            if(!player.isPrepared||player.length<=0||player.frame<0){
+                Label(20,120,350,56,"조립 영상을 준비하고 있어요",17,ink,true);return;
+            }
+            int index=Mathf.Clamp((int)(player.time*activeProduct.count/player.length),0,activeProduct.count-1);
             Label(20,78,350,36,activeProduct.title,22,ink,true);
             Label(20,120,350,32,"3D 조립 영상   ·   "+StageLabel(index),15,teal,true);
             Picture(new Rect(20,157,350,height-365),videoTexture);
@@ -322,7 +329,7 @@ namespace Yaneodo
             float t=(float)player.time;
             float length=(float)player.length;
             float pos=PlaybackBar(height-179,t/Mathf.Max(1,length))*length;
-            if(Mathf.Abs(t-pos)>.01f)player.time=pos;
+            if(player.canSetTime&&Mathf.Abs(t-pos)>.01f)player.time=Mathf.Min(pos,Mathf.Max(0,length-.09f));
             if(Btn(new Rect(20,height-151,170,49),"처음부터",Color.white,ink)){player.time=0;player.Play();}
             if(Btn(new Rect(200,height-151,170,49),player.isPlaying?"일시 정지":"계속 재생",pale,teal)){
                 if(player.isPlaying)player.Pause();else player.Play();

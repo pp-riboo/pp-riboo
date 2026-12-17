@@ -171,9 +171,8 @@ namespace Yaneodo
                 "그림 "+step.manual_step+"번  ·  "+(bookSheet+1)+" / "+step.pdf_pages.Length+"쪽  ·  그림을 누르면 확대할 수 있어요.":
                 "그림을 눌러 확대하고 다음 단계로 넘겨 보세요.";
             Label(20,height-226,350,76,hint,16,ink,false,TextAnchor.MiddleLeft);
-            if(Btn(new Rect(20,height-145,107,49),"3D 보기",Color.white,ink)){BeginParts(step.id,ManualStepTitle(step),true);return;}
-            if(Btn(new Rect(135,height-145,110,49),"사진 검사",teal,Color.white)){Start86(step.id);return;}
-            if(Btn(new Rect(253,height-145,117,49),"USB 검사",pale,teal)){Start81(step);return;}
+            if(Btn(new Rect(20,height-145,170,49),"3D 조립 보기",Color.white,ink)){BeginParts(step.id,ManualStepTitle(step),true);return;}
+            if(Btn(new Rect(200,height-145,170,49),"부품 사진 검사",pale,teal)){Choose94(bookIndex);return;}
             if(Btn(new Rect(20,height-80,108,56),"이전",Color.white,ink,bookIndex>0||bookSheet>0)){
                 if(bookSheet>0)OpenBookStep(bookIndex,bookSheet-1);
                 else OpenBookStep(bookIndex-1,arrivalIndex.steps[bookIndex-1].pdf_pages.Length-1);

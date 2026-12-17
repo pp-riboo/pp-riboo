@@ -77,7 +77,7 @@ namespace Yaneodo {
             if(Btn(new Rect(20,height-146,350,51),"정상 사진 검사",pale,teal)){Run(PracticePhoto86(0));return;}
             Primary("부품을 뺀 사진 검사",()=>Run(PracticePhoto86(1)));
         }
-        void ViewSquare86(Rect area,Texture2D image,bool crop){
+        void ViewSquare86(Rect area,Texture image,bool crop){
             if(!crop||image==null){Picture(area,image);return;}
             int w=image.width,h=image.height;
             int side=Math.Min(w,h);

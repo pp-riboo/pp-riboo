@@ -22,6 +22,7 @@ Shader "Yaneodo/Sheet87" {
     float3 n:TEXCOORD0;
     float3 edge:TEXCOORD1;
     float lift:TEXCOORD2;
+    float tint:TEXCOORD3;
    };
    Output vert(Input v){
     Output o;
@@ -29,7 +30,8 @@ Shader "Yaneodo/Sheet87" {
     o.n=mul((float3x3)UNITY_MATRIX_V,UnityObjectToWorldNormal(v.normal));
     o.edge=v.edge;
     o.lift=v.layer.x;
-    float bias=v.layer.y*_Facing*0.0000012*o.pos.w;
+    o.tint=v.layer.z;
+    float bias=v.layer.y*_Facing*0.000003*o.pos.w;
     #if defined(UNITY_REVERSED_Z)
     o.pos.z+=bias;
     #else
@@ -45,9 +47,13 @@ Shader "Yaneodo/Sheet87" {
     float shade=.76+.24*abs(dot(n,normalize(float3(-.3,.5,1))));
     float3 back=lerp(_Color.rgb,float3(.985,.99,1),.86);
     float3 tone=(facing>0?back:_Color.rgb);
+    if(i.tint>0)tone=_Color.rgb*i.tint;
+    if(i.tint<0)tone=lerp(_Color.rgb,float3(1,1,1),.68);
+    if(i.tint< -1.5)tone=float3(.07,.09,.17);
+    if(i.tint< -2.5)return fixed4(.98,.095,.035,1);
     float3 border=lerp(float3(.10,.18,.30),float3(.045,.22,.50),i.lift);
     float highlight=.045*(1-smoothstep(1.,12.,boundary));
-    return fixed4(lerp(tone*shade+highlight,border,strokeWidth*.87),1);
+    return fixed4(lerp(tone*shade+highlight,border,strokeWidth*(i.tint==0?.87:.52)),1);
    }
    ENDCG
   }
