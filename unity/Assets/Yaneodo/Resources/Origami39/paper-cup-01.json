@@ -1,1 +1,0 @@
-{"schema_version":1,"model_key":"paper-cup-01","axis_from":[-0.174,0.0,0.0],"axis_to":[0.174,0.0,0.0],"angle":180,"color":[0.11372549019607843,0.596078431372549,0.6509803921568628],"units":"metres","authored":true,"faces":[{"vertices":[-0.087,0.0,0.0,0.0,-0.087,0.0,0.087,0.0,0.0],"moving":true},{"vertices":[-0.087,0.0,0.0,0.087,0.0,0.0,0.0,0.087,0.0],"moving":false}]}

@@ -14,3 +14,9 @@
 *.pdf binary
 *.cmd text eol=crlf
 *.csv text eol=crlf
+
+*.part binary
+*.npz binary
+*.pptx binary
+kang-ai/** -text
+*.sh text eol=lf

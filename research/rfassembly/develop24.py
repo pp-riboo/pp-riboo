@@ -1,0 +1,57 @@
+"""Sparse development component sheet. No model output was used to place or identify a label."""
+from more24 import *
+def dev24(n):
+    assert role(n)=='dev'
+    g=Labels24(n)
+    b,r,s=g.add,g.circle,g.slope
+    if n=='0023':
+        g.board(4,10)
+        b(0,0,1,1,6)
+        s(0,3,7,2,2,2,3039)
+        s(0,0,4,2,2,1,3039);s(0,2,4,2,2,1,3039)
+        b(0,5,4,2,1,part=2877)
+        r(1,6,4)
+        b(0,8,1,2,2)
+        b(0,8,4,2,2,h=1,part=87580)
+        b(3,2,1,1,3);b(3,1,1,1,1,weak=True)
+        b(3,0,1,1,1);b(2,0,1,1,1)
+        r(2,4,1);r(2,5,1);r(2,6,1);r(3,6,1)
+        r(2,3,1,weak=True);b(3,5,1,1,1)
+        b(2,7,1,1,1);b(3,7,1,1,1,weak=True)
+    elif n=='0153':
+        g.board(12,4)
+        b(2,2,1,1,1,3)
+        s(10,2,1,1,2,1,'4460b',9)
+        b(0,0,6,2,2,h=1,part=4150,form='round',weak=True)
+        b(2,1,6,10,1,h=1,part=4477)
+        b(2,0,6,3,1,h=1);r(5,0,6,weak=True)
+        b(6,0,6,2,1,h=1);b(8,0,6,4,1,h=1)
+        b(0,1,1,2,1,weak=True)
+        b(2,1,1,6,1);b(8,1,1,2,1)
+    elif n=='0293':
+        g.board(8,6)
+        s(6,1,1,2,2,7,3660)
+        b(6,1,22,2,2,h=1,part='3068b')
+        b(6,5,22,2,1,3)
+        b(6,5,1,2,1,7,weak=True)
+        s(3,4,13,3,2,1,3298)
+        s(3,0,13,2,2,1,3039)
+        b(4,0,4,2,1,h=9,part=22886,weak=True)
+        b(0,0,1,2,2)
+        s(0,0,4,2,2,1,3660,weak=True)
+        b(0,3,4,2,2,1,weak=True)
+        r(2,5,1);r(1,5,1)
+    elif n=='0822':
+        b(0,6,0,6,6,h=1)
+        b(0,10,1,2,2,6,part=2357,form='corner')
+        b(1,2,7,4,2,4)
+        b(1,0,4,4,2)
+        b(0,5,1,1,3);b(5,5,1,1,3)
+        for z in range(3):r(0,z,4)
+        b(0,3,4,1,1,weak=True)
+        b(5,2,4,1,2)
+        r(5,1,4);b(5,0,4,1,1,weak=True)
+    else:raise KeyError('not a singleton')
+    return g.validate()
+def annotated24(n):
+    return train24(n)if role(n)=='train'else dev24(n)
