@@ -1,0 +1,17 @@
+#cloud-config
+ssh_pwauth: false
+disable_root: true
+write_files:
+  - path: /etc/ssh/sshd_config.d/00-riboo.conf
+    owner: root:root
+    permissions: '0644'
+    content: |
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      AuthenticationMethods publickey
+      MaxAuthTries 3
+      LoginGraceTime 30
+runcmd:
+  - [sh, -c, 'systemctl start ssh.service && /usr/sbin/sshd -t && systemctl reload ssh.service']

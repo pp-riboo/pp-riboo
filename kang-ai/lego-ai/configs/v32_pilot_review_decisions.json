@@ -1,0 +1,61 @@
+{
+  "targets_sha256": "5e9835b41b10bf2822fb5cfcb6c0d9f5585a9dc2580c85589caabc271b37cd3e",
+  "report_sha256": "67589fbbf8be96f4052ed0195060b7b3e6fc618319eba702de49a783dccc2ac5",
+  "review_sha256": "55e58a1fa56c4ac7a3c138bef44e32932081265b5f1c441bb883cd788d6a5469",
+  "decisions": [
+    {
+      "stage_id": "31048/lakeside_lodge/step_018",
+      "candidate_id": "az000_el35",
+      "decision": "APPROVE",
+      "reason": "Visual review sheet: framing usable and geometric target coverage complete; pilot only."
+    },
+    {
+      "stage_id": "31048/lakeside_lodge/step_035",
+      "candidate_id": "az000_el55",
+      "decision": "APPROVE",
+      "reason": "Visual review sheet: framing usable and geometric target coverage complete; pilot only."
+    },
+    {
+      "stage_id": "31048/lakeside_lodge/step_070",
+      "candidate_id": "az270_el15",
+      "decision": "APPROVE",
+      "reason": "Visual review sheet: framing usable and geometric target coverage complete; pilot only."
+    },
+    {
+      "stage_id": "31066/rover/step_005",
+      "candidate_id": "az270_el75",
+      "decision": "APPROVE",
+      "reason": "Visual review sheet: framing usable and geometric target coverage complete; pilot only."
+    },
+    {
+      "stage_id": "31066/rover/step_010",
+      "candidate_id": "az225_el15",
+      "decision": "APPROVE",
+      "reason": "Visual review sheet: framing usable and geometric target coverage complete; pilot only."
+    },
+    {
+      "stage_id": "31066/rover/step_020",
+      "candidate_id": "az135_el15",
+      "decision": "APPROVE",
+      "reason": "Visual review sheet: framing usable and geometric target coverage complete; pilot only."
+    },
+    {
+      "stage_id": "31157/peacock/step_011",
+      "candidate_id": "az240_el35",
+      "decision": "APPROVE",
+      "reason": "Visual review sheet: framing usable and geometric target coverage complete; pilot only."
+    },
+    {
+      "stage_id": "31157/peacock/step_021",
+      "candidate_id": "az000_el15",
+      "decision": "APPROVE",
+      "reason": "Visual review sheet: framing usable and geometric target coverage complete; pilot only."
+    },
+    {
+      "stage_id": "31157/peacock/step_042",
+      "candidate_id": "az045_el15",
+      "decision": "DEFER",
+      "reason": "Peacock 42: root/108/001 below 100 px threshold (36 estimated px); revisit close-up or alternate view."
+    }
+  ]
+}

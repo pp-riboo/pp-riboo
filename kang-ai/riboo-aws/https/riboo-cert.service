@@ -1,0 +1,10 @@
+[Unit]
+Description=Riboo IP certificate renewal
+After=network-online.target nginx.service
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/local/bin/lego run --tls --tls.address 127.0.0.1:8445 --account-id riboo --path /etc/riboo-acme -d 192.0.2.10 --profile shortlived
+ExecStartPost=/usr/sbin/nginx -t
+ExecStartPost=/usr/bin/systemctl reload nginx
+TimeoutStartSec=10min

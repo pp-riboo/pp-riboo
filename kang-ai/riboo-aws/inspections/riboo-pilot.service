@@ -1,0 +1,25 @@
+[Unit]
+Description=Riboo guide pilot
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+User=riboo-pilot
+Group=riboo-pilot
+WorkingDirectory=/opt/riboo-pilot
+ExecStart=/opt/riboo-pilot/.venv/bin/python -B -m uvicorn jobs:production --factory --host 127.0.0.1 --port 8000 --no-access-log
+Restart=on-failure
+RestartSec=15
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/riboo-jobs
+RestrictSUIDSGID=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

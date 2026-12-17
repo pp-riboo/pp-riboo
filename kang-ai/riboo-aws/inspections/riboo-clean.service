@@ -1,0 +1,11 @@
+[Unit]
+Description=Expire old Riboo inspection data
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/riboo-pilot
+User=riboo-pilot
+Group=riboo-pilot
+ExecStart=/opt/riboo-pilot/.venv/bin/python -B jobs.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/riboo-jobs

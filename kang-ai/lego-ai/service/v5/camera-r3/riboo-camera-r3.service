@@ -1,0 +1,20 @@
+[Unit]
+Description=Riboo 31146 R3 Cycles camera alignment for V5
+Wants=riboo-v5.service
+After=riboo-v5.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=notify
+NotifyAccess=main
+WorkingDirectory=%h/lego-ai
+ExecStart=/usr/bin/bash %h/lego-ai/service/v5/camera-r3/start.sh
+TimeoutStartSec=150
+TimeoutStopSec=90
+Restart=on-failure
+RestartSec=12
+UMask=0077
+
+[Install]
+WantedBy=default.target

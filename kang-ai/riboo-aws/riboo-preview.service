@@ -1,0 +1,24 @@
+[Unit]
+Description=Riboo private guide preview (SSH tunnel only)
+After=network.target
+Conflicts=riboo-pilot.service
+Before=riboo-pilot.service
+ConditionPathExists=!/etc/riboo-pilot/config.json
+
+[Service]
+User=riboo-pilot
+Group=riboo-pilot
+WorkingDirectory=/opt/riboo-pilot
+ExecStart=/opt/riboo-pilot/.venv/bin/python -B /opt/riboo-pilot/preview.py
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictSUIDSGID=yes
+UMask=0077
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

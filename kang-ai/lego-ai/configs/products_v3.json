@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_file": "21005 - Falling Water.mpd",
+      "product_id": "21005",
+      "targets": [
+        {
+          "assembly_id": "falling_water",
+          "target": "21005 - Main Model.ldr",
+          "status": "enabled"
+        }
+      ]
+    },
+    {
+      "source_file": "31039 - Blue Power Jet - Helicopter.mpd",
+      "product_id": "31039",
+      "targets": [
+        {
+          "assembly_id": "helicopter",
+          "target": "31039 - Helicopter.ldr",
+          "status": "enabled"
+        }
+      ]
+    },
+    {
+      "source_file": "31039 - Blue Power Jet - Speedboat.mpd",
+      "product_id": "31039",
+      "targets": [
+        {
+          "assembly_id": "speedboat",
+          "target": "31039 - Speedboat.ldr",
+          "status": "enabled"
+        }
+      ]
+    },
+    {
+      "source_file": "31039 - Blue Power Jet.mpd",
+      "product_id": "31039",
+      "targets": [
+        {
+          "assembly_id": "blue_power_jet",
+          "target": "31039 - Blue Power Jet.ldr",
+          "status": "final_only"
+        }
+      ]
+    },
+    {
+      "source_file": "31048 - Lakeside Lodge.mpd",
+      "product_id": "31048",
+      "targets": [
+        {
+          "assembly_id": "lakeside_lodge",
+          "target": "31048 - Building.ldr",
+          "status": "enabled"
+        },
+        {
+          "assembly_id": "lakeside_moose",
+          "target": "31048 - Moose.ldr",
+          "status": "deferred"
+        },
+        {
+          "assembly_id": "lakeside_minifig",
+          "target": "31048 - MiniFig.ldr",
+          "status": "deferred"
+        }
+      ]
+    },
+    {
+      "source_file": "31066 - Space Shuttle Explorer - Rover.mpd",
+      "product_id": "31066",
+      "targets": [
+        {
+          "assembly_id": "rover",
+          "target": "31066 - rover.ldr",
+          "status": "enabled"
+        },
+        {
+          "assembly_id": "rover_astronaut",
+          "target": "31066 - astronaut.ldr",
+          "status": "deferred"
+        }
+      ]
+    },
+    {
+      "source_file": "31066 - Space Shuttle Explorer - Shuttle.mpd",
+      "product_id": "31066",
+      "targets": [
+        {
+          "assembly_id": "shuttle",
+          "target": "31066 - shuttle.ldr",
+          "status": "enabled"
+        },
+        {
+          "assembly_id": "shuttle_astronaut",
+          "target": "31066 - astronaut.ldr",
+          "status": "deferred"
+        }
+      ]
+    },
+    {
+      "source_file": "31066 - Space Shuttle Explorer - Space Base.mpd",
+      "product_id": "31066",
+      "targets": [
+        {
+          "assembly_id": "space_base",
+          "target": "31066 - main.ldr",
+          "status": "enabled"
+        }
+      ]
+    },
+    {
+      "source_file": "31153 - Modern House.mpd",
+      "product_id": "31153",
+      "targets": [
+        {
+          "assembly_id": "modern_house",
+          "target": "31153 - modern house.ldr",
+          "status": "enabled"
+        },
+        {
+          "assembly_id": "modern_house_man",
+          "target": "31153 - minifigure man.ldr",
+          "status": "deferred"
+        },
+        {
+          "assembly_id": "modern_house_woman",
+          "target": "31153 - minifigure woman.ldr",
+          "status": "deferred"
+        }
+      ]
+    },
+    {
+      "source_file": "31157 - Exotic Peacock.mpd",
+      "product_id": "31157",
+      "targets": [
+        {
+          "assembly_id": "peacock",
+          "target": "31157 - peacock.ldr",
+          "status": "enabled"
+        }
+      ]
+    },
+    {
+      "source_file": "31161 - Medieval Dragon - Phoenix.mpd",
+      "product_id": "31161",
+      "targets": [
+        {
+          "assembly_id": "phoenix",
+          "target": "31161 - phoenix.ldr",
+          "status": "enabled"
+        },
+        {
+          "assembly_id": "phoenix_stand",
+          "target": "31161 - phoenixstand.ldr",
+          "status": "deferred"
+        }
+      ]
+    },
+    {
+      "source_file": "31161 - Medieval Dragon - Sea Serpent.mpd",
+      "product_id": "31161",
+      "targets": [
+        {
+          "assembly_id": "sea_serpent",
+          "target": "31161 - serpent1.ldr",
+          "status": "enabled"
+        }
+      ]
+    },
+    {
+      "source_file": "31161 - Medieval Dragon.mpd",
+      "product_id": "31161",
+      "targets": [
+        {
+          "assembly_id": "dragon",
+          "target": "31161 - dragon.ldr",
+          "status": "enabled"
+        },
+        {
+          "assembly_id": "dragon_treasure",
+          "target": "31161 - treasure.ldr",
+          "status": "deferred"
+        }
+      ]
+    },
+    {
+      "source_file": "41585 - Batman.mpd",
+      "product_id": "41585",
+      "targets": [
+        {
+          "assembly_id": "batman",
+          "target": "41585 - Batman.ldr",
+          "status": "final_only"
+        }
+      ]
+    }
+  ]
+}

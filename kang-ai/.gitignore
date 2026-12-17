@@ -1,0 +1,16 @@
+dataset/
+assets/
+backups/
+runs/
+*.tar
+*.tar.gz
+*.zip
+*.ts
+*.pt
+*.pth
+*.npz
+*.npy
+*.pem
+*.key
+*.env
+jobs.json

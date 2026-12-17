@@ -1,0 +1,8 @@
+[Unit]
+Description=Check Riboo certificate twice daily
+[Timer]
+OnCalendar=*-*-* 00,12:00:00
+Persistent=true
+RandomizedDelaySec=20min
+[Install]
+WantedBy=timers.target
