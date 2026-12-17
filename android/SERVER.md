@@ -1,3 +1,5 @@
+> **[RIBOO V5 · 최종 배포 안내](v99/README.md)** — 아래는 이전 버전 기록입니다.
+
 # RIBOO v98 · Android
 
 [앱 전체 ZIP](https://github.com/pp-riboo/pp-riboo/archive/refs/heads/App_Guide.zip)을 풀고 Windows에서 Make-APK.cmd 또는 저장소 루트에서 python3 android/make_apk.py를 실행한다. 5개 조각을 합친 뒤 SHA256.txt와 비교한다. APK는 ARM64, versionCode 98, 0.2.98-preview다. 같은 v98을 설치했다면 다시 받을 필요가 없다.
