@@ -27,14 +27,8 @@ namespace Yaneodo {
             if(read86.report[5]==1)return "조립체를 사진 가운데 두고 다른 물건은 치워 주세요. 단계를 다시 확인해도 좋아요.";
             return "손이나 다른 블록이 부품을 가릴 수 있어요. 3D 기준을 보고 다른 쪽에서 찍어 주세요.";
         }
-        void Result86(){
-            var r=read86;if(r==null||picture81==null)return;
-            Color tone=r.Ready?good86:r.Alert?amber86:teal;
-            Tag86(20,72,Training88?90:79,Stamp86,tone,r.Ready?mint86:r.Alert?peach86:pale);
-            string count=r.Seen+" / "+mesh86.slots.Length+"곳 비교";
-            string top=info81.manual>0?"설명서 "+info81.manual+"쪽   ·   "+count:count;
-            Label(119,71,249,30,top,14,muted,false,TextAnchor.MiddleRight);
-            Label(20,108,350,41,Headline86(r.State),23,ink,true,left86);
+        // Shared layout. Each photo has its own independently aligned crop and mask.
+        bool PhotoComparison100(Color tone,out float y){
             bool marked=mask81!=null;
             bool paired=before81!=null&&marked;
             var area=new Rect(20,161,350,height-463);
@@ -50,8 +44,8 @@ namespace Yaneodo {
                 }
             }else if(openGuide81&&next81!=null&&!marked)Picture(area,next81);
             else Detail81(area,picture81,zoom81&&marked?spot81:new Rect(0,0,1,1),marked&&showMask81?mask81:null);
-            if(!split81&&!openGuide81)TapSlot86(area,zoom81&&marked?spot81:new Rect(0,0,1,1));
-            float y=height-292;
+            if(local86&&!split81&&!openGuide81)TapSlot86(area,zoom81&&marked?spot81:new Rect(0,0,1,1));
+            y=height-292;
             if(marked){
                 if(Btn(new Rect(20,y,paired?105:169,43),zoom81!=split81?"전체 보기":"자리 확대",Color.white,teal))zoom81=!zoom81;
                 if(Btn(new Rect(paired?134:199,y,paired?114:171,43),showMask81?"표시 숨기기":"위치 표시",Color.white,ink))showMask81=!showMask81;
@@ -59,8 +53,20 @@ namespace Yaneodo {
             }else if(next81!=null){
                 if(Btn(new Rect(20,y,350,43),openGuide81?"내 사진 보기":"추천 촬영 각도 보기",Color.white,teal))openGuide81=!openGuide81;
             }else{
-                if(Btn(new Rect(20,y,350,43),"부품 번호와 위치 보기",Color.white,teal,FirstSlot86()>0)){Lens86(FirstSlot86());return;}
+                if(Btn(new Rect(20,y,350,43),"부품 번호와 위치 보기",Color.white,teal,FirstSlot86()>0)){Lens86(FirstSlot86());return false;}
             }
+            return true;
+        }
+        void Result86(){
+            var r=read86;if(r==null||picture81==null)return;
+            Color tone=r.Ready?good86:r.Alert?amber86:teal;
+            Tag86(20,72,Training88?90:79,Stamp86,tone,r.Ready?mint86:r.Alert?peach86:pale);
+            string count=r.Seen+" / "+mesh86.slots.Length+"곳 비교";
+            string top=info81.manual>0?"설명서 "+info81.manual+"쪽   ·   "+count:count;
+            Label(119,71,249,30,top,14,muted,false,TextAnchor.MiddleRight);
+            Label(20,108,350,41,Headline86(r.State),23,ink,true,left86);
+            bool marked=mask81!=null;
+            if(!PhotoComparison100(tone,out float y))return;
             Label(21,y+49,255,32,r.Index>=0?PartName86(r.Index):r.Ready?"직접 확인하기":"판정 보류",16,tone,true,left86);
             if((r.Index>=0||!r.Ready)&&Btn(new Rect(273,y+47,97,36),"부품 보기",bg,teal,FirstSlot86()>0)){
                 Lens86(FirstSlot86());return;

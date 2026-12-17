@@ -1,19 +1,21 @@
 # 야 너도 할 수 있어! · RIBOO
 
-**[Android v99 설치](android/README.md) · [V5 가중치와 모델 안내](https://github.com/pp-riboo/pp-riboo/tree/main/integration)**
+**[Android v100 APK 다운로드](https://github.com/pp-riboo/pp-riboo/releases/download/riboo-v100/RIBOO-v100.apk) · [iOS v100 소스 ZIP](https://github.com/pp-riboo/pp-riboo/releases/download/riboo-v100/RIBOO-v100-iOS.zip) · [Mac 빌드 방법](ios/README.md)**
 
-시연은 기존 AWS와 학과 서버를 그대로 사용한다. 서버 패치나 재시작 없이 31146 트럭 11단계의 오류 사진 2장과 정상 사진 2장을 확인했다.
+[Android 설치](android/README.md) · [V5 가중치와 모델 안내](https://github.com/pp-riboo/pp-riboo/tree/main/integration)
+
+v100은 서버 검사에서도 선택한 부품의 수정 전후를 나란히 보여 준다. 31146 트럭 11단계에서 오류와 정상 사진 두 쌍을 확인했다. 기존 AWS와 학과 서버를 그대로 사용한다.
 
 설명서만으로 따라 하기 어려운 레고 조립과 종이접기를 단계별 영상, 회전 가능한 3D 모형과 사진 검사로 돕는 Android 앱이다.
 
-**제출본 구성** · v99는 AWS와 학과 V5 검사 대기열을 사용한다. 카메라 R3, 96단계 CAD, V5 학습 가중치와 분할 명세를 포함한다. 학과 서버에서 추가로 사용하는 DINOv3 백본과 운영 키는 제외했다. [파일 준비와 확인](integration/README.md)을 참고한다.
+**제출본 구성** · v100은 AWS와 학과 V5 검사 대기열을 사용한다. 카메라 R3, 96단계 CAD, V5 학습 가중치와 분할 명세를 포함한다. 학과 서버에서 추가로 사용하는 DINOv3 백본과 운영 키는 제외했다. [파일 준비와 확인](integration/README.md)을 참고한다.
 
 | 브랜치 | 내용 |
 |---|---|
 | [main](https://github.com/pp-riboo/pp-riboo/tree/main) | 최종 제출 소스와 통합 모델 구성 |
 | [Kang-ai](https://github.com/pp-riboo/pp-riboo/tree/Kang-ai) | V5 비교 모델 학습·추론, 카메라 워커와 서버 |
 | [L_model](https://github.com/pp-riboo/pp-riboo/tree/L_model) | RF-DETR-Seg Small·DINOv2, 학습 코드와 공개 연구 자료 |
-| [App_Guide](https://github.com/pp-riboo/pp-riboo/tree/App_Guide) | Unity v99, Android 설치 파일, 모델링과 출처 |
+| [App_Guide](https://github.com/pp-riboo/pp-riboo/tree/App_Guide) | Unity v100, Android 설치 파일, 모델링과 출처 |
 | [Demo_Materials](https://github.com/pp-riboo/pp-riboo/tree/Demo_Materials) | 제출용 발표자료, 보고서, 1분·전체 시연 영상 |
 
 ## 제출 자료
@@ -23,7 +25,7 @@
 
 영상은 Android 에뮬레이터에서 녹화한 v95 앱의 휴대폰 경량 검사다. 같은 31146 오류를 두 각도에서 관찰하고 별도로 촬영한 정상 사진으로 재검사한다. 사진 위 안내는 정지 사진 기반이다. 서버 V5의 실시간 추론이나 실기기 AR 검증으로 해석하지 않는다. GitHub에서 영상 미리보기가 열리지 않으면 Download raw file로 내려받는다.
 
-## v99 앱과 서버 검사
+## v100 앱과 서버 검사
 
 [Mac용 iOS 빌드 가이드](ios/README.md) · [검증 범위](android/SERVER.md) · [서버 배포 자료](https://github.com/pp-riboo/pp-riboo/tree/main/server-patch-v98)
 
@@ -36,14 +38,14 @@
 ## Android에서 시연하기
 
 1. [앱 브랜치 ZIP](https://github.com/pp-riboo/pp-riboo/archive/refs/heads/App_Guide.zip)을 내려받아 짧은 경로에 압축을 푼다. Git으로 받은 경우에도 아래 절차가 같다.
-2. Windows에서는 `android/Make-APK.cmd`를 실행한다. macOS나 Linux에서는 저장소 루트에서 `python3 android/make_apk.py`를 실행한다. 분할 파일 5개를 합치고 [원본 SHA-256](android/SHA256.txt)을 검사한다. 결과는 `android/RIBOO-v99.apk`다. 실행기는 기존 파일을 덮어쓰지 않는다.
-3. ARM64 Android 기기에 APK를 복사해 설치하거나 Android Platform Tools로 `adb install -r android/RIBOO-v99.apk`를 실행한다. Android 개발·시연 빌드다. 서명 충돌 시 기존 앱을 임의로 삭제하지 않는다.
+2. Windows에서는 `android/Make-APK.cmd`를 실행한다. macOS나 Linux에서는 저장소 루트에서 `python3 android/make_apk.py`를 실행한다. 분할 파일 5개를 합치고 [원본 SHA-256](android/SHA256.txt)을 검사한다. 결과는 `android/RIBOO-v100.apk`다. 실행기는 기존 파일을 덮어쓰지 않는다.
+3. ARM64 Android 기기에 APK를 복사해 설치하거나 Android Platform Tools로 `adb install -r android/RIBOO-v100.apk`를 실행한다. Android 개발·시연 빌드다. 서명 충돌 시 기존 앱을 임의로 삭제하지 않는다.
 4. 레고 → 31146 → 단계별 사진 검사 → 트럭 → 11 → 서버로 검사를 선택한다. 오프라인에서는 휴대폰 검사를 사용할 수 있다. 사진에서 확인할 곳을 보고 3D 수정 방법을 확인한 뒤 같은 구도로 다시 검사한다. 다음 단계는 사용자가 확인한다. 종이접기는 기본형 또는 작품을 선택해 속도와 시점을 바꿔 가며 본다.
 
 ## 소스와 빌드
 
 - [Unity 프로젝트](unity)는 Unity 6000.3.18f1, C#, Android Build Support, SDK·NDK·OpenJDK가 필요하다. Unity Hub에서 unity 폴더를 열고 Android 플랫폼으로 전환한 뒤 패키지 복구를 기다린다.
-- Windows에서 Unity를 닫고 루트의 [Build-Android88.cmd](Build-Android88.cmd)를 실행한다. 파일명은 기존 실행기 이름이며 실제 버전은 [BuildTools.cs](unity/Assets/Yaneodo/Editor/BuildTools.cs)에서 guide-preview 출력에 대해 0.2.99-preview로 설정한다. 설치 위치가 다르면 UNITY_EDITOR에 Unity.exe 경로를 지정한다. 결과는 `unity/Builds/guide-preview/yaneodo-dev.apk`다.
+- Windows에서 Unity를 닫고 루트의 [Build-Android88.cmd](Build-Android88.cmd)를 실행한다. 파일명은 기존 실행기 이름이며 실제 버전은 [BuildTools.cs](unity/Assets/Yaneodo/Editor/BuildTools.cs)에서 guide-preview 출력에 대해 0.2.100-preview로 설정한다. 설치 위치가 다르면 UNITY_EDITOR에 Unity.exe 경로를 지정한다. 결과는 `unity/Builds/guide-preview/yaneodo-dev.apk`다.
 - [앱 코드](unity/Assets/Yaneodo/Runtime) · [모델과 리소스](unity/Assets/Yaneodo/Resources) · [접기 제작 참고 코드](modeling/paper95) · [작품별 점검표](evidence/05_Paper.csv) · [단계와 부품](evidence/03_PartIndex.csv)
 - [외부 출처와 라이선스](THIRD_PARTY_NOTICES.md) · [조립 모델 출처](unity/Assets/Yaneodo/Resources/AssemblyCredits.txt) · [패키지](unity/Packages/manifest.json). LDraw·OMR은 조립 모형 자료다. 종이접기 제작 스크립트에는 이전 단계에서 만든 리소스가 필요한 항목도 있다. 앱 빌드에는 완성된 리소스가 들어 있다.
 

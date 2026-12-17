@@ -50,6 +50,26 @@ namespace Yaneodo
         }
         System.Collections.Generic.List<Site99> sites99;
         int selected99;
+        // A part number can occur twice. Retain the selected stage slot, not just the number.
+        int tracked100=-1,seen100;
+        string stage100;
+        bool Tracking100=>cloud96&&tracked100>=0&&key81==stage100&&before81!=null&&oldMask86!=null;
+        bool Located100=>cloud96&&state96=="error"&&sites99!=null&&mask81!=null&&picture81!=null;
+        bool Repeat100=>Located100||Tracking100;
+        void ClearTrack100(){
+            if(tracked100<0)return;
+            tracked100=-1;stage100=null;firstSignature81=null;split81=false;
+            Discard81(ref before81);Discard81(ref oldMask86);
+        }
+        void BeginPhoto100(){
+            if(Located100){
+                ClearTrack100();
+                tracked100=part96;stage100=key81;firstSignature81=signature81;
+                before81=picture81;picture81=null;
+                oldMask86=mask81;mask81=null;oldSpot81=spot81;
+            }
+            split81=false;Reset99();
+        }
         void Reset99(){
             sites99=null;selected99=part96=0;
             Discard81(ref mask81);
@@ -67,9 +87,8 @@ namespace Yaneodo
             for(int i=0;i<256;i++){sum+=hist[i];if(sum*100>=quantile*n)return i;}
             return -1;
         }
-        static System.Collections.Generic.List<Site99> Locate99(PhoneModel86 model,PhoneMesh86 mesh,byte[] pixels){
+        static System.Collections.Generic.List<Site99> Locate99(PhoneModel86 model,PhoneMesh86 mesh,byte[] pixels,Reading86 read){
             var result=new System.Collections.Generic.List<Site99>();
-            var read=model.Check(mesh,pixels);
             if(!read.Alert&&!read.Ready)return result;
             var slots=mesh.slots;
             if(read.Alert&&read.Index>=0&&read.Index<slots.Length&&slots[read.Index]>0&&read.overlay!=null)
@@ -106,12 +125,17 @@ namespace Yaneodo
             spot81=Region81(mask81);showMask81=true;
         }
         IEnumerator Find99(int gen,string stage){
-            message96="서버에서 차이를 찾았어요. 사진에 부품 위치를 맞추고 있어요.";
+            int prior=Tracking100?tracked100:-1;
+            bool verify=state96=="normal"&&prior>=0;
+            // Until both checks succeed, never expose a confirmed correction or Next.
+            if(verify)state96="retake";
+            message96=verify?"서버 판정은 정상이에요. 고친 자리를 다시 찾고 있어요.":"서버에서 차이를 찾았어요. 사진에 부품 위치를 맞추고 있어요.";
             yield return null;
             if(gen!=generation96||picture81==null||page!=Page.Link81)yield break;
             PhoneModel86 model=null;Color32[] colors=null;
             int w=picture81.width,h=picture81.height;
-            message96="위치를 특정하기 어려워요. 다른 각도에서 찍거나 부품별로 비교해 주세요.";
+            string unclear=verify?"서버 판정은 정상이지만 고친 자리를 확인하기 어려워요. 해당 부품과 조립체 전체가 보이게 다시 찍어 주세요.":"위치를 특정하기 어려워요. 다른 각도에서 찍거나 부품별로 비교해 주세요.";
+            message96=unclear;
             try{
                 if(index86==null)index86=PhoneModel86.Index();
                 model=new PhoneModel86(stage.Split('-')[0],index86);
@@ -121,16 +145,42 @@ namespace Yaneodo
             message96="사진에서 부품 위치를 찾고 있어요.";
             var task=System.Threading.Tasks.Task.Run(()=>{
                 var rgb=Frame86.Fit(colors,w,h);
-                return new {rgb,sites=Locate99(model,model.FromReference(stage,reference),rgb)};
+                var mesh=model.FromReference(stage,reference);
+                var read=model.Check(mesh,rgb,verify?prior:-1);
+                var sites=Locate99(model,mesh,rgb,read);
+                bool cleared=verify&&prior<mesh.slots.Length&&mesh.slots[prior]>0&&read.State==4&&
+                    read.Index==prior&&read.overlay!=null&&sites.Count==0;
+                return new {rgb,sites,cleared,read};
             });
             while(!task.IsCompleted)yield return null;
             if(gen!=generation96||!cloud96||key81!=stage||page!=Page.Link81||reference!=scene)yield break;
-            if(task.IsFaulted||task.IsCanceled||task.Result.sites.Count==0){
-                message96="위치를 특정하기 어려워요. 다른 각도에서 찍거나 부품별로 비교해 주세요.";yield break;
+            if(task.IsFaulted||task.IsCanceled){message96=unclear;yield break;}
+            var result=task.Result;
+            if(verify){
+                if(!Tracking100||tracked100!=prior||!result.cleared){message96=unclear;yield break;}
+                Discard81(ref picture81);picture81=Frame86.FromRGB(result.rgb);
+                mask81=Frame86.FromRGBA(result.read.overlay);spot81=Region81(mask81);
+                part96=prior;seen100=result.read.Seen;split81=showMask81=true;zoom81=false;
+                state96="normal";yield break;
             }
-            sites99=task.Result.sites;
-            Discard81(ref picture81);picture81=Frame86.FromRGB(task.Result.rgb);
-            Select99(0);
+            if(result.sites.Count==0){message96=unclear;yield break;}
+            ClearTrack100();
+            sites99=result.sites;
+            Discard81(ref picture81);picture81=Frame86.FromRGB(result.rgb);
+            Select99(Math.Max(0,sites99.FindIndex(site=>site.index==prior)));
+        }
+        void Cleared100(){
+            Tag86(20,72,90,"서버 검사",good86,mint86);
+            string count=seen100+" / "+info81.parts.Length+"곳 비교";
+            Label(119,71,249,30,info81.manual>0?"설명서 "+info81.manual+"쪽   ·   "+count:count,14,muted,false,TextAnchor.MiddleRight);
+            Label(20,108,350,41,Headline86(4),23,ink,true,left86);
+            if(!PhotoComparison100(good86,out float y))return;
+            Label(21,y+49,255,32,PartName86(part96),16,good86,true,left86);
+            if(Btn(new Rect(273,y+47,97,36),"부품 보기",bg,teal)){Run(Place81(part96));return;}
+            Label(21,y+82,349,58,Explain86(4),15,muted,false,TextAnchor.UpperLeft);
+            if(Btn(new Rect(20,height-145,170,49),"설명서 보기",Color.white,teal)){Go(Page.TruckBook);return;}
+            if(Btn(new Rect(200,height-145,170,49),"다시 찍기",Color.white,ink)){Again96();return;}
+            Primary("직접 확인했어요  ·  다음 단계",Next81);
         }
         void Show99(){
             var area=new Rect(20,154,350,height-465);
@@ -143,7 +193,7 @@ namespace Yaneodo
             if(Btn(new Rect(20,height-190,140,43),"다음 위치",pale,teal,count>1))Select99((selected99+1)%count);
             if(Btn(new Rect(170,height-190,200,43),"3D 수정 안내",teal,Color.white))Run(Place81(part96));
             if(Btn(new Rect(20,height-138,350,42),"설명서로 돌아가기",Color.white,ink)){Go(Page.TruckBook);return;}
-            Primary("수정 후 다시 검사",Again96);
+            Primary("같은 자리 재검사",Again96);
         }
 
         int generation96,part96;
@@ -155,7 +205,7 @@ namespace Yaneodo
             waiting96=false;
         }
         void Release96(){
-            Reset99();Stop96();pickOrigin96="";cloud96=false;state96=message96="";part96=0;
+            ClearTrack100();Reset99();Stop96();pickOrigin96="";cloud96=false;state96=message96="";part96=0;
         }
         void StartCloud96(){
             if(origin94!=Page.TruckBook)OpenBookStep(which94);
@@ -257,8 +307,8 @@ namespace Yaneodo
             }
             byte[] hash;
             using(var digest=System.Security.Cryptography.SHA256.Create())hash=digest.ComputeHash(png);
-            if(Same81(signature81,hash)){failure81="이전과 같은 사진이에요. 새로 촬영해 주세요.";yield break;}
-            Reset99();int gen=++generation96;
+            if(Same81(signature81,hash)||Same81(firstSignature81,hash)){failure81="이전과 같은 사진이에요. 새로 촬영해 주세요.";yield break;}
+            BeginPhoto100();int gen=++generation96;
             waiting96=true;state96="sending";message96="선택한 한 장을 전송하고 있어요.";
             Discard81(ref picture81);picture81=selected39;selected39=null;photoReady39=false;failure81="";
             Go(Page.Link81);
@@ -295,7 +345,11 @@ namespace Yaneodo
                         switch(state96){
                             case "queued":continue;
                             case "running":message96="학과 서버가 사진과 정상 모형을 비교하고 있어요.";continue;
-                            case "normal":signature81=hash;message96="사진에 보이는 조립 상태를 설명서와 한 번 더 확인하세요.";yield break;
+                            case "normal":
+                                signature81=hash;
+                                if(Tracking100)yield return Find99(gen,stage);
+                                else message96="사진에 보이는 조립 상태를 설명서와 한 번 더 확인하세요.";
+                                yield break;
                             case "error":signature81=hash;yield return Find99(gen,stage);yield break;
                             case "retake":message96="손을 치우고 조립체 전체가 보이도록 각도를 바꿔 찍으세요.";yield break;
                             case "expired":Fail96("검사 시간이 지났어요. 다시 접수해 주세요.");yield break;
@@ -345,6 +399,7 @@ namespace Yaneodo
         void CloudPage96(){
             Header(partTitle,Page.TruckBook,false);
             if(page!=Page.Link81)return;
+            if(!waiting96&&state96=="normal"&&Tracking100&&mask81!=null){Cleared100();return;}
             Label(20,72,350,27,"31146    /    서버 검사",15,teal,true);
             if(state96==""){
                 bool online=verified96!=""&&!waiting96&&(legacy98||session98!="");
@@ -382,7 +437,7 @@ namespace Yaneodo
                 if(Btn(new Rect(192,height-215,178,46),"3D 조립 방법",pale,teal))Run(Place81(part96));
             }
             if(Btn(new Rect(20,height-145,170,44),"검사 방법",Color.white,ink)){
-                state96=message96=failure81="";Discard81(ref picture81);return;
+                ClearTrack100();Reset99();state96=message96=failure81="";Discard81(ref picture81);return;
             }
             if(Btn(new Rect(200,height-145,170,44),"설명서 보기",Color.white,teal)){Go(Page.TruckBook);return;}
             if(ok)Primary("직접 확인했어요  ·  다음 단계",Next81);
