@@ -113,7 +113,7 @@ namespace Yaneodo
         bool Retain81(Page x) => x==Page.Link81||x==Page.Placement||x==Page.FindPhoto&&photoPurpose39==Purpose81;
         void Release81(){
             if(!linked81)return;
-            Release86();ClearTicket81();
+            Release96();Release86();ClearTicket81();
             linked81=demo81=openGuide81=false;
             signature81=firstSignature81=null;
             failure81=last81=key81="";mode81="first";
@@ -168,6 +168,7 @@ namespace Yaneodo
             yield return Submit81();
         }
         void Again81(){
+            if(cloud96){Again96();return;}
             if(local86){Shoot86();return;}
             if(!linked81||result81==null)return;
             openGuide81=false;failure81="";

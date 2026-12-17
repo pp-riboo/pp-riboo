@@ -13,7 +13,7 @@ namespace Yaneodo
         [Serializable] class LibraryBook { public string product; public LibraryStep[] steps; }
         [Serializable] class GuideLibrary { public int schema; public LibraryBook[] books; }
 
-        const string DefaultLibrary = "https://raw.githubusercontent.com/pp-riboo/pp-riboo/android-guide-preview-v2/infra/guide-site";
+        const string DefaultLibrary = "https://13.125.241.136";
         const string LibraryPref = "guide.library.base";
         string libraryInput, inspectionInput;
         string libraryStatus = "기본 설명서를 사용할 수 있어요.";

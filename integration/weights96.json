@@ -1,0 +1,6 @@
+{
+  "results/v5_binary/b68a7128c2cb_m4/best.pt": "2136d73e795b3d1413886745ad003df98738121ddb8efaafb79c86193e7ef2e6",
+  "results/v5_binary/b68a7128c2cb_m4/result.json": "c4b6a1201c0b725e0d300437c6400854637cf533544709ba0f3fb16c01843ec0",
+  "service/v5/camera-r3/features.ts": "fe54e85a8e3feea9360d105b1a45103e0863fc44eb5c5e2c9a14076fb5d3027a",
+  "training/v5_binary/split.json": "75995ad3ccd084322e147c9dbfee23691d369f32d65d239061fca92a93f1e061"
+}

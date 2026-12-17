@@ -20,3 +20,6 @@
 *.pptx binary
 kang-ai/** -text
 *.sh text eol=lf
+
+*.pt binary
+*.ts binary

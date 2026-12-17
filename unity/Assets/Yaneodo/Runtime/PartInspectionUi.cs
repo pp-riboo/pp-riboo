@@ -246,6 +246,9 @@ namespace Yaneodo
                 if(sheet86==Sheet86.Part){Primary("부품으로 돌아가기",()=>Go(Page.Link81));return;}
                 if(read86!=null&&!read86.Ready&&read86.report[5]!=4)Primary(example86?"수정 사진 검사":"고친 뒤 다시 찍기",Shoot86);
                 else Primary(read86==null?"사진 검사로 돌아가기":"확인 결과로 돌아가기",()=>Go(Page.Link81));
+            }else if(linked81&&cloud96){
+                if(state96=="error")Primary("수정 후 다시 검사",Again96);
+                else Primary("검사 결과로 돌아가기",()=>Go(Page.Link81));
             }else if(linked81&&result81!=null){
                 if(result81.state=="REVIEW"||result81.state=="PERSISTS"||result81.state=="UNCERTAIN")
                     Primary(demo81?"수정 후 합성 사진 검사":"고친 부위 다시 찍기",Again81);

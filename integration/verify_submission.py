@@ -10,10 +10,10 @@ def run():
     app=ROOT/'android'
     h=hashlib.sha256()
     for n in range(1,6):
-        h.update((app/f'RIBOO-v95.{n:02d}.part').read_bytes())
+        h.update((app/f'RIBOO-v96.{n:02d}.part').read_bytes())
     require(h.hexdigest()==(app/'SHA256.txt').read_text().split()[0],'APK hash')
-    require('0.2.95-preview' in (ROOT/'unity/ProjectSettings/ProjectSettings.asset').read_text(),'Unity version')
-    print('OK Android v95 and 5 APK parts')
+    require('0.2.96-preview' in (ROOT/'unity/ProjectSettings/ProjectSettings.asset').read_text(),'Unity version')
+    print('OK Android v96 and 5 APK parts')
     for row in (ROOT/'Demo_Materials/SHA256SUMS.txt').read_text(encoding='utf8').splitlines():
         expected,f=row.split('  ',1)
         require(digest(ROOT/f)==expected,'Submission file mismatch')
@@ -35,6 +35,9 @@ def run():
     for f in [ai/'training/v5_binary/model5.py',ai/'service/v5/worker-r1/worker.py',cam/'photo.py',cam/'camera.py',ai.parent/'riboo-aws/inspections/jobs.py']:
         compile(f.read_bytes(),f.name,'exec')
     print('OK V5 service source checks')
+    for name,h in json.loads(Path(__file__).with_name('weights96.json').read_bytes()).items():
+        require(digest(ai/name)==h,'Weight mismatch: '+name)
+    print('OK R3 and V5 hashes')
     pending=[]
     for p in [cam/'features.ts',ai/'results/v5_binary/b68a7128c2cb_m4/best.pt',ai/'training/v5_binary/split.json']:
         if not p.is_file() or not p.stat().st_size:pending.append(p.name)
