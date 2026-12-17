@@ -1,0 +1,15 @@
+*.pt
+*.pth
+*.ts
+*.safetensors
+*.apk
+*.pending
+**/v5_binary/split.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+__pycache__/
+*.pyc
