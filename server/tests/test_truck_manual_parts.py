@@ -55,6 +55,8 @@ def test_each_original_pdf_callout_and_its_printed_quantity_matches_the_index():
     pdf = pytest.importorskip("pymupdf")
     parts = json.loads((GUIDE / "part-manual-map.json").read_text("utf-8"))
     path = GUIDE / "sources" / (parts["booklet_id"] + ".pdf")
+    if not path.is_file():
+        pytest.skip("Optional official booklet: place 6497655.pdf under assets/guides/truck31146/sources to check printed quantities.")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == parts["manual_sha256"]
     expected, observed = Counter(), Counter()
     references = {}

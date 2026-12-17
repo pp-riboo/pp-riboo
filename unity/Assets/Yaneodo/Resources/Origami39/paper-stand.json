@@ -1,0 +1,31 @@
+{
+ "id": "paper-stand",
+ "title": "탁상 이름표",
+ "category": "origami",
+ "steps": [
+  {
+   "id": "paper-stand-01",
+   "index": 1,
+   "title": "앞쪽 받침",
+   "instruction": "아래 끝을 좁게 접어요.",
+   "model_key": "paper-stand-01",
+   "normal": "paper-stand-01-normal"
+  },
+  {
+   "id": "paper-stand-02",
+   "index": 2,
+   "title": "뒤쪽 받침",
+   "instruction": "위쪽도 같은 폭으로 접어요.",
+   "model_key": "paper-stand-02",
+   "normal": "paper-stand-02-normal"
+  },
+  {
+   "id": "paper-stand-03",
+   "index": 3,
+   "title": "세워 놓기",
+   "instruction": "가운데를 접고 양쪽 받침이 바닥에 닿게 세워요.",
+   "model_key": "paper-stand-03",
+   "normal": "paper-stand-03-normal"
+  }
+ ]
+}

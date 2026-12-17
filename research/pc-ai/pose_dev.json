@@ -1,0 +1,45 @@
+{
+ "product": "21026-1",
+ "results": [
+  {
+   "rgb_index": 0,
+   "ms": 3943.9,
+   "retake": false,
+   "support": 0.8500410072893033,
+   "angle_deg": 178.73632925954533,
+   "median_vertex_px": 31.79750988001614,
+   "id_iou": 0.6096088212129168,
+   "control_id_iou": 1.0
+  },
+  {
+   "rgb_index": 1,
+   "ms": 3392.4,
+   "retake": false,
+   "support": 0.8532299939520909,
+   "angle_deg": 2.1294849969404828,
+   "median_vertex_px": 0.9097376036838016,
+   "id_iou": 0.9505978189462619,
+   "control_id_iou": 1.0
+  },
+  {
+   "rgb_index": 2,
+   "ms": 2782.6,
+   "retake": false,
+   "support": 0.985598493093772,
+   "angle_deg": 179.86401383368627,
+   "median_vertex_px": 19.218080797134427,
+   "id_iou": 0.4528920458980564,
+   "control_id_iou": 1.0
+  },
+  {
+   "rgb_index": 3,
+   "ms": 2694.6,
+   "retake": false,
+   "support": 0.8769362629020552,
+   "angle_deg": 179.87473496900307,
+   "median_vertex_px": 19.260110937948586,
+   "id_iou": 0.44883485309017224,
+   "control_id_iou": 1.0
+  }
+ ]
+}

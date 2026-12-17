@@ -65,6 +65,43 @@ namespace Yaneodo
             ShowTruckParts(response.status == "candidates" ? response.part_matches : null, Page.Arrival);
         }
 
+        [Serializable] class DesignFile { public string id, part_file; }
+        [Serializable] class DesignFiles { public DesignFile[] parts; }
+        readonly SortedDictionary<string,int> requiredDesigns = new SortedDictionary<string,int>();
+
+        void OpenRequiredParts()
+        {
+            requiredDesigns.Clear();
+            var model = Resources.Load<TextAsset>("Lego/" + Step.model_key);
+            if (model == null) { notice = "부품 목록을 열지 못했어요."; return; }
+            var designs = JsonUtility.FromJson<DesignFiles>(model.text);
+            foreach (var part in designs.parts)
+            {
+                if (Array.IndexOf(Step.assembly_part_ids, part.id) < 0) continue;
+                var design = Path.GetFileNameWithoutExtension(part.part_file);
+                if (string.IsNullOrEmpty(design)) continue;
+                requiredDesigns.TryGetValue(design, out int count);
+                requiredDesigns[design] = count + 1;
+            }
+            Go(Page.RequiredParts);
+            Debug.Log("GUIDE_REQUIRED_PARTS " + Step.model_key + " " + requiredDesigns.Count);
+        }
+
+        void RequiredPartsPage()
+        {
+            Header("이번 단계에 필요한 부품", Page.Guide, false);
+            Label(20,86,350,42,Step.title,23,ink,true);
+            Label(20,133,350,50,"부품 번호를 누르면 사진과 모양을 볼 수 있어요.",15,muted);
+            int i = 0;
+            foreach (var entry in requiredDesigns)
+            {
+                var cell = new Rect(20 + (i % 2) * 179, 197 + (i / 2) * 56, 169, 47);
+                if (Btn(cell,entry.Key + " · " + entry.Value + "개 ↗",Color.white,teal)) PartLink(entry.Key);
+                i++;
+            }
+            Primary("조립 설명으로", () => Go(Page.Guide));
+        }
+
         ArrivalStep LinkedStep(TruckManualRef link)
         {
             if (link == null || arrivalIndex?.steps == null || link.booklet_id != "6497655" ||
@@ -83,6 +120,7 @@ namespace Yaneodo
 
         void ShowTruckParts(TruckPartMatch[] matches, Page back)
         {
+            loosePartResult = null;
             truckMatches = matches == null ? Array.Empty<TruckPartMatch>() :
                 Array.FindAll(matches, match => LinkedMatch(match, back == Page.PaperCheck));
             truckPartScroll = Vector2.zero;
@@ -102,6 +140,7 @@ namespace Yaneodo
 
         void TruckPartsPage()
         {
+            if (loosePartResult != null) { LoosePartPage(); return; }
             Header("부품과 설명서", truckPartsBack, false);
             bool found = truckMatches != null && truckMatches.Length > 0;
             Label(20, 82, 350, 44, found ? "부품을 쓰는 단계" : "부품을 특정하기 어려워요", 23, ink, true);
@@ -121,7 +160,7 @@ namespace Yaneodo
                     bool missing = match.evidence == "missing";
                     Label(118, y, 206, 22, missing ? "누락 후보 · 예상 위치" : "부품 후보 · 사진 속 위치", 13, teal);
                     string name = string.IsNullOrEmpty(match.part_name) ? "부품" : match.part_name;
-                    Label(118, y + 22, 206, 51, name + " · " + match.design_id, 16, ink, true);
+                    if (Btn(new Rect(116,y+25,210,45), name+" · "+match.design_id+" ↗",pale,teal, Time.unscaledTime>stepsDragUntil)) PartLink(match.design_id);
                     y += 88;
                     string hint = PartCheckHint(match);
                     if (hint != null)
@@ -177,12 +216,20 @@ namespace Yaneodo
             Primary("돌아가기", () => Go(truckManualBack));
         }
 
-        static bool VerifiedTruckPdf(string path)
+        long checkedPdfTicks = -1;
+        bool VerifiedTruckPdf(string path)
         {
             if (!File.Exists(path) || new FileInfo(path).Length != 16715280) return false;
+            var ticks = File.GetLastWriteTimeUtc(path).Ticks;
+            bool cached = path.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase);
+            if (cached && checkedPdfTicks == ticks) return true;
             using (var stream = File.OpenRead(path))
             using (var hash = SHA256.Create())
-                return BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant() == TruckPdfHash;
+            {
+                bool matches = BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant() == TruckPdfHash;
+                if (cached && matches) checkedPdfTicks = ticks;
+                return matches;
+            }
         }
 
         void ReleaseTruckManual()
@@ -198,9 +245,18 @@ namespace Yaneodo
 #if UNITY_ANDROID && !UNITY_EDITOR
             string cache = Path.Combine(Application.temporaryCachePath, "31146-6497655.pdf");
             string partial = cache + "." + generation + ".part";
-            string pageFile = cache + "." + generation + ".png";
+
             try
             {
+                if(!VerifiedTruckPdf(cache)){
+                    var book=Resources.Load<TextAsset>("Guided81/Manual");
+                    if(book!=null){
+                        try {
+                            File.WriteAllBytes(partial,book.bytes);
+                            if(VerifiedTruckPdf(partial))File.Copy(partial,cache,true);
+                        } catch(IOException){} finally { Resources.UnloadAsset(book); }
+                    }
+                }
                 if (!VerifiedTruckPdf(cache))
                 {
                     using (var request = UnityWebRequest.Get(TruckPdf))
@@ -221,25 +277,39 @@ namespace Yaneodo
                     File.Move(partial, cache);
                 }
                 if (generation != manualGeneration) yield break;
-                try
-                {
-                    using (var pdf = new AndroidJavaClass("org.ppriboo.yaneodo.TruckManualBridge"))
-                        pdf.CallStatic("render", cache, number, pageFile);
-                    var rendered = new Texture2D(2, 2, TextureFormat.RGB24, false);
-                    if (rendered.LoadImage(File.ReadAllBytes(pageFile), true))
-                    {
-                        truckPageImage = rendered;
-                        Debug.Log("TRUCK_MANUAL_RENDERED " + truckManualStep.id + " " + number);
+                AndroidJavaClass bridge = null;
+                int ticket = 0;
+                try {
+                    bridge = new AndroidJavaClass("org.ppriboo.yaneodo.TruckManualBridge");
+                    ticket = bridge.CallStatic<int>("start",cache,number);
+                } catch (AndroidJavaException) { bridge?.Dispose(); bridge = null; }
+                if (bridge != null) using (bridge) {
+                    sbyte[] data = null;
+                    float timeout=Time.realtimeSinceStartup+15f;
+                    while (generation == manualGeneration && Time.realtimeSinceStartup<timeout) {
+                        yield return null;
+                        if (generation != manualGeneration) yield break;
+                        try { data = bridge.CallStatic<sbyte[]>("poll",ticket); }
+                        catch (AndroidJavaException) { break; }
+                        if (data != null) break;
                     }
-                    else Destroy(rendered);
+                    if (generation != manualGeneration) yield break;
+                    if (data != null && data.Length > 0) {
+                        var png = new byte[data.Length];
+                        Buffer.BlockCopy(data,0,png,0,data.Length);
+                        var rendered = new Texture2D(2,2,TextureFormat.RGB24,false);
+                        if (rendered.LoadImage(png,true)) {
+                            truckPageImage = rendered;
+                            Debug.Log("TRUCK_MANUAL_RENDERED " + truckManualStep.id + " " + number);
+                        } else Destroy(rendered);
+                    }
                 }
-                catch (Exception) { /* The original page link remains available on renderer failure. */ }
                 if (truckPageImage == null) manualMessage = "페이지를 열지 못했어요. 원본 PDF에서 " + number + "쪽을 열어 주세요.";
             }
             finally
             {
                 if (File.Exists(partial)) File.Delete(partial);
-                if (File.Exists(pageFile)) File.Delete(pageFile);
+
             }
 #else
             manualMessage = "원본 PDF에서 " + number + "쪽을 열어 주세요.";

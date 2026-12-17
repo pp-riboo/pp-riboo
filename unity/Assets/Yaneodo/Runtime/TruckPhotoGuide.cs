@@ -100,12 +100,8 @@ namespace Yaneodo
         {
             var next = Array.Find(arrivalIndex.steps, r => r.component == arrivalStep.component &&
                 r.manual_step == arrivalStep.manual_step + 1);
-            if (next != null && !string.IsNullOrEmpty(next.model_key)) OpenTruckStep(next);
-            else
-            {
-                if (next != null) arrivalScroll.y = Array.IndexOf(arrivalIndex.steps, next) * 65f;
-                Go(Page.ArrivalSteps);
-            }
+            if (next != null) OpenBookStep(Array.IndexOf(arrivalIndex.steps, next));
+            else Go(Page.ArrivalSteps);
         }
 
         void OpenTruckRepair()

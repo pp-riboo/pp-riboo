@@ -1,0 +1,17 @@
+*
+!.gitignore
+!*.py
+!*.md
+!demo.csv
+!checksums.json
+!alignment_parity.json
+!pose_dev.json
+!manifest/
+!manifest/*.json
+!reference/
+!reference/*.py
+!logs/
+!logs/**/
+!logs/**/*.json
+.local/
+__pycache__/

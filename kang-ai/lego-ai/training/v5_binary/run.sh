@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+cd "$HOME/lego-ai"
+source scripts/setup_gpu.sh
+set -eo pipefail
+cd "$HOME/lego-ai"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 USE_TF=0 USE_TORCH=1
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 NUMEXPR_NUM_THREADS=2
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONHASHSEED=42
+mkdir -p results/v5_binary/logs
+log="results/v5_binary/logs/$(date +%Y%m%d_%H%M%S)_$$.log"
+echo "[LOG] $log"
+python3 -u "$here/train5.py" "$@" 2>&1 | tee "$log"
+

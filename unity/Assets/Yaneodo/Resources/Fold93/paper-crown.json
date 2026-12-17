@@ -1,0 +1,39 @@
+{
+ "id": "paper-crown",
+ "title": "왕관",
+ "category": "origami",
+ "steps": [
+  {
+   "id": "paper-crown-01",
+   "index": 1,
+   "title": "삼각형 접기",
+   "instruction": "마름모로 놓고 아래 꼭짓점을 위로 올려 반 접어요.",
+   "model_key": "paper-crown-01",
+   "normal": "paper-crown-01-normal"
+  },
+  {
+   "id": "paper-crown-02",
+   "index": 2,
+   "title": "왼쪽 장식 올리기",
+   "instruction": "왼쪽 끝을 위로 올려 가운데 봉우리 옆에 놓아요.",
+   "model_key": "paper-crown-02",
+   "normal": "paper-crown-02-normal"
+  },
+  {
+   "id": "paper-crown-03",
+   "index": 3,
+   "title": "오른쪽 장식 올리기",
+   "instruction": "오른쪽도 같은 각도로 접어 세 봉우리를 만들어요.",
+   "model_key": "paper-crown-03",
+   "normal": "paper-crown-03-normal"
+  },
+  {
+   "id": "paper-crown-04",
+   "index": 4,
+   "title": "왕관 띠 접기",
+   "instruction": "밑변을 위로 조금만 접어 띠 모양을 만들어요.",
+   "model_key": "paper-crown-04",
+   "normal": "paper-crown-04-normal"
+  }
+ ]
+}

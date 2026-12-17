@@ -45,7 +45,7 @@ namespace Yaneodo
         {
             if (Active || Starting) yield break;
 #if !UNITY_ANDROID || UNITY_EDITOR
-            Status = "AR requires an ARCore Android device. Editor is not a device test.";
+            Status = "마커 안내는 ARCore 지원 안드로이드 기기에서 열 수 있어요.";
             yield break;
 #else
             // The ARM64 ARCore native library crashes under Android's x86 emulator
@@ -57,13 +57,13 @@ namespace Yaneodo
                 if ((hardware == "ranchu" || hardware == "goldfish") && abis != null && abis.Length > 0 &&
                     abis[0].StartsWith("x86", System.StringComparison.OrdinalIgnoreCase))
                 {
-                    Fail("ARCore unsupported in this ARM64 app on an x86 emulator. Use photo or 3D guidance.");
+                    Fail("이 에뮬레이터에서는 마커 추적을 사용할 수 없어요. 사진 겹쳐 보기나 3D 안내를 이용하세요.");
                     yield break;
                 }
             }
             Starting = true;
             int request = ++generation;
-            Status = "Starting ARCore...";
+            Status = "AR 카메라를 준비하고 있어요.";
             if (sessionRoot == null || imageManager == null) { Fail("AR scene references missing."); yield break; }
             var settings = XRGeneralSettings.Instance;
             if (settings == null || settings.Manager == null) { Fail("AR loader settings missing. Run Yaneodo/Prepare Project."); yield break; }
@@ -73,14 +73,14 @@ namespace Yaneodo
                 ownsLoader = settings.Manager.activeLoader != null;
                 if (request != generation) { Exit(); yield break; }
             }
-            if (settings.Manager.activeLoader == null) { Fail("ARCore could not initialize on this device."); yield break; }
+            if (settings.Manager.activeLoader == null) { Fail("이 기기에서 AR 카메라를 시작하지 못했어요."); yield break; }
             settings.Manager.StartSubsystems();
             yield return ARSession.CheckAvailability();
             if (request != generation) yield break;
             if (ARSession.state == ARSessionState.NeedsInstall) yield return ARSession.Install();
             if (request != generation) yield break;
             if (ARSession.state == ARSessionState.Unsupported || ARSession.state == ARSessionState.NeedsInstall)
-            { Fail("ARCore unsupported or installation not completed."); Exit(); yield break; }
+            { Fail("AR 서비스를 사용할 수 없어요. 설치 및 기기 지원 여부를 확인하세요."); Exit(); yield break; }
             arCamera=sessionRoot.GetComponentInChildren<ARCameraManager>(true);
             cameraFrameReceived=false;
             if(arCamera!=null)arCamera.frameReceived+=OnCameraFrame;
@@ -90,11 +90,11 @@ namespace Yaneodo
             if(request!=generation)yield break;
             if(!cameraFrameReceived || ARSession.state!=ARSessionState.SessionTracking){
                 Debug.Log("GUIDE34_AR_NOT_READY camera="+cameraFrameReceived+" state="+ARSession.state);
-                Exit();Status="AR camera/tracking unavailable. Use 3D guidance.";yield break;
+                Exit();Status="카메라 추적을 시작하지 못했어요. 3D 안내로 돌아갈 수 있어요.";yield break;
             }
             if (ordinaryCamera != null) ordinaryCamera.enabled = false;
             Active = true; Starting = false;
-            Status = "Find the printed 15 cm marker. Place work on its right.";
+            Status = "15 cm 마커 전체를 비추고 오른쪽에서 조립 위치를 확인하세요.";
 #endif
         }
         void Fail(string message) { Starting = false; Status = message; }
@@ -112,14 +112,14 @@ namespace Yaneodo
                 if(Paper!=null)Paper.gameObject.SetActive(false);
                 if(Lego!=null) Lego.gameObject.SetActive(false);
                 if (Model != null) Model.gameObject.SetActive(false);
-                Status = "Marker not tracked / 마커를 비춰 주세요. Overlay hidden.";
+                Status = "마커를 찾고 있어요. 인쇄한 마커 전체를 비춰 주세요.";
                 return;
             }
             if(Lego!=null)
             {
                 Lego.gameObject.SetActive(true);
                 Lego.transform.SetPositionAndRotation(found.transform.TransformPoint(new Vector3(.18f,.002f,0)),found.transform.rotation*Quaternion.Euler(90,0,0)*Quaternion.Euler(UserPitch,UserYaw,0));Lego.transform.localScale=Vector3.one*UserScale;
-                Status="OMR marker-relative correction / 실제 부품 위치 정렬 아님";
+                Status="마커 추적 중 · 마커 옆에서 끼우는 위치를 확인하세요.";
                 return;
             }
             if(Paper!=null){Paper.gameObject.SetActive(true);Paper.transform.SetPositionAndRotation(found.transform.TransformPoint(new Vector3(.18f,.002f,0)),found.transform.rotation*Quaternion.Euler(90,0,0)*Quaternion.Euler(UserPitch,UserYaw,0));Paper.transform.localScale=Vector3.one*UserScale;Status="접기 안내 · 손가락으로 방향을 바꿀 수 있어요";return;}

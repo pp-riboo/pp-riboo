@@ -1,0 +1,14 @@
+[Unit]
+Description=Riboo 31146 HTTPS worker
+After=riboo-camera-r3.service riboo-v5.service
+StartLimitIntervalSec=300
+StartLimitBurst=8
+[Service]
+WorkingDirectory=%h/lego-ai/service/v5/aws-r3
+ExecStart=/usr/bin/python3 -I -B -u bridge.py run
+Restart=on-failure
+RestartSec=45
+UMask=0077
+NoNewPrivileges=yes
+[Install]
+WantedBy=default.target

@@ -23,17 +23,17 @@
     {
       "id": "lego-31146",
       "title": "헬리콥터 운송 트럭",
-      "subtitle": "레고 31146 · 설명서 96단계",
+      "subtitle": "레고 31146 · 96단계",
       "category": "lego",
       "product_number": "31146",
-      "cover": "Truck31146/cover",
+      "cover": "Truck31146/front-preview",
       "keywords": "트럭 헬리콥터 truck helicopter",
       "destination": "truck"
     },
     {
       "id": "paper-plane",
       "title": "종이비행기",
-      "subtitle": "직사각형 종이 · 7단계",
+      "subtitle": "정사각형 색종이 · 7단계",
       "category": "origami",
       "product_number": "",
       "cover": "Origami39/paper-plane-07-normal",

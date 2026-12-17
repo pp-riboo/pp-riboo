@@ -1,0 +1,39 @@
+{
+ "id": "paper-tree",
+ "title": "전나무",
+ "category": "origami",
+ "steps": [
+  {
+   "id": "paper-tree-01",
+   "index": 1,
+   "title": "왼쪽 사선 접기",
+   "instruction": "위 꼭짓점을 잡고 왼쪽 변을 세로 중심선에 맞춰요.",
+   "model_key": "paper-tree-01",
+   "normal": "paper-tree-01-normal"
+  },
+  {
+   "id": "paper-tree-02",
+   "index": 2,
+   "title": "오른쪽 사선 접기",
+   "instruction": "오른쪽도 같은 위치에서 대칭으로 접어요.",
+   "model_key": "paper-tree-02",
+   "normal": "paper-tree-02-normal"
+  },
+  {
+   "id": "paper-tree-03",
+   "index": 3,
+   "title": "아래 접기",
+   "instruction": "아래 꼭짓점을 위로 접어 나뭇가지 끝을 만들어요.",
+   "model_key": "paper-tree-03",
+   "normal": "paper-tree-03-normal"
+  },
+  {
+   "id": "paper-tree-04",
+   "index": 4,
+   "title": "꼭대기 다듬기",
+   "instruction": "꼭대기를 살짝 접어요. 접힌 면을 뒤로 돌려 보세요.",
+   "model_key": "paper-tree-04",
+   "normal": "paper-tree-04-normal"
+  }
+ ]
+}

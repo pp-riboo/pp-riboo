@@ -70,10 +70,20 @@ namespace Yaneodo.Editor
 
         static void ConfigurePlayer()
         {
-            PlayerSettings.companyName = "ilovegcu";
-            PlayerSettings.productName = "야 너도 할수있어";
-            PlayerSettings.bundleVersion = "0.1.0";
-            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "org.ppriboo.yaneodo.dev");
+            PlayerSettings.companyName = "pp-riboo";
+            var output = Environment.GetEnvironmentVariable("YANEODO_BUILD_OUTPUT") ?? "";
+            bool preview = string.Equals(Path.GetFileName(output.TrimEnd('/', '\\')), "guide-preview", StringComparison.OrdinalIgnoreCase);
+            bool rehearsal = string.Equals(Path.GetFileName(output.TrimEnd('/', '\\')), "guide-rehearsal", StringComparison.OrdinalIgnoreCase);
+            PlayerSettings.productName = preview ? "리부 가이드" : "야 너도 할수있어";
+            PlayerSettings.bundleVersion = preview ? "0.2.95-preview" : "0.1.0";
+            if (preview) PlayerSettings.Android.bundleVersionCode = 95;
+            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, preview ? "org.ppriboo.yaneodo.lab87" : "org.ppriboo.yaneodo.dev");
+            if(rehearsal) {
+                PlayerSettings.productName = "리부 조립 가이드 · 시연";
+                PlayerSettings.bundleVersion = "0.2.1";
+                PlayerSettings.Android.bundleVersionCode = 3;
+                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android,"org.ppriboo.yaneodo.rehearsal");
+            }
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             PlayerSettings.Android.targetSdkVersion = (AndroidSdkVersions)36;
@@ -87,7 +97,8 @@ namespace Yaneodo.Editor
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { GraphicsDeviceType.OpenGLES3 });
             PlayerSettings.colorSpace = ColorSpace.Gamma;
-            PlayerSettings.insecureHttpOption = InsecureHttpOption.DevelopmentOnly;
+            // USB forwarding uses HTTP on the device loopback. ApiClient requires HTTPS for remote hosts.
+            PlayerSettings.insecureHttpOption = InsecureHttpOption.AlwaysAllowed;
             PlayerSettings.defaultScreenWidth = 720; PlayerSettings.defaultScreenHeight = 1280;
             PlayerSettings.runInBackground = false;
         }
@@ -117,7 +128,7 @@ namespace Yaneodo.Editor
                 arcoreSettings = ScriptableObject.CreateInstance<ARCoreSettings>();
                 AssetDatabase.CreateAsset(arcoreSettings, arcorePath);
             }
-            arcoreSettings.requirement = ARCoreSettings.Requirement.Required;
+            arcoreSettings.requirement = ARCoreSettings.Requirement.Optional;
             // Marker tracking needs ARCore, but not the optional depth API.
             arcoreSettings.depth = ARCoreSettings.Requirement.Optional;
             ARCoreSettings.currentSettings = arcoreSettings;
@@ -188,14 +199,22 @@ namespace Yaneodo.Editor
                 throw new BuildFailedException("APK output must remain inside the project Builds directory.");
             Directory.CreateDirectory(outputDirectory);
             string apk = Path.Combine(outputDirectory, "yaneodo-dev.apk");
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
-            {
+            // The Windows arcoreimg executable cannot open UTF-8 paths from an image list.
+            if (Application.platform == RuntimePlatform.WindowsEditor && Array.Exists(Path.GetTempPath().ToCharArray(), c => c > 127))
+                throw new BuildFailedException("Set TEMP and TMP to an ASCII-only build directory before starting Unity.");
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes = new[] { ScenePath }, locationPathName = apk, target = BuildTarget.Android,
-                options = BuildOptions.Development | BuildOptions.AllowDebugging
+                options = BuildOptions.None
             });
             File.WriteAllText(Path.Combine(outputDirectory, "build-report.txt"),
                 "result=" + report.summary.result + "\nerrors=" + report.summary.totalErrors + "\nwarnings=" + report.summary.totalWarnings + "\nsize=" + report.summary.totalSize + "\nphysical_device_test=not_run\n");
-            if (report.summary.result != BuildResult.Succeeded) throw new BuildFailedException("Android build failed. See Editor log and Builds/build-report.txt.");
+            foreach (var step in report.steps)
+                foreach (var msg in step.messages)
+                    if (msg.type == LogType.Error || msg.type == LogType.Exception) {
+                        var line=System.Text.RegularExpressions.Regex.Replace(msg.content, @"[a-zA-Z]:[\\/]\S+", "[file]");
+                        Debug.Log("LAB81 BUILDERR "+line.Substring(0, Math.Min(line.Length,154)));
+                    }
+            if (report.summary.result != BuildResult.Succeeded || report.summary.totalErrors > 0) throw new BuildFailedException("Android build failed. See Editor log and Builds/build-report.txt.");
             Debug.Log("YANEODO_APK_BUILT: " + apk + "; device verification remains required.");
         }
     }

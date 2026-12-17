@@ -1,0 +1,31 @@
+{
+ "id": "paper-jewel",
+ "title": "보석",
+ "category": "origami",
+ "steps": [
+  {
+   "id": "paper-jewel-01",
+   "index": 1,
+   "title": "윗면 만들기",
+   "instruction": "마름모 위쪽 끝을 내려 평평하게 만들어요.",
+   "model_key": "paper-jewel-01",
+   "normal": "paper-jewel-01-normal"
+  },
+  {
+   "id": "paper-jewel-02",
+   "index": 2,
+   "title": "왼쪽 옆면 정리",
+   "instruction": "왼쪽 모서리를 가운데 쪽으로 살짝 접어요.",
+   "model_key": "paper-jewel-02",
+   "normal": "paper-jewel-02-normal"
+  },
+  {
+   "id": "paper-jewel-03",
+   "index": 3,
+   "title": "오른쪽 옆면 정리",
+   "instruction": "오른쪽도 같은 위치에서 대칭으로 접어요.",
+   "model_key": "paper-jewel-03",
+   "normal": "paper-jewel-03-normal"
+  }
+ ]
+}

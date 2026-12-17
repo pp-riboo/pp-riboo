@@ -1,0 +1,8 @@
+[Unit]
+Description=Riboo inspection expiry
+[Timer]
+OnBootSec=30
+OnUnitActiveSec=30
+AccuracySec=3s
+[Install]
+WantedBy=timers.target

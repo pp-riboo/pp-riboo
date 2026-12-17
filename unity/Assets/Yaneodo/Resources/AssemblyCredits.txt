@@ -1,0 +1,42 @@
+31146 LDraw model by Marc Giraudet [Mad_Marc], CC BY 2.0
+https://forums.ldraw.org/post-53867.html
+https://creativecommons.org/licenses/by/2.0/
+LDraw.org Parts Library and embedded parts, CC BY 4.0 / CC BY 2.0
+https://library.ldraw.org/  https://creativecommons.org/licenses/by/4.0/
+Converted to metric triangle meshes and regrouped by instruction step.
+Alex Taylor [anathema]
+Chris Dee [cwdee]
+Donald Sutter [technog]
+Edwin Pilobello [g_fly]
+Franklin W. Cain [fwcain]
+Gerald Lasser [GeraldLasser]
+Guy Vivan [guyvivan]
+J.C. Tchang [tchang]
+James Jessiman
+Lutz Uhlmann [El-Lutzo]
+Magnus Forsberg [MagFors]
+Marc Klein [marckl]
+Mark Kennedy [mkennedy]
+Massimo Maso [Sirio]
+Max Martin Richter [MMR1988]
+Michael Heidemann [mikeheide]
+N. W. Perry [Plastikean]
+Niels Karsdorp [nielsk]
+Niklas Buchmann [NiklasB]
+Orion Pobursky [OrionP]
+Owen Burgoyne [C3POwen]
+Paul Easter [pneaster]
+Philippe Hurbain [Philo]
+Remco Braak [remco1974]
+Rene Rechthaler [Blechtaler]
+Rolf Osterthun [Rolf]
+Santeri Piippo [arezey]
+Steffen [Steffen]
+Steve Bliss [sbliss]
+Takeshi Takahashi [RainbowDolphin]
+Tim Gould [timgould]
+Tore Eriksson [Tore_Eriksson]
+Ulrich Röder [UR]
+Vincent Messenet [Cheenzo]
+Willy Tschager [Holly-Wood]
+[PTadmin]

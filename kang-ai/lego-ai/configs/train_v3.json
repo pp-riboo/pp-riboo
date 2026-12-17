@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "resolution": 512,
+  "samples": 32,
+  "seed": 42,
+  "depth": {
+    "dtype": "float32",
+    "units": "m",
+    "definition": "camera_z",
+    "invalid": "nan"
+  },
+  "camera_contract": {
+    "azimuth_deg": [
+      0,
+      360
+    ],
+    "elevation_deg": [
+      10,
+      75
+    ],
+    "roll_deg": [
+      -10,
+      10
+    ],
+    "geometry_anchor": "normal_stage",
+    "framing": "projected_bbox",
+    "reference_pairing": "same_pose_initial_bank_angle_pairing_after_geometry_validation"
+  },
+  "environment_contract": {
+    "reference": "independent",
+    "normal_error_query": "shared",
+    "vary_by_view": true
+  },
+  "pilot_targets": [],
+  "profile_id": "train_v3",
+  "stage_selection": "all",
+  "views_per_stage": 8,
+  "error_budget": {
+    "missing": 2,
+    "wrong_position": 2,
+    "wrong_rotation": 2
+  }
+}

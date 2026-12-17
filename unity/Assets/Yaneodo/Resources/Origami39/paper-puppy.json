@@ -1,0 +1,39 @@
+{
+ "id": "paper-puppy",
+ "title": "강아지 얼굴",
+ "category": "origami",
+ "steps": [
+  {
+   "id": "paper-puppy-01",
+   "index": 1,
+   "title": "거꾸로 삼각형",
+   "instruction": "마름모로 놓고 위 꼭짓점을 아래 꼭짓점에 맞춰 접어요.",
+   "model_key": "paper-puppy-01",
+   "normal": "paper-puppy-01-normal"
+  },
+  {
+   "id": "paper-puppy-02",
+   "index": 2,
+   "title": "왼쪽 귀 접기",
+   "instruction": "왼쪽 꼭짓점을 비스듬히 아래로 접어 귀를 만들어요.",
+   "model_key": "paper-puppy-02",
+   "normal": "paper-puppy-02-normal"
+  },
+  {
+   "id": "paper-puppy-03",
+   "index": 3,
+   "title": "오른쪽 귀 접기",
+   "instruction": "오른쪽도 같은 위치에서 대칭으로 접어요.",
+   "model_key": "paper-puppy-03",
+   "normal": "paper-puppy-03-normal"
+  },
+  {
+   "id": "paper-puppy-04",
+   "index": 4,
+   "title": "턱 접기",
+   "instruction": "아래 끝을 살짝 올려 접고 얼굴에 눈과 코를 그려 보세요.",
+   "model_key": "paper-puppy-04",
+   "normal": "paper-puppy-04-normal"
+  }
+ ]
+}

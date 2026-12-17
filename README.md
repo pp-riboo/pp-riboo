@@ -1,80 +1,49 @@
-# pp-riboo · 야 너도 할 수 있어!
+# 야 너도 할 수 있어! · RIBOO
 
-Unity/C# Android 가이드 앱과 Python API, 레고·종이접기 비전 학습 실험 코드입니다. 가이드 선택, 촬영, 검사 결과, 3D 수정 안내, 재촬영 검증을 연결하는 프로젝트입니다.
+설명서만으로 따라 하기 어려운 레고 조립과 종이접기를 단계별 영상, 회전 가능한 3D 모형과 사진 검사로 돕는 Android 앱이다.
 
-## 현재 상태
+**제출본 구성** · Android 시연에는 v95 앱의 내장 검사 기능을 사용한다. 통합 연구 모델은 카메라 R3 → 정상 CAD 렌더링 → V5 비교 순서의 서버용 소스다. V5 판정 가중치와 원 분할 파일은 전달 대기 중이며 앱에서 V5 서버까지 연결한 검증은 완료되지 않았다. [파일 준비와 확인](integration/README.md)을 참고한다.
 
-**31146 팀 테스트** · Windows에서 Python 3.12 설치 후 `start-31146.cmd`를 실행하면 공개 3D 모형만으로 11·40단계 오류 판정, 부품 수정 동작, 정상 재검사를 시험할 수 있습니다. [검증 결과와 실행 조건](docs/truck31146-step61.md)
+| 브랜치 | 내용 |
+|---|---|
+| [main](https://github.com/pp-riboo/pp-riboo/tree/main) | 최종 제출 소스와 통합 모델 구성 |
+| [Kang-ai](https://github.com/pp-riboo/pp-riboo/tree/Kang-ai) | V5 비교 모델 학습·추론, 카메라 워커와 서버 |
+| [L_model](https://github.com/pp-riboo/pp-riboo/tree/L_model) | RF-DETR-Seg Small·DINOv2, 학습 코드와 공개 연구 자료 |
+| [App_Guide](https://github.com/pp-riboo/pp-riboo/tree/App_Guide) | Unity v95, Android 설치 파일, 모델링과 출처 |
+| [Demo_Materials](https://github.com/pp-riboo/pp-riboo/tree/Demo_Materials) | 제출용 발표자료, 보고서, 1분·전체 시연 영상 |
 
-**학습 모델 제공:** [v60 실험용 모델 Release](https://github.com/pp-riboo/pp-riboo/releases/tag/truck-real-v60-experimental)에 기반 가중치·학습된 판단층·독립 추론 코드를 제공합니다. [설치 및 설명서/실사진 검증 결과](docs/model-release-v60.md)를 확인하세요. 정확도가 낮아 자동 조립 승인은 비활성입니다. 학습 사진과 개인정보는 포함하지 않습니다.
+## 제출 자료
 
-- 앱 화면, 단계 진행, 사진 선택/촬영 연결, 3D 회전·부품 표시, AR Foundation/ARCore 연결 코드가 있습니다.
-- 레고 31040·21340의 LDraw 기반 기하와 31146의 수작업으로 재구성한 초기 3단계 기하를 포함합니다. 31146 전체 제품의 공식 OMR 모델이 아닙니다.
-- 종이접기 가이드와 자체 제작 접기 기하/동작이 포함됩니다.
-- 연구용 학습·추론 코드가 포함되지만, 실제 사진의 모든 오류를 판정하는 완성 모델은 아닙니다. 실제 촬영 평가와 실기기 AR 정렬 검증이 필요합니다.
-- `fixture`는 화면/흐름 검사용 결과입니다. 실제 AI 결과로 간주하지 않습니다. 가중치나 검증 자료가 없는 실제 분석은 `unavailable`/보류로 처리해야 합니다.
+- [최종 발표자료](Demo_Materials/RIBOO_최종발표자료.pptx) · [최종 보고서](Demo_Materials/RIBOO_최종보고서.pdf)
+- [60초 시연](Demo_Materials/RIBOO_시연영상_60s.mp4) · [전체 시연 4분 48.6초](Demo_Materials/RIBOO_시연영상_Full.mp4) · [저장소 안내](Demo_Materials/RIBOO_깃허브링크.txt)
 
-## 공개본 구성과 제외 항목
+영상은 Android 에뮬레이터에서 녹화한 v95 앱의 휴대폰 경량 검사다. 같은 31146 오류를 두 각도에서 관찰하고 별도로 촬영한 정상 사진으로 재검사한다. 사진 위 안내는 정지 사진 기반이다. 서버 V5의 실시간 추론이나 실기기 AR 검증으로 해석하지 않는다. GitHub에서 영상 미리보기가 열리지 않으면 Download raw file로 내려받는다.
 
-이 저장소는 개발 폴더를 그대로 공개한 것이 아니라 별도로 만든 소스 공개본입니다. 원본 데이터나 기존 학습 기록은 삭제하지 않았습니다.
+## Android에서 시연하기
 
-| 경로 | 내용 |
-| --- | --- |
-| `unity/` | Unity 프로젝트, C#/Java 코드, 셰이더, 재배포 고지가 있는 3D 자산 |
-| `server/` | FastAPI API, DB/저장소 어댑터, 검사 계약과 테스트 |
-| `research/` | 버전별 학습·평가·추론 스크립트; 데이터/가중치 미포함 |
-| `assets/guides/` | 가이드 정의, 설명서 단계 인덱스, 기하 출처 고지 |
-| `tools/`, `scripts/` | 데이터 준비/빌드/검증 도구 |
-| `infra/` | 배포 설정 예제; 실제 비밀번호/주소 미포함 |
+1. [앱 브랜치 ZIP](https://github.com/pp-riboo/pp-riboo/archive/refs/heads/App_Guide.zip)을 내려받아 짧은 경로에 압축을 푼다. Git으로 받은 경우에도 아래 절차가 같다.
+2. Windows에서는 `android/Make-APK.cmd`를 실행한다. macOS나 Linux에서는 저장소 루트에서 `python3 android/make_apk.py`를 실행한다. 분할 파일 5개를 합치고 [원본 SHA-256](android/SHA256.txt)을 검사한다. 결과는 `android/RIBOO-v95.apk`다. 실행기는 기존 파일을 덮어쓰지 않는다.
+3. ARM64 Android 기기에 APK를 복사해 설치하거나 Android Platform Tools로 `adb install -r android/RIBOO-v95.apk`를 실행한다. Android 개발·시연 빌드다. 서명 충돌 시 기존 앱을 임의로 삭제하지 않는다.
+4. 레고 → 31146 → 단계별 사진 검사 → 트럭 → 11 → 휴대폰으로 검사를 선택한다. 사진에서 확인할 곳을 보고 3D 수정 방법을 확인한 뒤 같은 구도로 다시 검사한다. 다음 단계는 사용자가 확인한다. 종이접기는 기본형 또는 작품을 선택해 속도와 시점을 바꿔 가며 본다.
 
-직접 촬영한 사진과 `wrong.zip`, 다운로드한 학습 사진/영상, 개별 사진 라벨·평가 출력, DB, 로그, 화면 녹화, APK, 서명키, 인증정보, 개인 경로, PC 식별자는 공개하지 않습니다. 공식 설명서 PDF·제품 표지·실사진 예제 및 가이드 영상도 묶지 않았습니다. v60 가중치는 별도 Release로 제공하며 Git 소스 이력에는 넣지 않습니다. 따라서 일부 미디어/연구 기능은 별도 자산을 준비해야 동작합니다. 미디어를 삭제한 완성 APK가 아니라 개발용 소스 공개본입니다.
+## 소스와 빌드
 
-## API 실행과 테스트
+- [Unity 프로젝트](unity)는 Unity 6000.3.18f1, C#, Android Build Support, SDK·NDK·OpenJDK가 필요하다. Unity Hub에서 unity 폴더를 열고 Android 플랫폼으로 전환한 뒤 패키지 복구를 기다린다.
+- Windows에서 Unity를 닫고 루트의 [Build-Android88.cmd](Build-Android88.cmd)를 실행한다. 파일명은 기존 실행기 이름이며 실제 버전은 [BuildTools.cs](unity/Assets/Yaneodo/Editor/BuildTools.cs)에서 guide-preview 출력에 대해 0.2.95-preview로 설정한다. 설치 위치가 다르면 UNITY_EDITOR에 Unity.exe 경로를 지정한다. 결과는 `unity/Builds/guide-preview/yaneodo-dev.apk`다.
+- [앱 코드](unity/Assets/Yaneodo/Runtime) · [모델과 리소스](unity/Assets/Yaneodo/Resources) · [접기 제작 참고 코드](modeling/paper95) · [작품별 점검표](evidence/05_Paper.csv) · [단계와 부품](evidence/03_PartIndex.csv)
+- [외부 출처와 라이선스](THIRD_PARTY_NOTICES.md) · [조립 모델 출처](unity/Assets/Yaneodo/Resources/AssemblyCredits.txt) · [패키지](unity/Packages/manifest.json). LDraw·OMR은 조립 모형 자료다. 종이접기 제작 스크립트에는 이전 단계에서 만든 리소스가 필요한 항목도 있다. 앱 빌드에는 완성된 리소스가 들어 있다.
 
-프로젝트 루트에서 Python 가상환경을 만든 후 실행합니다. 아래 PowerShell 명령에는 개인 경로가 필요하지 않습니다.
+## V5 비교 모델과 서버
 
-```powershell
-python -m venv .venv
-.venv/Scripts/python.exe -m pip install -r server/requirements.txt
-$env:PYTHONPATH = (Resolve-Path server).Path
-.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
+[팀 소스 설명](kang-ai/README.md) · [V5 학습](kang-ai/lego-ai/training/v5_binary) · [카메라 R3](kang-ai/lego-ai/service/v5/camera-r3) · [판정 워커](kang-ai/lego-ai/service/v5/worker-r1) · [검사 API](kang-ai/riboo-aws/inspections/README.md) · [서버 구성](kang-ai/riboo-aws/campus/README.md)
 
-다른 터미널에서:
+카메라 정렬 모듈이 31146의 위치와 시점을 추정한다. 정렬을 보류하면 재촬영을 요청한다. 통과하면 Blender 4.2.1 Cycles로 같은 시점의 정상 CAD를 렌더링한다. V5는 정렬된 기준과 사용자 사진의 512×512 RGB 쌍을 DINOv3와 학습된 비교 모듈로 판정한다. 두 모델의 판정 점수를 평균하지 않는다.
 
-```powershell
-$env:PYTHONPATH = (Resolve-Path server).Path
-.venv/Scripts/python.exe -m pytest server/tests/test_api.py server/tests/test_upload_limits.py -q
-```
+이 브랜치의 서버 주소와 계정은 예시다. 실제 서비스 접근 정보는 포함하지 않는다. 학과 서버와 AWS 이용은 해당 기관에서 승인한 범위 내에서만 한다. V5 체크포인트 best.pt, 학습 시점의 split.json, 승인된 DINOv3 백본이 별도로 필요하다. 통합 지원 도구와 CAD는 [main](https://github.com/pp-riboo/pp-riboo/tree/main/integration)에 있다.
 
-`server/.env.example`은 설정 예시이며 자동으로 읽히는 파일이 아닙니다. 필요한 값을 실행 환경에 설정하세요. 실제 모델이 없을 때 연구 플래그를 켜서 정상 결과를 만들어내지 마세요. 테스트는 임시 생성 이미지를 사용합니다.
+## PC 모델과 학습 자료
 
-## Unity 실행
-
-Unity Hub에서 `unity/`를 열고 `unity/ProjectSettings/ProjectVersion.txt`의 Editor 버전 및 Android Build Support를 설치합니다. 유효한 Unity 라이선스가 필요합니다. `Yaneodo/1 Prepare Project and Scene`으로 장면을 준비한 후 Play 또는 Android 빌드를 실행합니다.
-
-배치 빌드 예시(사용자 환경의 Editor 경로를 `UNITY_EXE`로 지정):
-
-```powershell
-& $env:UNITY_EXE -batchmode -quit -projectPath ./unity -executeMethod Yaneodo.Editor.BuildTools.BuildAndroid -logFile ./unity-build.log
-```
-
-공개본의 앱 식별자는 `org.ppriboo.yaneodo.dev`입니다. 카메라 AR 검증에는 ARCore 지원 Android 실기기가 필요합니다. 합성 이미지나 에뮬레이터 테스트는 실기기 AR 검증을 대체하지 않습니다. 이 공개본에서 새 APK 빌드를 완료했다고 주장하지 않습니다.
-
-## 학습 재현 및 남은 작업
-
-연구 스크립트는 버전마다 데이터 형식·의존성이 다릅니다. 소스만으로 즉시 전체 학습이 재현되지는 않습니다. 각 스크립트의 입력 경로와 `requirements*.txt`를 확인하고, 원본 배포처 이용조건에 따라 자료를 별도로 준비해야 합니다. 실험 결과 JSON, 분할 목록, 체크포인트는 공개본에서 제외되어 있습니다.
-
-1. 제품·설명서 단계·부품 ID·정상/오류 유형·오류 위치 라벨을 갖춘 자료 준비.
-2. 같은 오류 사례의 여러 각도를 하나의 그룹으로 묶어 학습/개발/독립 평가 분리.
-3. 실제 정상 사진과 실제 오류 사진 모두로 오경보·누락·위치·단계 검색 평가.
-4. 검증된 모델만 명시적으로 앱에 연결하고 재촬영·부품 수정·실기기 AR 검증.
-5. 누락된 가이드 미디어를 이용조건 확인 후 로컬에서 재생성/확보.
-
-AWS의 저사양 웹/API·DB 용도와 AI 학습/추론 서버는 별도로 구성합니다. 학과 AI 서버를 웹/DB/Docker 배포 서버로 사용하지 않습니다. `infra/` 예제를 실제 운영환경에 적용하기 전 해당 기관 제한을 확인하세요.
-
-## 개인정보 및 라이선스
-
-`python scripts/check-public-snapshot.py`로 공개 파일을 점검할 수 있습니다. 이 검사는 알려진 패턴을 확인하며 모든 비밀 유출을 수학적으로 보장하지는 않습니다. 새 촬영 자료·체크포인트·로그는 저장소에 추가하지 마세요.
-
-외부 저작물 출처와 라이선스는 `THIRD_PARTY_NOTICES.md`를 참고하세요. 프로젝트 자체 코드의 공개 라이선스는 아직 정하지 않았습니다. GitHub 공개 설정만으로 별도의 오픈소스 라이선스가 부여되지는 않습니다.
+- Windows x64에서 `Start-Riboo.cmd files`로 [Team v1](https://github.com/pp-riboo/pp-riboo/releases/tag/riboo-team-v1)의 가중치·도구를 받아 무결성을 확인한다. `Start-Riboo.cmd lite-check`는 경량, `Start-Riboo.cmd check`는 CUDA 12.4와 BF16 지원 GPU가 필요한 Core 점검이다. [설치·문제 해결](Team/README.md)을 참고한다. PC 실행기는 기존 Core/Lite를 실행한다.
+- [Core 추론](Team/Core/core92.py)에서 RF-DETR-Seg Small과 DINOv2 계열 특징을 사용한다. 공개 가중치 5개는 riboo-v81, camera, surface, local, expert다. 릴리스 ZIP과 내부 파일 검증값은 [체크섬](research/pc-ai/checksums.json)에 있다.
+- [학습 소스](research/rfassembly)에서 vision81.py·fit81.py는 검출, detector83.py는 가시 부품 실험, student85.py와 phone85.py는 경량화 관련 코드다. 이전 실험 의존 코드가 포함된다. 전체 연구를 재학습하려면 원 데이터와 원래의 작업 디렉터리 구성이 추가로 필요하다.
+- [공개 연구 키트](research/pc-ai/README.md) · [데이터 준비](research/pc-ai/DATA.md) · [출처와 사용 조건](research/pc-ai/SOURCES.md) · [지표](evidence/09_Metrics.csv) · [합성 자료 통계](evidence/10_Synthetic.csv). 개인 촬영 원본, 비공개 학습 자료와 시험 정답은 제외했다. 시연영상에는 시연을 위해 선택한 실제 조립 사진이 보인다.

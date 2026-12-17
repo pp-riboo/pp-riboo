@@ -133,6 +133,7 @@
     },
     {
       "id": "truck-10",
+      "instruction": "검은 4×4 판과 긴 판을 얹어요. 차체 위에서 앞뒤로 한 칸 밀리지 않았는지 그림의 펜더와 판 끝을 맞춰 보세요.",
       "component": "truck",
       "manual_step": 10,
       "pdf_pages": [
@@ -159,6 +160,7 @@
     },
     {
       "id": "truck-12",
+      "instruction": "검은 곡면 덮개 두 개를 양쪽 펜더 위에 얹어요. 옆에서 보고 양끝이 같은 만큼 튀어나오는지 그림과 비교하세요.",
       "component": "truck",
       "manual_step": 12,
       "pdf_pages": [
@@ -354,6 +356,7 @@
     },
     {
       "id": "truck-27",
+      "instruction": "따로 만든 운전석을 차체에 끼워요. 투명 창과 펜더의 방향을 그림에 맞춘 다음 눌러 주세요.",
       "component": "truck",
       "manual_step": 27,
       "pdf_pages": [

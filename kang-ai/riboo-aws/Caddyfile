@@ -1,0 +1,17 @@
+{
+    auto_https disable_redirects
+}
+
+https://{$RIBOO_DOMAIN} {
+    tls /etc/caddy/riboo/fullchain.pem /etc/caddy/riboo/privkey.pem
+    route {
+        @write not method GET HEAD
+        respond @write 405
+        request_body {
+            max_size 16384
+        }
+        @pilot path /healthz /v1/guide-library.json /v1/products
+        reverse_proxy @pilot 127.0.0.1:8000
+        respond 404
+    }
+}

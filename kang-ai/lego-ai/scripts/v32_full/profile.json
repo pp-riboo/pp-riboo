@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "resolution": 512,
+  "samples": 32,
+  "seed": 42,
+  "depth": {
+    "dtype": "float32",
+    "units": "m",
+    "definition": "camera_z",
+    "invalid": "nan"
+  },
+  "camera_contract": {
+    "azimuth_deg": [
+      0,
+      360
+    ],
+    "elevation_deg": [
+      10,
+      75
+    ],
+    "roll_deg": [
+      -10,
+      10
+    ],
+    "geometry_anchor": "normal_stage",
+    "framing": "projected_bbox",
+    "reference_pairing": "canonical_relative_rotation_and_view_angle_le_5_deg"
+  },
+  "environment_contract": {
+    "reference": "independent",
+    "normal_error_query": "shared",
+    "vary_by_view": true
+  },
+  "pilot_targets": [
+    "31048/lakeside_lodge",
+    "31066/rover",
+    "31066/shuttle",
+    "31066/space_base",
+    "31157/peacock",
+    "31161/phoenix",
+    "31161/sea_serpent",
+    "31161/dragon",
+    "31153/modern_house"
+  ],
+  "profile_id": "full_v32_312",
+  "stage_selection": "all",
+  "views_per_stage": 4,
+  "error_budget": {
+    "missing": 2,
+    "wrong_position": 2,
+    "wrong_rotation": 2
+  }
+}

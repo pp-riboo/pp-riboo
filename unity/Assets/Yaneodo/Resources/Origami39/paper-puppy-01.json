@@ -1,0 +1,1 @@
+{"schema_version":1,"model_key":"paper-puppy-01","axis_from":[-0.174,0.0,0.0],"axis_to":[0.174,0.0,0.0],"angle":-180,"color":[0.7176470588235294,0.5058823529411764,0.3137254901960784],"units":"metres","authored":true,"faces":[{"vertices":[-0.087,0.0,0.0,0.087,0.0,0.0,0.0,0.087,0.0],"moving":true},{"vertices":[-0.087,0.0,0.0,0.0,-0.087,0.0,0.087,0.0,0.0],"moving":false}]}

@@ -1,0 +1,1 @@
+{"schema_version":1,"model_key":"paper-cat-01","axis_from":[-0.13,0.0,0.0],"axis_to":[0.13,0.0,0.0],"angle":180,"color":[0.8431372549019608,0.5411764705882353,0.4],"units":"metres","authored":true,"faces":[{"vertices":[-0.087,0.0,0.0,0.087,0.0,0.0,0.0,0.087,0.0],"moving":false},{"vertices":[-0.087,0.0,0.0,0.0,-0.087,0.0,0.087,0.0,0.0],"moving":true}]}

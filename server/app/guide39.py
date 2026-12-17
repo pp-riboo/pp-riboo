@@ -67,6 +67,13 @@ def _infer(settings,data,mode,key=''):
         ready = worker.parent/'model.json' if worker == portable else worker.parent/'private/freeze.json'
         if not ready.is_file():
             raise HTTPException(503, 'Local real-photo research model is not prepared')
+    elif mode == 'loose':
+        if key != PRODUCT:
+            raise HTTPException(422, 'Unsupported loose-part catalog')
+        bundle = Path(os.environ.get('RIBOO_31146_RANKER_DIR', ROOT/'tmp/loose-ranker'))
+        if not (bundle/'catalog.json').is_file():
+            raise HTTPException(503, 'Local loose-part model is not installed')
+        worker = Path(__file__).with_name('loose_part_worker.py')
     elif mode == 'parts':
         if key != PRODUCT:
             raise HTTPException(422, 'Part lookup is not available for this product')
@@ -99,6 +106,18 @@ def _infer(settings,data,mode,key=''):
         except (OSError, ValueError):
             raise HTTPException(503,'Invalid analysis contract')
         if not isinstance(result,dict) or result.get('can_advance') is not False:raise HTTPException(503,'Invalid analysis contract')
+        if mode == 'loose':
+            primary,following,extra=(result.get(k) for k in ('candidate_ids','next_ids','alternative_ids'))
+            if (result.get('model_version')!='31146-loose-parts-1' or result.get('scope')!='isolated_part'
+                    or result.get('product_number')!=PRODUCT or result.get('source')!='model'
+                    or type(result.get('auto_show')) is not bool or not all(isinstance(k,list) for k in (primary,following,extra))
+                    or len(extra)>3 or any(not isinstance(v,str) or not v.isascii() or not v.isalnum() or len(v)>12 for v in primary+following+extra)
+                    or len(set(primary+following+extra))!=len(primary+following+extra)
+                    or not ((result.get('status')=='candidates' and len(primary)==len(following)==3) or
+                            (result.get('status')=='uncertain' and not (primary or following or extra or result['auto_show'])))):
+                raise HTTPException(503,'Invalid loose-part response')
+            return {k:result[k] for k in ('model_version','scope','product_number','source','status','auto_show',
+                                           'candidate_ids','next_ids','alternative_ids','can_advance')}
         if mode == 'assist' and key in REVIEW_SITES:
             return checked_site_result(result, key)
         if key == 'truck31146-real-review':
@@ -136,6 +155,11 @@ def router(settings,auth):
         return dict(source=result['source'], model_version=result['model_version'], product_number=product_number,
                     status='candidates' if matches else 'uncertain', part_matches=matches,
                     input_origin=input_origin, real_photo_validated=False, can_advance=False)
+    @route.post('/v1/guide-parts/loose', dependencies=auth)
+    async def loose_part(image:UploadFile=File(...),product_number:str=Form(...)):
+        if product_number!=PRODUCT:raise HTTPException(422,'Unsupported loose-part catalog')
+        data=await upload(image)
+        return await run_in_threadpool(infer,settings,data,'loose',product_number)
     @route.post('/v1/guide-assist',dependencies=auth)
     async def check(image: UploadFile = File(...), model_key: str = Form(...),
                     input_origin: Literal['camera','gallery','diagnostic_synthetic','unspecified'] = Form('unspecified')):

@@ -1,0 +1,6 @@
+{
+  "core92.py": "6b7ebf4bdae619c119249bf96b97e90d97089645632e710921e2b53dd0ba83fd",
+  "config.json": "37062780cdb773055a025766fe7e834e3e67be0be127f2d8dd461a7b80f488cc",
+  "weights/camera.safetensors": "0d32084cfc63772a1821a80802bce223f751eff43f336b7cf402b867f9cd5bd6",
+  "weights/surface.safetensors": "df4d4ef2ba94337cc59cce1a22dd38d7dbb3e06d2629c13673262e13b88fc910"
+}
