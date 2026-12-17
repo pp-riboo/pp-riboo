@@ -1,10 +1,12 @@
-> **[RIBOO V5 · 최종 배포 안내](V5/README.md)** — 아래는 이전 버전 기록입니다.
+# RIBOO V5 · Android v99 시연 구성
 
-# RIBOO V5 통합 모델 · v96
+[APK 복원 방법](../android/README.md) · [실사진 검사 결과](../android/SERVER.md) · [V5 학습 가중치](../kang-ai/lego-ai/results/v5_binary/b68a7128c2cb_m4/best.pt) · [R3 카메라](../kang-ai/lego-ai/service/v5/camera-r3/features.ts)
+
+시연은 기존 학과 서버와 AWS를 사용한다. 앱을 사용하는 데 추가 배포, 가중치 교체나 재시작이 필요 없다. 앱은 서버에 설치된 워커 버전을 반환받지 않는다. 아래 V5 모델과 R3 파일은 팀 제출본의 해시로 검증했다. 실행 중인 서버 메모리의 모델과 동일한지는 별도 확인이 필요하다.
 
 ## 구성과 실행
 
-- 앱은 [서버 검사 안내](../android/SERVER.md)에 따라 AWS HTTPS API로 사진을 접수한다. 기존 휴대폰 검사와 USB 검사는 그대로 사용할 수 있다. 학과 서버에 설치한 모델과 앱 실행 파일은 별개다.
+- 앱은 [서버 검사 안내](../android/SERVER.md)에 따라 AWS HTTPS API로 사진을 접수한다. 오프라인에서는 내장 모델을 이용한다. 학과 서버에 설치한 모델과 앱 실행 파일은 별개다.
 - 학과 R3 워커는 조립 사진의 대상과 시점을 파악하고 96단계 중 선택한 CAD를 Blender 4.2.1 Cycles로 렌더링한다. 정렬이 불확실하면 판정을 보류하고 재촬영을 요청한다.
 - V5는 정렬된 정상 CAD와 질의 사진의 512×512 RGB 쌍을 DINOv3로 비교한다. [학습 코드](../kang-ai/lego-ai/training/v5_binary) · [판정 워커](../kang-ai/lego-ai/service/v5/worker-r1/worker.py) · [카메라 R3](../kang-ai/lego-ai/service/v5/camera-r3) · [AWS API](../kang-ai/riboo-aws/inspections/README.md) · [학과 브리지](../kang-ai/riboo-aws/campus/README.md)
 
