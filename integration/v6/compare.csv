@@ -1,0 +1,19 @@
+group,case,expected,v5_live,v6_replay,sites
+additional,n032-obj,normal,normal,normal,
+additional,n040-obj,normal,normal,normal,
+additional,n048-obj,normal,normal,normal,
+additional,n064-obj,normal,normal,normal,
+additional,n072-obj,normal,normal,retake,
+additional,s10-c1-v1-obj,error,normal,error,T023
+additional,s11-c1-v1,error,normal,normal,
+additional,s11-c1-v2,error,retake,retake,
+additional,s12-c1-v1-obj,error,normal,normal,
+additional,s14-c1-v1-obj,error,normal,retake,
+additional,s18-c1-v1-obj,error,normal,error,T045
+additional,s27-c1-v1-obj,error,error,error,T066
+additional,s40-c1-v1,error,error,error,T115
+additional,s40-c1-v2,error,error,error,
+development,11A-error,error,normal,error,T025 T026
+development,11A-normal,normal,normal,normal,
+development,11B-error,error,retake,error,T025 T026
+development,11B-normal,normal,normal,normal,
