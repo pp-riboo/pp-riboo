@@ -96,7 +96,7 @@ namespace Yaneodo {
             catch(Exception){failure81="검사 자료가 없어 사진을 비교할 수 없어요.";return false;}
             return true;
         }
-        IEnumerator Setup86(string key,byte[] reuse=null){
+        IEnumerator Setup86(string key,byte[] reuse=null,AssemblyScene ready=null){
             ResetReview86();ClearOptions86();
             Discard81(ref diagram);scene=null;mesh86=null;
             key81=key;partTitle=Name86(key);manualIndex86=Index86(key);
@@ -105,7 +105,13 @@ namespace Yaneodo {
             yield return null;
             if(!NeedPhone86(chapter86))yield break;
             var model=phone86;
-            var work=Task.Run(()=>model.Load(key));
+            var work=Task.Run(()=>{
+                if(ready!=null){
+                    try{return model.FromReference(key,ready);}
+                    catch(System.IO.InvalidDataException){/* Rebuild from original geometry below. */}
+                }
+                return model.Load(key);
+            });
             while(!work.IsCompleted)yield return null;
             if(!local86||page!=Page.Link81||key81!=key)yield break;
             if(work.IsFaulted||work.IsCanceled){failure81="이 단계의 3D 자료를 열지 못했어요.";yield break;}

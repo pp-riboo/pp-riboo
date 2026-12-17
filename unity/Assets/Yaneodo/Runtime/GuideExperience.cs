@@ -103,40 +103,24 @@ namespace Yaneodo {
   int which94;
   void Choose94(int step){
    origin94=page;which94=step;
-   Go(Page.Check94);
+   if(step<0){Go(Page.Check94);return;}
+   if(IsTruck&&CloudProtocol96.Stage(arrivalIndex.steps[step].id)){StartCloud96();return;}
+   Start86(ProductStepKey(step));
   }
   void Checks94(){
-   bool product=which94<0;
-   Header(product?"사진으로 확인하기":"부품 사진 검사",origin94,false);
+   Header("사진으로 확인하기",origin94,false);
    if(page!=Page.Check94)return;
-   Label(20,76,350,29,activeProduct.product_number+"   ·   "+(product?activeProduct.title:ManualStepTitle(arrivalIndex.steps[which94])),16,teal,true);
-   Label(20,114,350,46,product?"어디까지 만들었나요?":"어떻게 확인할까요?",24,ink,true);
+   Label(20,76,350,29,activeProduct.product_number+"   ·   "+activeProduct.title,16,teal,true);
+   Label(20,114,350,46,"어디까지 만들었나요?",24,ink,true);
    float y=171;
-   if(Btn(new Rect(20,y,350,55),product?"검사할 단계 선택":"휴대폰으로 검사")){
-    if(product){Go(Page.Product);OpenKitGrid(true);}
-    else{Go(origin94);Start86(arrivalIndex.steps[which94].id);}
-    return;
-   }
-   Label(25,y+59,340,36,product?"설명서 번호를 알고 있을 때 선택하세요.":"서버 없이 지금 단계의 부품을 비교해요.",15,muted);
+   if(Btn(new Rect(20,y,350,55),"검사할 단계 선택")){Go(Page.Product);OpenKitGrid(true);return;}
+   Label(25,y+59,340,36,"설명서 번호를 알고 있을 때 선택하세요.",15,muted);
    y+=105;
-   if(Btn(new Rect(20,y,350,55),product?"사진으로 단계 찾기":"PC 연결 검사",Color.white,ink)){
-    if(product){Go(Page.Product);Finder86();}
-    else{if(origin94==Page.TruckBook)Go(Page.TruckBook);else OpenBookStep(which94);Start81(BookStep);}
-    return;
-   }
-   Label(25,y+59,340,36,product?"조립 사진과 비슷한 단계를 찾아요.":"USB로 연결한 PC에서 사진을 분석해요.",15,muted);
+   if(Btn(new Rect(20,y,350,55),"사진으로 단계 찾기",Color.white,ink)){Go(Page.Product);Finder86();return;}
+   Label(25,y+59,340,36,"조립 사진과 비슷한 단계를 찾아요.",15,muted);
    y+=105;
-   if(Btn(new Rect(20,y,350,55),product?"사진 검사 연습":"부품별로 확인하기",pale,teal)){
-    if(product){Go(Page.Product);Practice86();}
-    else{var step=arrivalIndex.steps[which94];Go(origin94);BeginParts(step.id,ManualStepTitle(step));}
-    return;
-   }
-   Label(25,y+59,340,38,product?"예시 사진으로 검사와 수정을 따라 해요.":"부품의 모양과 위치를 3D로 살펴봐요.",15,muted);
-   if(!product&&IsTruck&&CloudProtocol96.Stage(arrivalIndex.steps[which94].id)){
-    y+=105;
-    if(Btn(new Rect(20,y,350,55),"서버로 검사  ·  통합 모델 V5",pale,teal)){StartCloud96();return;}
-    Label(25,y+59,340,42,"AWS로 사진을 보내 학과 서버에서 확인해요.",15,muted);
-   }
+   if(Btn(new Rect(20,y,350,55),"사진 검사 연습",pale,teal)){Go(Page.Product);Practice86();return;}
+   Label(25,y+59,340,38,"예시 사진으로 검사와 수정을 따라 해요.",15,muted);
   }
 
   void Header(string title,Page back,bool showSession=true) {

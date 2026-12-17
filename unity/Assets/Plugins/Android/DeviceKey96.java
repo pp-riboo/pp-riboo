@@ -46,6 +46,69 @@ public final class DeviceKey96 extends Fragment {
             startActivityForResult(i,96);
         }catch(Exception e){finishKey(null);}
     }
+    private static final String ALIAS="riboo.device.v1";
+    private static java.io.File location(Activity a) {
+        return new java.io.File(a.getNoBackupFilesDir(),"inspection96.dat");
+    }
+    public static synchronized void clear(Activity a){
+        pending=null;
+        latest++;
+        location(a).delete();
+        try {
+            java.security.KeyStore s=java.security.KeyStore.getInstance("AndroidKeyStore");
+            s.load(null); s.deleteEntry(ALIAS);
+        }catch(Exception ignored){}
+    }
+    public static synchronized boolean remember(Activity a,String origin,String key) {
+        try{
+            clear(a);
+            javax.crypto.KeyGenerator gen=javax.crypto.KeyGenerator.getInstance("AES","AndroidKeyStore");
+            gen.init(new android.security.keystore.KeyGenParameterSpec.Builder(ALIAS,3)
+                .setBlockModes("GCM").setEncryptionPaddings("NoPadding").build());
+            javax.crypto.Cipher c=javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
+            c.init(javax.crypto.Cipher.ENCRYPT_MODE,gen.generateKey());
+            c.updateAAD(origin.getBytes("UTF-8"));
+            byte[] encrypted=c.doFinal(key.getBytes("UTF-8"));
+            if(c.getIV().length!=12)return false;
+            try(java.io.FileOutputStream out=new java.io.FileOutputStream(location(a))){
+                out.write(c.getIV());out.write(encrypted);
+            }
+            return true;
+        }catch(Exception e){clear(a);return false;}
+    }
+    public static synchronized String restore(Activity a,String origin) {
+        if(!location(a).isFile())return null;
+        try {
+            byte[] raw=java.nio.file.Files.readAllBytes(location(a).toPath());
+            java.security.KeyStore s=java.security.KeyStore.getInstance("AndroidKeyStore");
+            s.load(null);
+            javax.crypto.Cipher c=javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
+            c.init(javax.crypto.Cipher.DECRYPT_MODE,s.getKey(ALIAS,null),new javax.crypto.spec.GCMParameterSpec(128,raw,0,12));
+            c.updateAAD(origin.getBytes("UTF-8"));
+            return new String(c.doFinal(raw,12,raw.length-12),"UTF-8");
+        }catch(Exception e){clear(a);return null;}
+    }
+    private static String readKey(InputStream stream) throws Exception {
+        java.io.BufferedInputStream in=new java.io.BufferedInputStream(stream);
+        in.mark(4);
+        boolean zip=in.read()==80 && in.read()==75;
+        in.reset();
+        InputStream src=in;
+        if(zip){
+            java.util.zip.ZipInputStream z=new java.util.zip.ZipInputStream(in);
+            java.util.zip.ZipEntry entry=z.getNextEntry();
+            if(entry==null || !"riboo-v5-device".equals(entry.getName()))return null;
+            src=z;
+        }
+        byte[] buf=new byte[520];
+        try{
+            int size=0,n;
+            while(size<buf.length&&(n=src.read(buf,size,buf.length-size))>0)size+=n;
+            if(size>=buf.length)return null;
+            String text=new String(buf,0,size,"UTF-8").replaceFirst("^\\uFEFF","").trim();
+            return text.matches("[A-Za-z0-9_~.+/=-]{16,512}")?text:null;
+        }finally{Arrays.fill(buf,(byte)0);src.close();}
+    }
     private void finishKey(String key){
         Bundle b=getArguments();
         send(b.getInt("id"),b.getString("target"),key);
@@ -56,16 +119,10 @@ public final class DeviceKey96 extends Fragment {
            !"content".equals(data.getData().getScheme())){finishKey(null);return;}
         final Activity a=getActivity();
         new Thread(()->{
-            byte[] buf=new byte[520];
             String key=null;
             try(InputStream stream=a.getContentResolver().openInputStream(data.getData())){
-                int size=0,n;
-                while(size<buf.length&&(n=stream.read(buf,size,buf.length-size))>0)size+=n;
-                if(size<buf.length){
-                    String text=new String(buf,0,size,"UTF-8").replaceFirst("^\\uFEFF","").trim();
-                    if(text.matches("[A-Za-z0-9_~.+/=-]{16,512}"))key=text;
-                }
-            }catch(Exception ignored){}finally{Arrays.fill(buf,(byte)0);}
+                key=readKey(stream);
+            }catch(Exception ignored){}
             final String picked=key;
             a.runOnUiThread(()->finishKey(picked));
         }).start();

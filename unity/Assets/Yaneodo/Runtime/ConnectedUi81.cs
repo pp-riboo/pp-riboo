@@ -130,7 +130,8 @@ namespace Yaneodo
             Header(partTitle,Page.Link81,false);
             if(page!=Page.FindPhoto)return;
             string action=mode81=="again"?"고친 자리 다시 확인":mode81=="angle"?"조립은 그대로, 각도만 바꾸기":"전체 모습 찍기";
-            Label(20,74,350,36,action,20,ink,true);
+            Label(20,74,195,36,cloud96?"서버 검사":action,20,ink,true);
+            if(cloud96&&Btn(new Rect(216,68,154,42),"휴대폰 검사",pale,teal)){Phone97();return;}
             Picture(new Rect(20,119,113,91),mode81=="first"||next81==null?diagram:next81);
             Label(147,115,222,90,mode81=="first"?"단색 바닥에 놓고 조립체가 화면 안에 모두 들어오게 해 주세요.":"그림의 표시된 부위가 보이도록 맞춰 주세요. 손으로 가리지 마세요.",15,muted,false,TextAnchor.MiddleLeft);
             var box=new Rect(20,221,350,height-425);
