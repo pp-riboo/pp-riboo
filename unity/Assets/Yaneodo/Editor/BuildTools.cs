@@ -75,8 +75,8 @@ namespace Yaneodo.Editor
             bool preview = string.Equals(Path.GetFileName(output.TrimEnd('/', '\\')), "guide-preview", StringComparison.OrdinalIgnoreCase);
             bool rehearsal = string.Equals(Path.GetFileName(output.TrimEnd('/', '\\')), "guide-rehearsal", StringComparison.OrdinalIgnoreCase);
             PlayerSettings.productName = preview ? "리부 가이드" : "야 너도 할수있어";
-            PlayerSettings.bundleVersion = preview ? "0.2.95-preview" : "0.1.0";
-            if (preview) PlayerSettings.Android.bundleVersionCode = 95;
+            PlayerSettings.bundleVersion = preview ? "0.2.96-preview" : "0.1.0";
+            if (preview) PlayerSettings.Android.bundleVersionCode = 96;
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, preview ? "org.ppriboo.yaneodo.lab87" : "org.ppriboo.yaneodo.dev");
             if(rehearsal) {
                 PlayerSettings.productName = "리부 조립 가이드 · 시연";

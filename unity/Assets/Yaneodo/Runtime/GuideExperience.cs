@@ -132,6 +132,11 @@ namespace Yaneodo {
     return;
    }
    Label(25,y+59,340,38,product?"예시 사진으로 검사와 수정을 따라 해요.":"부품의 모양과 위치를 3D로 살펴봐요.",15,muted);
+   if(!product&&IsTruck&&CloudProtocol96.Stage(arrivalIndex.steps[which94].id)){
+    y+=105;
+    if(Btn(new Rect(20,y,350,55),"서버로 검사  ·  통합 모델 V5",pale,teal)){StartCloud96();return;}
+    Label(25,y+59,340,42,"AWS로 사진을 보내 학과 서버에서 확인해요.",15,muted);
+   }
   }
 
   void Header(string title,Page back,bool showSession=true) {
@@ -209,7 +214,7 @@ namespace Yaneodo {
     case Page.Settings:SettingsPage();break;}
    if(preview){height+=64;if(drawn==page&&Previewing)PreviewBar();}
    if(!string.IsNullOrEmpty(notice)){Card(new Rect(20,page==Page.FindPhoto?height-189:height-132,350,44),new Color(1,.95f,.83f));Label(30,page==Page.FindPhoto?height-183:height-126,330,34,notice,12,ink);}
-   if(busy){GUI.color=new Color(.96f,.98f,1,.96f);GUI.DrawTexture(new Rect(0,0,390,height),Texture2D.whiteTexture);GUI.color=Color.white;Label(25,height/2-32,340,50,"잠깐만요, 확인하고 있어요",22,ink,true,TextAnchor.MiddleCenter);Label(35,height/2+24,320,45,local86?Busy86:linked81?"PC와 부품 위치를 비교하고 있어요.":page==Page.StepOrbit||page==Page.KitGrid?"단계별 3D 모형을 준비하고 있어요.":"잠시만 기다려 주세요.",14,muted,false,TextAnchor.MiddleCenter);if(local86&&progressTotal86>0){float v=Mathf.Clamp01(progress86/(float)progressTotal86);Card(new Rect(65,height/2+82,260,7),pale);if(v>.03f)Card(new Rect(65,height/2+82,260*v,7),teal);CancelSearch88();}}
+   if(busy){GUI.color=new Color(.96f,.98f,1,.96f);GUI.DrawTexture(new Rect(0,0,390,height),Texture2D.whiteTexture);GUI.color=Color.white;Label(25,height/2-32,340,50,"잠깐만요, 확인하고 있어요",22,ink,true,TextAnchor.MiddleCenter);Label(35,height/2+24,320,45,local86?Busy86:cloud96?"이 단계의 조립 모형을 준비하고 있어요.":linked81?"PC와 부품 위치를 비교하고 있어요.":page==Page.StepOrbit||page==Page.KitGrid?"단계별 3D 모형을 준비하고 있어요.":"잠시만 기다려 주세요.",14,muted,false,TextAnchor.MiddleCenter);if(local86&&progressTotal86>0){float v=Mathf.Clamp01(progress86/(float)progressTotal86);Card(new Rect(65,height/2+82,260,7),pale);if(v>.03f)Card(new Rect(65,height/2+82,260*v,7),teal);CancelSearch88();}}
   }
   void Home(){Home39();}
   void Catalog(){Home39();}

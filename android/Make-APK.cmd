@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Make-APK.ps1"
-if errorlevel 1 (pause & exit /b 1)
-echo Ready: RIBOO-v95.apk
+powershell.exe -NoProfile -Command "& { . .\Make-APK.ps1 }"
+if errorlevel 1 (echo If scripts are blocked, use python make_apk.py instead. & pause & exit /b 1)
+echo Ready: RIBOO-v96.apk
 pause
