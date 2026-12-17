@@ -157,8 +157,7 @@ namespace Yaneodo
         {
             if(linked81&&animate){
                 string label=local86?(modelSlot86!=null&&scene==modelSlot86?LensName86():PartName86(placementTarget)):
-                    cloud96&&sites99!=null&&placementTarget==part96?
-                    "부품 "+info81.parts[part96]+"   ·   확인할 위치 "+(selected99+1)+" / "+sites99.Count:
+                    cloud96&&placementTarget==part96&&(sites99!=null||Tracking100)?PartName86(part96):
                     "기준 부품  "+scene.Number(placementTarget)+"   ·   "+(placementTarget+1)+" / "+scene.added.Length;
                 Label(20,y,350,44,label,16,ink,true,TextAnchor.MiddleCenter);return;
             }
@@ -246,10 +245,10 @@ namespace Yaneodo
             if(local86){
                 if(sheet86==Sheet86.Point){Primary("한 곳 검사로 돌아가기",()=>Go(Page.Link81));return;}
                 if(sheet86==Sheet86.Part){Primary("부품으로 돌아가기",()=>Go(Page.Link81));return;}
-                if(read86!=null&&!read86.Ready&&read86.report[5]!=4)Primary(example86?"수정 사진 검사":"고친 뒤 다시 찍기",Shoot86);
-                else Primary(read86==null?"사진 검사로 돌아가기":"확인 결과로 돌아가기",()=>Go(Page.Link81));
+                if(read86!=null&&!read86.Ready&&read86.report[5]!=4)Primary(example86?"수정 사진 검사":prior86>=0?"고친 뒤 다시 찍기":"다시 찍기",Shoot86);
+                else Primary(read86==null?"사진 검사로 돌아가기":"검사 결과로 돌아가기",()=>Go(Page.Link81));
             }else if(linked81&&cloud96){
-                if(state96=="error")Primary(Repeat100?"같은 자리 재검사":"수정 후 다시 검사",Again96);
+                if(state96=="error")Primary(Repeat100?"고친 뒤 다시 찍기":"수정 후 다시 검사",Again96);
                 else Primary("검사 결과로 돌아가기",()=>Go(Page.Link81));
             }else if(linked81&&result81!=null){
                 if(result81.state=="REVIEW"||result81.state=="PERSISTS"||result81.state=="UNCERTAIN")

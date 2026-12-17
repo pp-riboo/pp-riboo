@@ -120,9 +120,15 @@ namespace Yaneodo
         void Select99(int n){
             selected99=n;var site=sites99[n];
             part96=site.index;
+            if(local86){
+                // The selected slot drives the overlay, placement view and next independent read.
+                // Preserve the original model report and pose.
+                prior86=inspectFocus81=site.index;last81=info81.ids[site.index];
+                if(result81!=null){result81.index=site.index;result81.part=last81;}
+            }
             Discard81(ref mask81);
             mask81=Frame86.FromRGBA(site.overlay);
-            spot81=Region81(mask81);showMask81=true;
+            spot81=Region81(mask81);showMask81=true;zoom81=true;
         }
         IEnumerator Find99(int gen,string stage){
             int prior=Tracking100?tracked100:-1;
@@ -170,30 +176,7 @@ namespace Yaneodo
             Select99(Math.Max(0,sites99.FindIndex(site=>site.index==prior)));
         }
         void Cleared100(){
-            Tag86(20,72,90,"서버 검사",good86,mint86);
-            string count=seen100+" / "+info81.parts.Length+"곳 비교";
-            Label(119,71,249,30,info81.manual>0?"설명서 "+info81.manual+"쪽   ·   "+count:count,14,muted,false,TextAnchor.MiddleRight);
-            Label(20,108,350,41,Headline86(4),23,ink,true,left86);
-            if(!PhotoComparison100(good86,out float y))return;
-            Label(21,y+49,255,32,PartName86(part96),16,good86,true,left86);
-            if(Btn(new Rect(273,y+47,97,36),"부품 보기",bg,teal)){Run(Place81(part96));return;}
-            Label(21,y+82,349,58,Explain86(4),15,muted,false,TextAnchor.UpperLeft);
-            if(Btn(new Rect(20,height-145,170,49),"설명서 보기",Color.white,teal)){Go(Page.TruckBook);return;}
-            if(Btn(new Rect(200,height-145,170,49),"다시 찍기",Color.white,ink)){Again96();return;}
-            Primary("직접 확인했어요  ·  다음 단계",Next81);
-        }
-        void Show99(){
-            var area=new Rect(20,154,350,height-465);
-            Detail81(area,picture81,zoom81?new Rect(0,0,1,1):spot81,showMask81?mask81:null);
-            if(Btn(new Rect(20,height-303,169,38),zoom81?"위치 확대":"전체 사진",Color.white,teal))zoom81=!zoom81;
-            if(Btn(new Rect(201,height-303,169,38),showMask81?"표시 숨기기":"표시 보기",Color.white,ink))showMask81=!showMask81;
-            int count=sites99.Count;
-            Label(20,height-262,350,34,"부품 "+info81.parts[part96]+"   ·   확인할 위치 "+(selected99+1)+" / "+count,17,coral,true);
-            Label(20,height-229,350,36,"주황색은 예상 위치예요. 색과 방향을 확인하세요.",14,muted);
-            if(Btn(new Rect(20,height-190,140,43),"다음 위치",pale,teal,count>1))Select99((selected99+1)%count);
-            if(Btn(new Rect(170,height-190,200,43),"3D 수정 안내",teal,Color.white))Run(Place81(part96));
-            if(Btn(new Rect(20,height-138,350,42),"설명서로 돌아가기",Color.white,ink)){Go(Page.TruckBook);return;}
-            Primary("같은 자리 재검사",Again96);
+            Review101(4,part96,seen100);
         }
 
         int generation96,part96;
@@ -268,7 +251,7 @@ namespace Yaneodo
             var key=key81;
             var prepared=scene!=null&&scene.key==key&&!scene.Joined?scene:null;
             Go(Page.TruckBook);
-            if(Has86(key)&&Enter86(Sheet86.Start))Run(Setup86(key,null,prepared));
+            if(Has86(key)&&Enter86(Sheet86.Start))Run(Setup86(key,null,prepared,true));
         }
         void KeyStore97(string op){
             if(op=="clear"){session98=device96="";}
@@ -400,6 +383,7 @@ namespace Yaneodo
             Header(partTitle,Page.TruckBook,false);
             if(page!=Page.Link81)return;
             if(!waiting96&&state96=="normal"&&Tracking100&&mask81!=null){Cleared100();return;}
+            if(!waiting96&&Located100){Review101(2,part96,0);return;}
             Label(20,72,350,27,"31146    /    서버 검사",15,teal,true);
             if(state96==""){
                 bool online=verified96!=""&&!waiting96&&(legacy98||session98!="");
@@ -422,7 +406,6 @@ namespace Yaneodo
             }
             bool ok=state96=="normal",error=state96=="error";
             Label(20,106,350,42,waiting96?"사진 검사 중":ok?"정상으로 판정했어요":error?"조립 오류가 의심돼요":state96=="retake"?"다른 각도가 필요해요":"판정을 받지 못했어요",22,error?coral:ink,true);
-            if(error&&!waiting96&&sites99!=null){Show99();return;}
             Picture(new Rect(20,157,350,height-504),picture81);
             Label(20,height-335,350,74,message96,16,muted);
             if(waiting96){

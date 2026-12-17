@@ -57,8 +57,50 @@ namespace Yaneodo {
             }
             return true;
         }
+        // Shared real-photo review. Keep the server verdict and the local model independent.
+        void Review101(int state,int slot,int seen){
+            bool fixedSite=state==4;
+            Color tone=fixedSite?good86:amber86;
+            Tag86(20,72,98,cloud96?"서버 검사":"휴대폰 검사",tone,fixedSite?mint86:peach86);
+            string count=!fixedSite&&sites99!=null&&sites99.Count>0?"확인 위치 "+(selected99+1)+" / "+sites99.Count:
+                seen+" / "+info81.parts.Length+"곳 비교";
+            Label(120,71,249,30,(info81.manual>0?"설명서 "+info81.manual+"쪽   ·   ":"")+count,14,muted,false,TextAnchor.MiddleRight);
+            Label(20,108,350,41,Headline86(state),23,ink,true,left86);
+            if(!PhotoComparison100(tone,out float y))return;
+            Label(21,y+49,251,32,PartName86(slot),16,tone,true,left86);
+            if(!fixedSite&&sites99!=null&&sites99.Count>1){
+                if(Btn(new Rect(273,y+47,97,36),"다음 위치",pale,teal)){Select99((selected99+1)%sites99.Count);return;}
+            }else if(Btn(new Rect(273,y+47,97,36),"부품 보기",bg,teal)){
+                if(local86&&!fixedSite)Lens86(FirstSlot86());else Run(Place81(slot));return;
+            }
+            if(local86&&!fixedSite){
+                Label(21,y+81,224,56,"주황색 부분의 색과 방향을 확인해 주세요.",15,muted,false,left86);
+                if(Btn(new Rect(253,y+88,117,38),"사진 위 안내",Color.white,teal)){OpenMotion86();return;}
+            }else Label(21,y+82,349,58,fixedSite?Explain86(4):"주황색은 예상 위치예요. 부품의 색과 방향을 확인하고 고친 뒤 다시 찍어 주세요.",15,muted,false,TextAnchor.UpperLeft);
+            if(Btn(new Rect(20,height-145,170,49),"설명서 보기",Color.white,teal)){
+                if(cloud96)Go(Page.TruckBook);else GoToManual86(manualIndex86);return;
+            }
+            if(!fixedSite){
+                if(Btn(new Rect(200,height-145,170,49),"고친 뒤 다시 찍기",pale,teal)){
+                    if(cloud96)Again96();else Shoot86();return;
+                }
+                Primary("3D 수정 안내",()=>Run(Place81(slot)));
+            }else{
+                if(Btn(new Rect(200,height-145,170,49),"다시 찍기",Color.white,ink)){
+                    if(cloud96)Again96();else Select86(false);return;
+                }
+                bool last=cloud96?bookIndex+1==arrivalIndex.steps.Length&&bookSheet+1==BookStep.pdf_pages.Length:
+                    activeProduct!=null&&manualIndex86+1==activeProduct.count;
+                Primary(last?"직접 확인했어요  ·  완성":"직접 확인했어요  ·  다음 단계",()=>{
+                    if(cloud96)Next81();else Confirm86();
+                });
+            }
+        }
         void Result86(){
             var r=read86;if(r==null||picture81==null)return;
+            if(!Training88&&mask81!=null&&(r.Alert||r.State==4)&&r.Index>=0){
+                Review101(r.State,r.Alert?prior86:r.Index,r.Seen);return;
+            }
             Color tone=r.Ready?good86:r.Alert?amber86:teal;
             Tag86(20,72,Training88?90:79,Stamp86,tone,r.Ready?mint86:r.Alert?peach86:pale);
             string count=r.Seen+" / "+mesh86.slots.Length+"곳 비교";

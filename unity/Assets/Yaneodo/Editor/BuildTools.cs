@@ -75,11 +75,15 @@ namespace Yaneodo.Editor
             bool preview = string.Equals(Path.GetFileName(output.TrimEnd('/', '\\')), "guide-preview", StringComparison.OrdinalIgnoreCase);
             bool rehearsal = string.Equals(Path.GetFileName(output.TrimEnd('/', '\\')), "guide-rehearsal", StringComparison.OrdinalIgnoreCase);
             PlayerSettings.productName = "RIBOO";
+            PlayerSettings.SplashScreen.showUnityLogo = false;
+            PlayerSettings.SplashScreen.show = false;
+            if(!AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Yaneodo/Resources/RibooLaunch101.png"))
+                throw new BuildFailedException("RIBOO launch image missing");
             var icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Yaneodo/RibooIcon.png");
             if(icon==null)throw new BuildFailedException("RIBOO icon missing");
             PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Unknown, new Texture2D[] {icon});
-            PlayerSettings.bundleVersion = preview ? "0.2.100-preview" : "0.1.0";
-            if (preview) PlayerSettings.Android.bundleVersionCode = 100;
+            PlayerSettings.bundleVersion = preview ? "0.2.101-preview" : "0.1.0";
+            if (preview) PlayerSettings.Android.bundleVersionCode = 101;
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, preview ? "org.ppriboo.yaneodo.lab87" : "org.ppriboo.yaneodo.dev");
             if(rehearsal) {
                 PlayerSettings.productName = "리부 조립 가이드 · 시연";

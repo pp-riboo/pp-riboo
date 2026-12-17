@@ -47,7 +47,25 @@ namespace Yaneodo {
   bool Trial=>session!=null&&session.progression=="model_trial";
   string[] ProgressIds=>session==null?Array.Empty<string>():((demo?session.fixture_verified_step_ids:Trial?session.model_trial_verified_step_ids:session.verified_step_ids)??Array.Empty<string>());
   string RepairText=>CurrentIssue!=null?CurrentIssue.correction_text:Step.repair;
+  Texture2D launch101;
+  float firstPaint101=-1f;
+  bool Launch101(){
+   if(launch101==null)return false;
+   if(firstPaint101<0&&Event.current.type==EventType.Repaint)firstPaint101=Time.realtimeSinceStartup;
+   if(firstPaint101>=0&&Time.realtimeSinceStartup-firstPaint101>=1.15f){
+    Resources.UnloadAsset(launch101);launch101=null;return false;
+   }
+   var screen=new Rect(0,0,Screen.width,Screen.height);
+   GUI.color=Color.blue;
+   GUI.DrawTexture(screen,Texture2D.whiteTexture);
+   GUI.color=Color.white;
+   // Keep the central artwork visible on phones and wide tablets.
+   float width=Mathf.Min(Screen.width,Screen.height*.77f);
+   GUI.DrawTexture(new Rect((Screen.width-width)/2,0,width,Screen.height),launch101,ScaleMode.ScaleAndCrop);
+   return true;
+  }
   void Awake() {
+   launch101=Resources.Load<Texture2D>("RibooLaunch101");
    Application.targetFrameRate=30;drawUntil=Time.unscaledTime+2f;Screen.sleepTimeout=SleepTimeout.SystemSetting;
    largeType=PlayerPrefs.GetInt("workshop.large")==1;
    guideSpeed=Mathf.Clamp(PlayerPrefs.GetFloat("workshop.speed",1f),.5f,1.5f);
@@ -139,6 +157,7 @@ namespace Yaneodo {
   Vector2 uiOrigin;
   Vector2 TouchPoint(Vector2 point) => (new Vector2(point.x,Screen.height-point.y)-uiOrigin)/uiScale;
   void OnGUI() {
+   if(Launch101())return;
    Styles();
    Rect safe=fullVideo?new Rect(0,0,Screen.width,Screen.height):Screen.safeArea;
    if(safe.width<1||safe.height<1)safe=new Rect(0,0,Screen.width,Screen.height);
@@ -558,6 +577,7 @@ namespace Yaneodo {
     UnityEngine.Rendering.OnDemandRendering.renderFrameInterval=interval;
   }
   void Update(){
+   if(launch101!=null)return;
    UpdateRendering();
    AdvanceCoach();
    SpinStudyModel();
