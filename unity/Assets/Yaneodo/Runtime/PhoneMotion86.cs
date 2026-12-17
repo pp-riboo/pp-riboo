@@ -48,7 +48,7 @@ namespace Yaneodo {
             return a.Visible(slot)>=32&&b.Visible(slot)>=32;
         }
         IEnumerator Layers86(int token,PhoneModel86 model,PhoneMesh86 shape,Reading86 origin,bool capture){
-            var part=motionLens86?shape.Any(lensSlot86):shape.Subject(origin.Index);
+            var part=motionLens86?shape.Any(lensSlot86):shape.Subject(prior86>=0?prior86:origin.Index);
             var prev=capture?new Reading86(shape.slots.Length):origin;
             var dest=capture?new Reading86(shape.slots.Length):null;
             bool seek=true;
@@ -110,7 +110,7 @@ namespace Yaneodo {
         void MotionPage86(){
             Tag86(20,70,live86?110:93,live86?"카메라 AR":Training88||siteMotion87&&practiceSite88?"합성 연습":"사진 위 안내",teal,pale);
             Label(139,69,231,30,Name86(key81),15,muted,true,TextAnchor.MiddleRight);
-            Label(20,109,350,40,motionLens86?LensName86():PartName86(read86.Index),21,ink,true,left86);
+            Label(20,109,350,40,motionLens86?LensName86():PartName86(prior86>=0?prior86:read86.Index),21,ink,true,left86);
             var box=new Rect(20,161,350,height-458);
             bool visible=track86&&(!live86||camera.Ready&&Time.unscaledTime-stamp86<1.3f);
             if(live86&&(!visible||frame86==null))ViewSquare86(box,camera.Preview,true);
@@ -130,9 +130,9 @@ namespace Yaneodo {
             string line=live86?(!camera.Ready?"카메라를 준비하고 있어요. 화면이 안 보이면 권한을 확인하고 다시 맞추기를 누르세요.":liveText86):"파란 테두리는 목표 위치예요. 이동은 위치 설명용이며 실제 결합 방향은 설명서를 확인하세요.";
             Label(21,y+107,348,65,line,14,live86&&!visible?amber86:muted,false,left86);
             if(Btn(new Rect(20,height-95,170,60),"3D 돌려보기",pale,teal)){
-                bool lens=motionLens86;CloseMotion86();if(lens)LensPlace86();else Run(Place81(read86.Index));return;
+                bool lens=motionLens86;CloseMotion86();if(lens)LensPlace86();else Run(Place81(prior86>=0?prior86:read86.Index));return;
             }
-            if(Btn(new Rect(200,height-95,170,60),siteMotion87?"한 곳 검사로 복귀":motionLens86?"부품으로 돌아가기":example86?"수정 사진 검사":"고친 뒤 재촬영")){
+            if(Btn(new Rect(200,height-95,170,60),siteMotion87?"한 곳 검사로 복귀":motionLens86?"부품으로 돌아가기":example86?"수정 사진 검사":"고친 뒤 다시 찍기")){
                 bool lens=motionLens86;CloseMotion86();if(!lens)Shoot86();return;
             }
         }

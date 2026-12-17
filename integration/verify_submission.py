@@ -10,10 +10,10 @@ def run():
     app=ROOT/'android'
     h=hashlib.sha256()
     for n in range(1,6):
-        h.update((app/f'RIBOO-v100.{n:02d}.part').read_bytes())
+        h.update((app/f'RIBOO-v101.{n:02d}.part').read_bytes())
     require(h.hexdigest()==(app/'SHA256.txt').read_text().split()[0],'APK hash')
-    require('0.2.100-preview' in (ROOT/'unity/ProjectSettings/ProjectSettings.asset').read_text(),'Unity version')
-    print('OK Android v100 and 5 APK parts')
+    require('0.2.101-preview' in (ROOT/'unity/ProjectSettings/ProjectSettings.asset').read_text(),'Unity version')
+    print('OK Android v101 and 5 APK parts')
     for row in (ROOT/'Demo_Materials/SHA256SUMS.txt').read_text(encoding='utf8').splitlines():
         expected,f=row.split('  ',1)
         require(digest(ROOT/f)==expected,'Submission file mismatch')

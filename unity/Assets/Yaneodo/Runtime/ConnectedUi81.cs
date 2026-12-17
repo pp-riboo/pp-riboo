@@ -127,25 +127,25 @@ namespace Yaneodo
             Primary("내 사진으로 검사",()=>Run(Prepare81(false)));
         }
         void Camera81(){
+            if(cloud96){Camera86();return;}
             Header(partTitle,Page.Link81,false);
             if(page!=Page.FindPhoto)return;
             string action=mode81=="again"?"고친 자리 다시 확인":mode81=="angle"?"조립은 그대로, 각도만 바꾸기":"전체 모습 찍기";
-            Label(20,74,195,36,cloud96?(Repeat100?"고친 자리 다시 확인":"서버 검사"):action,20,ink,true);
-            if(cloud96&&Btn(new Rect(216,68,154,42),"휴대폰 검사",pale,teal)){Phone97();return;}
+            Label(20,74,195,36,action,20,ink,true);
             Picture(new Rect(20,119,113,91),mode81=="first"||next81==null?diagram:next81);
             Label(147,115,222,90,mode81=="first"?"단색 바닥에 놓고 조립체가 화면 안에 모두 들어오게 해 주세요.":"그림의 표시된 부위가 보이도록 맞춰 주세요. 손으로 가리지 마세요.",15,muted,false,TextAnchor.MiddleLeft);
             var box=new Rect(20,221,350,height-425);
             Picture(box,photoReady39?selected39:camera.Preview);
             if(!photoReady39&&camera.Preview==null)Label(36,box.center.y-33,318,72,"카메라가 열리지 않으면\n아래에서 사진을 선택해 주세요.",16,muted,false,TextAnchor.MiddleCenter);
-            Label(20,height-196,350,51,failure81!=""?failure81:cloud96?"검사를 누르면 이 사진을 AWS와 학과 서버로 보내요.":"검사를 누르면 사진을 연결한 PC로 보냅니다.",14,failure81==""?muted:coral);
+            Label(20,height-196,350,51,failure81!=""?failure81:"검사를 누르면 사진을 연결한 PC로 보냅니다.",14,failure81==""?muted:coral);
             if(Btn(new Rect(20,height-137,170,44),"사진 선택",Color.white,ink)){
                 PickLocal81();
             }
             if(Btn(new Rect(200,height-137,170,44),photoReady39?"다시 찍기":"카메라 켜기",Color.white,teal,photoReady39||!camera.Ready)){
                 Discard81(ref selected39);photoReady39=false;photoRevision39++;failure81="";StartCoroutine(camera.StartCamera());
             }
-            Primary(photoReady39?(cloud96?(Repeat100?"같은 자리 재검사":"서버에 보내서 검사"):"선택한 사진을 PC로 검사"):"사진 찍기",()=>{
-                if(photoReady39){if(cloud96)StartCoroutine(Send96());else Run(Submit81());return;}
+            Primary(photoReady39?"선택한 사진을 PC로 검사":"사진 찍기",()=>{
+                if(photoReady39){Run(Submit81());return;}
                 var shot=camera.Snapshot();
                 if(shot==null)return;
                 Discard81(ref selected39);selected39=shot;photoReady39=true;photoRevision39++;failure81="";camera.StopCamera();

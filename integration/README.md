@@ -1,4 +1,4 @@
-# RIBOO V5 · Android v100 시연 구성
+# RIBOO V5 · Android v101 시연 구성
 
 [APK 복원 방법](../android/README.md) · [실사진 검사 결과](../android/SERVER.md) · [V5 학습 가중치](../kang-ai/lego-ai/results/v5_binary/b68a7128c2cb_m4/best.pt) · [R3 카메라](../kang-ai/lego-ai/service/v5/camera-r3/features.ts)
 

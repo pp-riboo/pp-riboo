@@ -51,7 +51,7 @@ namespace Yaneodo {
         }
         void ResetReview86(){
             EndLive86();CloseLens86();CloseSite87();lastPixels87=null;used87.Clear();openGuide81=false;
-            practiceAlbum88=false;read86=null;result81=null;prior86=-1;attempt86=0;illustration86=-1;
+            sites99=null;selected99=0;practiceAlbum88=false;read86=null;result81=null;prior86=-1;attempt86=0;illustration86=-1;
             held86=signature81=firstSignature81=null;
             zoom81=split81=false;showMask81=true;failure81="";example86=false;
             Discard81(ref picture81);Discard81(ref mask81);Discard81(ref next81);
@@ -96,7 +96,7 @@ namespace Yaneodo {
             catch(Exception){failure81="검사 자료가 없어 사진을 비교할 수 없어요.";return false;}
             return true;
         }
-        IEnumerator Setup86(string key,byte[] reuse=null,AssemblyScene ready=null){
+        IEnumerator Setup86(string key,byte[] reuse=null,AssemblyScene ready=null,bool openCamera=false){
             ResetReview86();ClearOptions86();
             Discard81(ref diagram);scene=null;mesh86=null;
             key81=key;partTitle=Name86(key);manualIndex86=Index86(key);
@@ -121,6 +121,7 @@ namespace Yaneodo {
             LoadOrigins86(key);
             mode81="first";last81="";failure81="";search86=false;task86="";
             if(reuse!=null)yield return Inspect86(reuse,false);
+            else if(openCamera)Select86(false);
         }
         void Select86(bool album){
             failure81="";ClearTicket81();selecting86=album;square86=!album;
@@ -193,12 +194,22 @@ namespace Yaneodo {
                 failure81="같은 사진이에요. 지금 모습을 다시 찍어 주세요.";yield break;
             }
             task86=prior>=0?"앞에서 표시한 자리를 다시 보고 있어요.":"사진과 이 단계의 3D를 맞추고 있어요.";
-            var check=Task.Run(()=>model.Check(m,pixels,prior));
+            bool candidates=!example&&!practiceAlbum88&&!ReferenceNotes88.IsExample(source87)&&prior<0;
+            System.Collections.Generic.List<Site99> found=null;
+            var check=Task.Run(()=>{
+                var reading=model.Check(m,pixels,prior);
+                if(candidates&&reading.State==2&&reading.overlay!=null){
+                    try{found=Locate99(model,m,pixels,reading);}
+                    catch(Exception){found=null;} // A missing alternative never invalidates the primary reading.
+                }
+                return reading;
+            });
             while(!check.IsCompleted)yield return null;
             if(!local86||rev!=photoRevision39||m!=mesh86)yield break;
             if(check.IsFaulted||check.IsCanceled){failure81="사진 분석을 마치지 못했어요. 밝은 곳에서 다시 찍어 주세요.";yield break;}
             var r=check.Result;
             if(prior>=0&&r.Index!=prior){failure81="이전 위치를 확인할 수 없어요.";yield break;}
+            sites99=found;selected99=0;
             if(r.State==2){
                 prior86=r.Index;firstSignature81=digest;last81=info81.ids[r.Index];
             }
@@ -212,7 +223,7 @@ namespace Yaneodo {
             Discard81(ref mask81);Discard81(ref picture81);Discard81(ref next81);
             mask81=Frame86.FromRGBA(r.overlay);
             picture81=Frame86.FromRGB(pixels);held86=null;
-            spot81=Region81(mask81);zoom81=false;showMask81=true;split81=before81!=null&&r.State==4;
+            spot81=Region81(mask81);zoom81=r.Alert;showMask81=true;split81=before81!=null&&r.State==4;
             int focus=r.Index>=0?r.Index:r.Prompt;
             if(focus<0||focus>=m.slots.Length||m.slots[focus]<1)focus=Array.FindIndex(m.slots,n=>n>0);
             inspectFocus81=focus;
@@ -224,6 +235,7 @@ namespace Yaneodo {
             }
             result81=new Check81{index=r.Index,state=r.Alert?"REVIEW":r.Ready?"QUIET":"UNCERTAIN",part=last81,automatic=false};
             Discard81(ref selected39);photoReady39=false;failure81="";task86="";
+            if(sites99!=null&&sites99.Count>1)Select99(0);
             sheet86=Sheet86.Result;Go(Page.Link81);
         }
         void Choose86(string key){

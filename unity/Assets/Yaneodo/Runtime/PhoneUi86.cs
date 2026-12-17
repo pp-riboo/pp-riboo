@@ -87,28 +87,48 @@ namespace Yaneodo {
             Header(search86?"단계 찾기":partTitle,Page.Link81,false);
             if(page!=Page.FindPhoto)return;
             bool ready=photoReady39&&selected39!=null;
-            bool point=sheet86==Sheet86.Point;
-            Label(20,72,350,35,search86?Type86(Family86)+" 전체가 보이게 찍어요":
-                point?"선택한 한 곳을 다시 확인해요":prior86>=0?"같은 자리를 다시 확인해요":attempt86>0?"각도를 바꿔 볼까요?":"조립체가 모두 보이게 찍어요",20,ink,true,left86);
-            if(!search86){
-                Picture(new Rect(20,118,101,77),point?destination86:next81!=null?next81:diagram);
-                Label(133,113,238,86,point?LensName86()+"\n같은 부위가 보이게 놓으세요.":prior86>=0?PartName86(prior86)+"\n같은 부위가 보이게 놓으세요.":"그림에 표시된 곳이 보이도록 손을 떼고 밝은 곳에서 찍으세요.",15,muted,false,left86);
-            }else Label(21,113,346,64,"상자 대신 조립 중인 작품을 찍으세요. 단색 바닥에서 다른 블록과 떨어뜨려 놓으면 좋아요.",15,muted,false,left86);
+            bool point=local86&&sheet86==Sheet86.Point;
+            bool repeat=cloud96?Repeat100:prior86>=0;
+            if(!search86&&!point){
+                Label(20,70,210,38,repeat?"고친 자리 다시 확인":cloud96?"서버 검사":"휴대폰 검사",20,ink,true,left86);
+                if(cloud96&&!repeat&&!ready){
+                    if(Btn(new Rect(224,68,146,42),"휴대폰 검사",pale,teal)){Phone97();return;}
+                }else if(repeat)Tag86(264,75,106,cloud96?"서버 검사":"휴대폰 검사",teal,pale);
+                else if(local86&&!ready&&Btn(new Rect(224,68,146,42),"검사 옵션",pale,teal)){Go(Page.Link81);return;}
+                if(repeat){
+                    int slot=cloud96?(Located100?part96:tracked100):prior86;
+                    bool old=before81!=null&&!(cloud96&&Located100);
+                    if(old||picture81!=null)
+                        Detail81(new Rect(20,115,101,82),old?before81:picture81,old?oldSpot81:spot81,old?oldMask86:mask81);
+                    else Picture(new Rect(20,115,101,82),next81!=null?next81:diagram);
+                    Label(133,113,238,86,PartName86(slot)+"\n표시한 곳과 조립체 전체가 보이게 찍어 주세요.",15,muted,false,left86);
+                }else{
+                    Picture(new Rect(20,118,101,77),local86&&next81!=null?next81:diagram);
+                    Label(133,113,238,86,"단색 배경에 놓고 손을 떼세요. 조립체 전체가 보이게 찍어 주세요.",15,muted,false,left86);
+                }
+            }else if(point){
+                Label(20,72,350,35,"선택한 한 곳을 다시 확인해요",20,ink,true,left86);
+                Picture(new Rect(20,118,101,77),destination86);
+                Label(133,113,238,86,LensName86()+"\n같은 부위가 보이게 놓으세요.",15,muted,false,left86);
+            }else{
+                Label(20,72,350,35,Type86(Family86)+" 전체가 보이게 찍어요",20,ink,true,left86);
+                Label(21,113,346,64,"상자 대신 조립 중인 작품을 찍으세요. 단색 바닥에서 다른 블록과 떨어뜨려 놓으면 좋아요.",15,muted,false,left86);
+            }
             float y=search86?184:207;
             var rect=new Rect(20,y,350,height-y-211);
             var inputImage=ready?selected39:camera.Preview;
-            ViewSquare86(rect,inputImage,square86);
-            if(inputImage!=null&&inputImage.width!=inputImage.height&&Btn(new Rect(277,y+6,86,39),square86?"전체 보기":"가운데만",pale,teal)){
+            ViewSquare86(rect,inputImage,local86&&square86);
+            if(local86&&inputImage!=null&&inputImage.width!=inputImage.height&&Btn(new Rect(277,y+6,86,39),square86?"전체 보기":"가운데만",pale,teal)){
                 square86=!square86;failure81="";
             }
             if(!ready&&camera.Preview==null)Label(36,rect.center.y-42,318,82,"카메라가 보이지 않으면 권한을 확인하거나\n앨범에서 사진을 선택해 주세요.",15,muted,false,mid86);
-            Label(20,height-206,350,54,failure81!=""?failure81:ready?"이 사진을 휴대폰에서만 비교합니다.":"단색 배경에서 화면의 3분의 2 정도를 채워 주세요.",14,failure81==""?muted:coral,false,mid86);
+            Label(20,height-206,350,54,failure81!=""?failure81:cloud96?"검사를 누르면 이 사진을 AWS와 학과 서버로 보내요.":ready?"이 사진을 휴대폰에서만 비교합니다.":"단색 배경에서 화면의 3분의 2 정도를 채워 주세요.",14,failure81==""?muted:coral,false,mid86);
             if(Btn(new Rect(20,height-144,170,49),"앨범에서 선택",Color.white,ink)){PickLocal81();return;}
             if(Btn(new Rect(200,height-144,170,49),ready?"다시 찍기":"카메라 켜기",Color.white,teal,ready||!camera.Ready)){
                 Discard81(ref selected39);photoReady39=false;photoRevision39++;failure81="";square86=true;StartCoroutine(camera.StartCamera());return;
             }
-            Primary(ready?(search86?"비슷한 단계 찾기":prior86>=0||point?"같은 자리 재검사":"이 사진 검사하기"):"사진 찍기",()=>{
-                if(ready){Run(ReadPhoto86());return;}
+            Primary(ready?(search86?"비슷한 단계 찾기":repeat||point?"같은 자리 재검사":cloud96?"서버에 보내서 검사":"이 사진 검사하기"):"사진 찍기",()=>{
+                if(ready){if(cloud96)StartCoroutine(Send96());else Run(ReadPhoto86());return;}
                 var shot=camera.Snapshot();
                 if(shot==null)return;
                 Discard81(ref selected39);selected39=shot;photoReady39=true;photoRevision39++;failure81="";camera.StopCamera();
