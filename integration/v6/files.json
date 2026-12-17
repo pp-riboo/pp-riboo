@@ -1,14 +1,14 @@
 {
   "assets.py": "d05f14c444d8ff58439579e26617543b8cdb0de9cfebefd567159534e2e8e50f",
-  "bridge6.py": "c5dc4ffa94464b654c3df89cf082faea30d3acd815a94f2f0f073d1eefef3293",
+  "bridge6.py": "8c22330e0b859f6216999e86a7fbcb9eb09e752a482aec22cf9f834397e242aa",
   "compare.csv": "6a07f41ef15621c053c6df22b925f153f8d24c6cbbbf85bbcdafefa36cf47e9d",
-  "deploy.py": "86b8533b659e84deb3fb75ad54fcb0d221568582445fa41a7038557cab9d116a",
+  "deploy.py": "d3dc72aa33f044721ab923b3fe9edee6c4b5f4109e22372694884eb2c31c945a",
   "graphs.zip": "24c184b43c5b0faa3ce7991055c39feb320101541cfb48b7edb36d0740c77aa3",
   "models.json": "7a97baeebbd0b1c53a5783a9616eb0aacaa97a2811b9c802e74e9686edbbd2e1",
   "rebuild.py": "d078df421b30ce55ab0b5bc9f2cdc310678a617f7c44e3f73a3bbab4b457cae4",
-  "run6.py": "487e093e4f1eab6f99ca88d3a7eaffba4f9796446b19863a6e9ee4e79a2b3efc",
+  "run6.py": "9f079b371eab10ab205fe9464844504e17c33fa953d25276e05a645c70e45b20",
   "shadow6.py": "e7706ef7b171970261605d2a0863a463e2d7f2711c7f5316bcaf8a9ac51a264e",
-  "test6.py": "5328d1981f113ed157ee42bb8ab4ed5e21565328cd06e0f73ad450e1dfe3749c",
+  "test6.py": "fc4e9e972561a04d97265854483f75220d9760084bec23929d9548eac5e770d1",
   "v6parts.py": "62da6efda8c234fc1f837c02b3b243fc973062663917ea76fd1edd6db167ecbd",
   "Core/Bindings.json": "3230f12131d067119e8f713eff8b9e4842b782f3d3f3d43bbe368fb11fad5735",
   "Core/config.json": "37062780cdb773055a025766fe7e834e3e67be0be127f2d8dd461a7b80f488cc",
@@ -215,5 +215,6 @@
   "Core/weights/expert.safetensors": "9d150ea5aa4ccf5be004abbac3a2e83a81e3dc130b99cedf8569d8ea8b722b5a",
   "Core/weights/local.safetensors": "e12f8930fd0a09016d871da667d2beb3965085e314420d3285887bf3fb6e0ef2",
   "Core/weights/riboo-v81.safetensors": "05c1d6257e037d7ac1caea5140eb65e663d6ff41d9c29d534bab8e7f8fa33014",
-  "Core/weights/surface.safetensors": "df4d4ef2ba94337cc59cce1a22dd38d7dbb3e06d2629c13673262e13b88fc910"
+  "Core/weights/surface.safetensors": "df4d4ef2ba94337cc59cce1a22dd38d7dbb3e06d2629c13673262e13b88fc910",
+  "probe61.py": "44f22faa62bf3b43357247fa0e9f3e959602f43ced48d9ddf7f29d5eb54dd0d3"
 }
