@@ -2,6 +2,17 @@
 
 기존 v98 APK·AWS·R3·Blender·V5를 유지하고 학과 서버에서 검사 결과를 반환하기 직전에 부품 검사를 추가한다. **GitHub에 코드를 받는 것만으로는 운영 서버가 바뀌지 않는다.** 아래 작업은 기존 학과 추론 워커를 관리하는 계정에서만 실행한다. 관리자 권한, SSH 키 복사, 새 포트, Docker, 웹 서버가 필요 없다.
 
+## 기존 Linux 설치 중 graph mismatch가 나온 경우
+
+기존 integration/v6 폴더에서 아래 명령을 실행한다. 이전 Linux 빌드가 만든 세 파일만 자동 재생성한다. 새로운 파일의 SHA-256이 기준과 일치해야 교체한다. 다른 해시나 심볼릭 링크는 보존하고 중단한다. 별도 삭제나 가중치 재다운로드가 필요 없다.
+
+```bash
+git pull --ff-only origin main &&
+python3.9 -B assets.py &&
+python3.9 -B deploy.py install &&
+python3.9 -B deploy.py status
+```
+
 ## 적용
 
 검사 요청이 없는 시간에 진행한다. 설치 마지막에 기존 AWS 연결 워커 한 개만 재시작한다. 기존 V5와 카메라 서비스는 유지한다. 이전에 받은 V6 ZIP 대신 Python 3.9용 새 ZIP을 사용한다. ZIP은 홈 디렉터리에 압축을 풀고 폴더를 유지한다. 공백 없는 영문 경로를 사용한다.

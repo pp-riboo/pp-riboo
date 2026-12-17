@@ -7,6 +7,35 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import bridge6,deploy
 
 class Test(unittest.TestCase):
+    def test_linux_header_upgrade(self):
+        import hashlib,json,zipfile,rebuild
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            data=b'synthetic test'
+            part='archive/constants/0'
+            records={name:{part:[hashlib.sha256(data).hexdigest(),[None,'payload',len(data)]]}
+                     for name in ('camera','field','detector')}
+            with zipfile.ZipFile(root/'graphs.zip','w') as archive:
+                archive.writestr('graph.json',json.dumps(records))
+                archive.writestr('payload',data)
+            def write(p,system):
+                with zipfile.ZipFile(p,'w') as archive:
+                    info=zipfile.ZipInfo(part)
+                    info.create_system=system
+                    archive.writestr(info,data)
+                return rebuild.sha256(p)
+            ref=write(root/'ref',0)
+            old=write(root/'camera.ts',3)
+            self.assertNotEqual(ref,old)
+            (root/'models.json').write_text(json.dumps({k+'.ts':ref for k in records}))
+            with patch.dict(rebuild.LEGACY_LINUX,{'camera.ts':old}):
+                rebuild.build(root)
+                rebuild.build(root)
+                for k in records:self.assertEqual(rebuild.sha256(root/(k+'.ts')),ref)
+                (root/'camera.ts').write_bytes(b'unknown')
+                with self.assertRaises(ValueError):rebuild.build(root)
+                self.assertEqual((root/'camera.ts').read_bytes(),b'unknown')
+
     def test_bridge(self):
         for v5,new,expected in [
             ('normal',dict(verdict='error',sites=2),'error'),
