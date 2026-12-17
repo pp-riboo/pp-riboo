@@ -157,6 +157,8 @@ namespace Yaneodo
         {
             if(linked81&&animate){
                 string label=local86?(modelSlot86!=null&&scene==modelSlot86?LensName86():PartName86(placementTarget)):
+                    cloud96&&sites99!=null&&placementTarget==part96?
+                    "부품 "+info81.parts[part96]+"   ·   확인할 위치 "+(selected99+1)+" / "+sites99.Count:
                     "기준 부품  "+scene.Number(placementTarget)+"   ·   "+(placementTarget+1)+" / "+scene.added.Length;
                 Label(20,y,350,44,label,16,ink,true,TextAnchor.MiddleCenter);return;
             }
