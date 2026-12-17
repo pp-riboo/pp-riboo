@@ -1,4 +1,4 @@
-"""Create a separate RIBOO iPhone project. No credentials or uploads."""
+"""Create a separate RIBOO v101 iPhone project. No credentials or uploads."""
 import argparse, os, re, shutil, subprocess, sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -43,6 +43,21 @@ def prepare(out):
           'if(op=="clear"){session98=device96="";}\n#if UNITY_IOS && !UNITY_EDITOR\n            AppleKey98(op);\n#endif')
     patch('TruckPartManual.cs','#else\n            manualMessage = "원본 PDF',
           '#elif UNITY_IOS && !UNITY_EDITOR\n            if(generation==manualGeneration)ApplePage98(number);\n            if(truckPageImage==null)manualMessage="설명서 페이지를 열 수 없어요.";\n            yield break;\n#else\n            manualMessage = "원본 PDF')
+    patch('MemoryPicker81.cs','using System;\nusing UnityEngine;',
+          'using System;\n#if UNITY_IOS && !UNITY_EDITOR\nusing System.Runtime.InteropServices;\n#endif\nusing UnityEngine;')
+    patch('MemoryPicker81.cs','#endif\n            pickTicket81=0;',
+          '#elif UNITY_IOS && !UNITY_EDITOR\n            if(pickTicket81!=0){R98PickClear(pickTicket81);}\n#endif\n            pickTicket81=0;')
+    patch('MemoryPicker81.cs','#endif\n            picking39=false;',
+          '#elif UNITY_IOS && !UNITY_EDITOR\n            pickTicket81=R98PickStart(gameObject.name,"PhotoResult81");\n            if(pickTicket81!=0)return;\n#endif\n            picking39=false;')
+    patch('MemoryPicker81.cs',
+          '#if UNITY_ANDROID && !UNITY_EDITOR\n                using(var bridge=new AndroidJavaClass(PickClass81))raw=bridge.CallStatic<sbyte[]>("take",pickTicket81);\n#endif\n                if(raw==null||raw.Length<16||raw.Length>6000000)throw new InvalidOperationException();\n                png=new byte[raw.Length];Buffer.BlockCopy(raw,0,png,0,raw.Length);',
+          '#if UNITY_ANDROID && !UNITY_EDITOR\n                using(var bridge=new AndroidJavaClass(PickClass81))raw=bridge.CallStatic<sbyte[]>("take",pickTicket81);\n                if(raw==null||raw.Length<16||raw.Length>6000000)throw new InvalidOperationException();\n                png=new byte[raw.Length];Buffer.BlockCopy(raw,0,png,0,raw.Length);\n#elif UNITY_IOS && !UNITY_EDITOR\n                IntPtr ptr=R98PickTake(pickTicket81,out int len);\n                if(ptr==IntPtr.Zero||len<16||len>6000000){if(ptr!=IntPtr.Zero)R98Free(ptr);throw new InvalidOperationException();}\n                try{png=new byte[len];Marshal.Copy(ptr,png,0,len);}finally{R98Free(ptr);}\n#endif\n                if(png==null||png.Length<16||png.Length>6000000)throw new InvalidOperationException();')
+    patch('GuideExperience.cs',
+          '   catch(Exception){notice="사진 선택기를 열지 못했어요. 카메라로 촬영해 주세요.";}\n#else\n   notice="Android에서 사진을 선택할 수 있어요.";',
+          '   catch(Exception){notice="사진 선택기를 열지 못했어요. 카메라로 촬영해 주세요.";}\n#elif UNITY_IOS && !UNITY_EDITOR\n   camera.StopCamera();\n   string dest=Path.Combine(Application.temporaryCachePath,"yaneodo-selected-photo.jpg");\n   if(R98PickFile(gameObject.name,"OnPhotoPicked",dest)==0){pickingOverlayPhoto=false;picking39=false;notice="사진 선택기를 열지 못했어요. 카메라로 촬영해 주세요.";}\n#else\n   notice="모바일 기기에서 사진을 선택할 수 있어요.";')
+    patch('GuideBoxSearch.cs',
+          '#endif\n        if(revision!=photoRevision39 || page!=Page.FindPhoto)yield break;',
+          '#elif UNITY_IOS && !UNITY_EDITOR\n        byte[] boxPhoto=selected39.EncodeToJPG(92);\n        var ocrTask=System.Threading.Tasks.Task.Run(()=>AppleOcr99(boxPhoto));\n        while(!ocrTask.IsCompleted){\n            if(revision!=photoRevision39 || page!=Page.FindPhoto)yield break;\n            yield return null;\n        }\n        if(ocrTask.Status==System.Threading.Tasks.TaskStatus.RanToCompletion)numbers=ocrTask.Result??"";\n#endif\n        if(revision!=photoRevision39 || page!=Page.FindPhoto)yield break;')
     for rel in ['Yaneodo/Scenes/Main.unity','Yaneodo/Resources/Guided81/Manual.bytes',
                 'Yaneodo/Resources/Phone86/Compare.bytes','Yaneodo/RibooIcon.png']:
         if (assets/rel).stat().st_size<128:raise ValueError('Missing asset '+rel)
@@ -53,6 +68,7 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--prepare-only',action='store_true')
     p.add_argument('--bundle',default='org.ppriboo.riboo.preview')
+    p.add_argument('--team',default='')
     p.add_argument('--unity',type=Path,default=Path('/Applications/Unity/Hub/Editor')/VERSION/'Unity.app/Contents/MacOS/Unity')
     a=p.parse_args()
     out=a.out.expanduser().resolve()
@@ -65,9 +81,12 @@ def main():
     print('Prepared:',dst,flush=True)
     if a.prepare_only:return
     export=out/'Xcode'
+    env=dict(os.environ,RIBOO_XCODE=str(export),RIBOO_BUNDLE=a.bundle)
+    if a.team:env['RIBOO_TEAM']=a.team
+    env.setdefault('XDG_CACHE_HOME',str(Path.home()/'Library/Caches'))
     subprocess.run([str(a.unity),'-batchmode','-quit','-projectPath',str(dst),'-buildTarget','iOS',
                     '-executeMethod','Export98.Run','-logFile',str(out/'unity-ios.log')],
-                   env=dict(os.environ,RIBOO_XCODE=str(export),RIBOO_BUNDLE=a.bundle),check=True)
+                   env=env,check=True)
     if not (export/'Unity-iPhone.xcodeproj/project.pbxproj').exists():sys.exit('Check unity-ios.log')
     print('Open:',export/'Unity-iPhone.xcodeproj')
 if __name__=='__main__':main()
