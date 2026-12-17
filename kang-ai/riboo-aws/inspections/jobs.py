@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 import service
+import device98
 
 CFG = json.loads(Path('/etc/riboo-pilot/jobs.json').read_text())
 ROOT = Path('/var/lib/riboo-jobs')
@@ -32,8 +33,10 @@ def transaction():
 
 
 def authenticate(worker=False):
-    def check(authorization: str = Header(default='')):
+    def check(request: Request, authorization: str = Header(default='')):
         prefix, _, key = authorization.partition(' ')
+        if not worker and prefix == 'Bearer' and key.startswith('a98_'):
+            return device98.verify(key,request)
         digest = hashlib.sha256(key.encode()).hexdigest()
         allowed = [CFG['worker']] if worker else CFG['clients']
         if prefix != 'Bearer' or not any(secrets.compare_digest(digest, v) for v in allowed):
@@ -115,6 +118,7 @@ def sweep():
 
 def production():
     app = service.production()
+    device98.attach(app)
     app.state.mode = "guides-and-inspection-queue"
     steps = {(p,s) for p,_,s in service.rows(service.validate(Path('guide-library.json').read_bytes()))}
     cleanup()

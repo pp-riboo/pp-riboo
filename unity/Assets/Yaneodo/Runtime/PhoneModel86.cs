@@ -233,6 +233,9 @@ namespace Yaneodo {
             }
             return result;
         }
+        public PhoneMesh86 FromReference(string key,AssemblyScene ready){
+            return new PhoneMesh86(ready,table[key],Inflate(key));
+        }
         public PhoneMesh86 Load(string key,bool prepare=true){
             if(library==null)library=newer?Reference81.Load(modelData):new AssemblyLibrary(modelData);
             var scene=library.Read(key,false);
