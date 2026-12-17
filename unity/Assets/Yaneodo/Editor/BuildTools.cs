@@ -78,8 +78,8 @@ namespace Yaneodo.Editor
             var icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Yaneodo/RibooIcon.png");
             if(icon==null)throw new BuildFailedException("RIBOO icon missing");
             PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Unknown, new Texture2D[] {icon});
-            PlayerSettings.bundleVersion = preview ? "0.2.99-preview" : "0.1.0";
-            if (preview) PlayerSettings.Android.bundleVersionCode = 99;
+            PlayerSettings.bundleVersion = preview ? "0.2.100-preview" : "0.1.0";
+            if (preview) PlayerSettings.Android.bundleVersionCode = 100;
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, preview ? "org.ppriboo.yaneodo.lab87" : "org.ppriboo.yaneodo.dev");
             if(rehearsal) {
                 PlayerSettings.productName = "리부 조립 가이드 · 시연";

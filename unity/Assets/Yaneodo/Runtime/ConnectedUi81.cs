@@ -103,7 +103,7 @@ namespace Yaneodo
             else Primary(demo81?"다른 각도 예시 검사":angle?"각도를 바꿔 다시 찍기":"다시 찍거나 선택",Again81);
         }
         void Next81(){
-            if(cloud96){if(waiting96||state96!="normal")return;}
+            if(cloud96){if(waiting96||state96!="normal"||(Tracking100&&mask81==null))return;}
             else if(demo81||result81==null||(result81.state!="QUIET"&&result81.state!="CLEARED"))return;
             if(step81!=bookIndex||BookStep.id!=key81){Go(Page.TruckBook);return;}
             if(bookSheet+1<BookStep.pdf_pages.Length)OpenBookStep(bookIndex,bookSheet+1);
@@ -130,7 +130,7 @@ namespace Yaneodo
             Header(partTitle,Page.Link81,false);
             if(page!=Page.FindPhoto)return;
             string action=mode81=="again"?"고친 자리 다시 확인":mode81=="angle"?"조립은 그대로, 각도만 바꾸기":"전체 모습 찍기";
-            Label(20,74,195,36,cloud96?"서버 검사":action,20,ink,true);
+            Label(20,74,195,36,cloud96?(Repeat100?"고친 자리 다시 확인":"서버 검사"):action,20,ink,true);
             if(cloud96&&Btn(new Rect(216,68,154,42),"휴대폰 검사",pale,teal)){Phone97();return;}
             Picture(new Rect(20,119,113,91),mode81=="first"||next81==null?diagram:next81);
             Label(147,115,222,90,mode81=="first"?"단색 바닥에 놓고 조립체가 화면 안에 모두 들어오게 해 주세요.":"그림의 표시된 부위가 보이도록 맞춰 주세요. 손으로 가리지 마세요.",15,muted,false,TextAnchor.MiddleLeft);
@@ -144,7 +144,7 @@ namespace Yaneodo
             if(Btn(new Rect(200,height-137,170,44),photoReady39?"다시 찍기":"카메라 켜기",Color.white,teal,photoReady39||!camera.Ready)){
                 Discard81(ref selected39);photoReady39=false;photoRevision39++;failure81="";StartCoroutine(camera.StartCamera());
             }
-            Primary(photoReady39?(cloud96?"서버에 보내서 검사":"선택한 사진을 PC로 검사"):"사진 찍기",()=>{
+            Primary(photoReady39?(cloud96?(Repeat100?"같은 자리 재검사":"서버에 보내서 검사"):"선택한 사진을 PC로 검사"):"사진 찍기",()=>{
                 if(photoReady39){if(cloud96)StartCoroutine(Send96());else Run(Submit81());return;}
                 var shot=camera.Snapshot();
                 if(shot==null)return;

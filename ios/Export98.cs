@@ -12,8 +12,8 @@ public static class Export98 {
         if(string.IsNullOrEmpty(output)||string.IsNullOrEmpty(id)||Directory.Exists(output))
             throw new BuildFailedException("Use ios/build.py with a fresh destination.");
         PlayerSettings.productName="RIBOO";
-        PlayerSettings.bundleVersion="0.2.98";
-        PlayerSettings.iOS.buildNumber="98";
+        PlayerSettings.bundleVersion="0.2.100";
+        PlayerSettings.iOS.buildNumber="100";
         PlayerSettings.iOS.targetOSVersionString="15.0";
         PlayerSettings.iOS.cameraUsageDescription="조립 상태를 촬영하고 선택한 사진을 검사합니다.";
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS,id);
